@@ -5,6 +5,8 @@ Obra de fã não oficial, sem afiliação com TYPE-MOON ou com os criadores do j
 - Pós-guerra expandido: anti-repetição de eventos, aliados e relacionamentos, Servos inimigos com memória, chance de outra Guerra do Graal, tabu da Origem com guerra única e desfechos próprios para todos os Servos.
 - PvP 1x1 com sala fechada por código.
 - Guerra multiplayer de até 7 jogadores (preparação, guerra e epílogo, com barreira de turno).
+- **Guerra Fiel** (até 7): cada jogador vive a própria vida no motor do jogo, no mesmo inverno e na mesma cidade; a guerra é uma só, com os outros humanos na mesa como pares reais. Quem cai assiste aos outros até o fim.
+- **Rotas raras de guerra** (SE.RA.PH, Ritual da Lua Crescente e Grande Guerra do Graal), com Servos próprios, aberturas de duelo e cortes de Fantasma Nobre.
 - Menus de PvP/multiplayer integrados ao front do jogo e PT-BR, com animações de combate (dano, cura, queda, virada de turno, vitória).
 
 Jogar: https://quando-o-calice-transborda.carlosemendonca.workers.dev
@@ -14,7 +16,8 @@ Jogar: https://quando-o-calice-transborda.carlosemendonca.workers.dev
 - `public/` — o jogo (assets estáticos, servidos pelo Cloudflare Workers).
   - `public/index.html` — jogo monolítico (núcleo `Sim` no bloco `<script id="sim">`).
   - `public/assets/js/room-ui.js` — camada visual e cliente de rede das salas (PvP/MP).
-  - `public/assets/js/pvp-core.js`, `mp-core.js` — regras das salas, compartilhadas entre navegador, worker e testes.
+  - `public/assets/js/pvp-core.js`, `mp-core.js`, `mpw-core.js` — regras das salas, compartilhadas entre navegador, worker e testes.
+  - `public/assets/js/mp-war.js` — Guerra Fiel: lobby, nascimento, barreiras da guerra, HUD e espectador.
   - `public/assets/i18n/` — dicionários de tradução.
 - `src/worker.js` — atende `/api/*` (salas PvP/MP em D1, estatísticas, sincronização).
 - `wrangler.jsonc` — configuração do Cloudflare Workers.
@@ -25,6 +28,10 @@ Jogar: https://quando-o-calice-transborda.carlosemendonca.workers.dev
 ```sh
 node dev/pvp_test.js   # PvP: regras + worker com D1 falso (inclui ações simultâneas)
 node dev/mp_test.js    # Guerra MP: 7 humanos, barreira de turno, morte não trava, worker
+node dev/alt_test.js 20     # rotas raras: força cada rota e confere cidade, assentos, facções e erros
+node dev/mpw_test.js 5 4   # Guerra Fiel: 5 partidas com 4 motores reais via worker (barreiras, mundo único, um só vencedor)
+node dev/flow_test.js 25   # fluxo: vida sem fim, escolha que não resolve, pausa longa, guerra longa demais
+node dev/wish_test.js      # finais de desejo: força cada Servo, dispara o evento e confere os dois desfechos
 ```
 
 ## Rodar localmente
@@ -34,3 +41,40 @@ npx wrangler dev       # jogo + API com D1 local
 ```
 
 Sem a API (por exemplo, abrindo `public/` num servidor estático), as salas funcionam em modo local entre abas do mesmo navegador.
+
+## Guerra Fiel — como funciona
+
+1. O anfitrião cria a sala e passa o código; até 7 Mestres entram.
+2. Ao fechar a sala, todos nascem no mesmo inverno de guerra e na mesma cidade (escolhida pelo anfitrião). Cada um vive a própria vida, com os eventos normais do jogo.
+3. **Barreira de abertura:** quem chega à guerra espera os outros. A mesa junta os humanos (com o Servo e a força de Mestre que cada um construiu) e os pares da IA gerados pelo anfitrião.
+4. **Barreira de cada noite:** cada jogador envia o que mudou nos outros pares (dano, quedas) e o próprio estado. O servidor soma tudo e devolve um mundo único. Quem foi atacado por outro humano recebe o golpe na noite seguinte.
+5. **Humano × humano:** quem ataca joga a batalha nativa. O defensor é controlado pela IA com os números reais dele. Espelhos de humanos não tomam a iniciativa.
+6. **Noite final:** se mais de um humano chegar vivo, o servidor decide entre eles pela força real de cada um. Só um sai vivo; nunca há dois vencedores.
+7. Quem morre, perde a guerra ou a termina passa a assistir ao registro de qualquer outro Mestre até o fim.
+
+Ficam desligados no modo compartilhado: a crise do Graal negro e o fantasma de outra guerra. Os pares da IA são movidos pelo anfitrião; se ele cair, o primeiro Mestre ainda na guerra assume. Se alguém demorar, o anfitrião pode seguir sem ele depois de 30 s; após 4 min a noite segue sozinha.
+
+## Rotas raras de guerra
+
+Em poucas vidas, o convite para a guerra muda de forma (fora do modo multijogador e de outras rotas especiais):
+
+- **SE.RA.PH** (Fate/EXTRA): a guerra vira o torneio da Moon Cell. Dias ímpares são de arena (dois códigos de gatilho, exploração e observação do adversário); dias pares são o duelo. Quem perde o duelo, o julgamento ou o Servo é deletado. O Servo é designado pela Moon Cell, sem catalisador. Ao fim, a vida volta à cidade de origem.
+- **Ritual da Lua Crescente** (Fate/Samurai Remnant): o ritual de Keian volta a acontecer em Tóquio. A lua se enche a cada Servo que cai, e dois Servos errantes sem Mestre andam pela cidade, um deles oferecendo pacto. É uma extrapolação de fã: no original, o ritual acontece em Edo.
+- **Grande Guerra do Graal** (Fate/Apocrypha): Trifas, 7 contra 7. O jogador escolhe a facção Negra ou a Vermelha, e os aliados da mesma facção não se atacam até a aliança se desfazer (fim da facção rival, o Jardim Suspenso no dia 8 ou o dia 11).
+
+Novos Servos: Nursery Rhyme, Arcueid Brunestud, Alexandre Dumas e Pale Rider. Servos sem retrato usam a silhueta com o ideograma da classe. Textos novos em pt, en e ja; es, ru e zh usam o inglês onde faltar tradução própria.
+
+### Sprites de duelo
+- `dev/duel_map.json`: id do Servo → chave exata do `duel_index.json` (`S###`). Conferido visualmente, retrato contra sprite. Servo sem chave usa a silhueta `CLASS_*` da classe; Avenger, Ruler, Moon Cancer e Alter Ego ficam com o ideograma.
+- `node dev/duel_sprites.cjs` (precisa de `puppeteer-core` e do Chrome) recorta e converte para WebP ≤560 px em `public/assets/duel/`, e gera `duel.json`.
+- No jogo: abertura do duelo, corte de NP (`np_sprites` ou o estágio mais alto) e palco acima dos cartões da batalha. O estágio segue o dia da guerra (1–4, 5–9, 10+). Um traje fixo por vida aparece em 1 de cada 5.
+
+### Etapas do Apocrypha
+A rota segue em ordem: convite → invocação → montagem → facção → conselho → Jardim Suspenso → ruptura → guerra livre. A partir do dia 2, enquanto a aliança existe, a facção se reúne em conselho: atacar juntos (informação sobre todos os rivais), guardar o reduto (vida e confiança) ou agir sozinho (muita informação sobre um rival, menos para os aliados). `dev/alt_test.js` confere a ordem.
+
+## Finais de desejo realizado
+
+Quando o Graal limpo realiza o desejo do Servo, cada um tem uma cena própria, ligada à lenda. O jogador escolhe entre ir junto ou deixar o Servo ir sozinho, e cada escolha tem um desfecho. São 148 Servos. Alexandre e Salomão mantêm o ramo exclusivo que já tinham. Os 14 Servos com um rival na lenda abrem a cena com o duelo contra ele (por exemplo Okita e Hijikata, Pentesileia e Aquiles, Kagetora e Shingen, Munenori e Musashi).
+
+- Textos: `dev/wish_ev/b1.json` a `b5.json`, no formato `{id:{r?, ko:[título, cena, junto, sozinho], en, pt, ja}}`.
+- `node dev/wish_ev/build.cjs` valida (Servo existe, rival existe, 4 idiomas completos, todo Servo coberto), grava `WISH_EV` em coreano no motor e as traduções em `x1208.js`. Depois, troque o `?v=` do `x1208.js` no `index.html`.

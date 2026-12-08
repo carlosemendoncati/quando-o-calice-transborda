@@ -926,3 +926,39 @@ real com D1 em memória), além dos testes de Node.
   pisca; ícones do menu giram no hover.
 
 Scripts alterados ganharam `?v=<hash>` no `index.html` para furar cache.
+
+## Guerra Fiel — multiplayer sobre o motor real (2026-12-08)
+
+- **Motor (`index.html`, bloco `MPWAR1208`):** barreiras `roster` e `night` como as do seg (`S.pending={mp:true}`), retomada por `_resume` (`mpr`/`mpn`). Pares espelhados `mpH` com o arquétipo oculto `mphuman`. `npcNight` só move a IA em quem a hospeda; `threat`/`npcDuelTry` não deixam espelhos humanos tomarem a iniciativa; `crisisRoll`/`ghostSeat` desligados. `newLife` aceita `warYear` (mesmo inverno para todos). Falas novas traduzidas via `I18N_PAT` nos 7 idiomas.
+- **Servidor (`mpw-core.js` + rota `/api/mpw/*`):** soma de deltas por assento, relatório atrasado entra na noite seguinte, troca automática de quem move a IA, noite final com um só humano vivo, tempo-limite de 4 min e "não esperar mais" do anfitrião. O limite de requisições conta por jogador.
+- **Worker:** `roomApi` virou uma tabela de tipos (`pvp`, `mp`, `mpw`).
+- **Testes:** `dev/mpw_test.js` roda N motores reais em contextos vm separados, pelo worker com D1 falso. Ele confere mesa, espelhos, igualdade entre pares locais e mundo após cada noite, mesmo inverno, mesma cidade, um só vencedor, espectador e quem move a IA.
+- **Próxima etapa:** batalha humano × humano em que os dois decidem cada rodada.
+
+## Rotas raras, Servos novos e aberturas de duelo (2026-12-08)
+
+- **Aberturas de duelo (`DUELFX1208`):** cena de 2,6 s antes de cada batalha (Duelo / Ataque / Batalha Final), com o lado de cada Servo, o ideograma da classe e a revelação do nome só quando ele é conhecido. O choque de Fantasmas Nobres ganhou corte com retrato e nome do NP. Respeita o modo leve e o "sem animações".
+- **Rotas raras (`ALTW1208`):** `altRoll` sorteia por vida (`hrand`, nunca em MP nem junto do Strange Fake). As rotas são SE.RA.PH (`srDay`/`srAfter`/`srFinal`), Lua Crescente (`moonDay`, Servos errantes, pacto) e Apocrypha (`apoDay`/`apoBreak`, 14 pares em duas facções, `altSame` impede ataque entre aliados). Cada uma tem cidade própria (`SE.RA.PH`, `트리파스`/Trifas, Tóquio), arquétipos de Mestre e animações (`altsr`/`altmoon`/`altapo`).
+- **Equilíbrio do SE.RA.PH:**
+  - Fora da arena, não há ataques.
+  - O duelo é decidido por julgamento (dano trocado ou vida restante), não até a morte.
+  - A força do adversário cresce por rodada (46+6·r).
+  - A Moon Cell repara 35 pontos de vida a cada vitória.
+  - A taxa de vitória ficou perto da do jogo base. A derrota continua deletando o jogador, como no original.
+- **Servos novos:** Nursery Rhyme, Arcueid, Alexandre Dumas e Pale Rider, com todas as tabelas (voz, falas, NP, perícias, fama). Sem retrato, usam a silhueta da classe.
+- **Correção MP:** quando um humano refaz o contrato com outro Servo, o espelho nos outros jogadores agora troca o Servo. Antes ficava o antigo e quebrava a igualdade mesa/mundo.
+- **Traduções:**
+  - `assets/i18n/x1208.js` (pt/en/ja) é carregado depois dos dicionários.
+  - Frases com nome ou número usam `I18N_PAT` nos 7 idiomas.
+- **Testes:** `dev/alt_test.js` força cada rota e confere cidade, Servos da rota, facções, repetição na montagem, rodadas e erros. Também roda 40 vidas sem forçar nada.
+
+## Fluxo, etapas do Apocrypha e finais de desejo (2026-12-08)
+
+- **Auditoria de fluxo:** `dev/flow_test.js` não achou travas (80 vidas, 10.991 escolhas, maior pausa de 36 ticks). Mesmo assim, um vigia (`HOLDWD1208`) solta a pausa do motor se ela durar 4 s sem efeito na tela (aba visível).
+- **Apocrypha (`APOST1208`):** as etapas ficam em `S.alt.st` e seguem uma ordem fixa. Também há o conselho de facção, com três escolhas.
+- **Finais de desejo (`WISHEV1208`):**
+  - O ramo genérico de `grantHero` virou `wishEvent`: uma cena e duas escolhas por Servo.
+  - Com o mestre, o vínculo sobe +4; sozinho, a vontade sobe +4.
+  - As bandeiras `wishEv` e `wishEnd` registram o desfecho.
+  - Quando há um rival da lenda, o efeito `wishduel` abre a cena com o palco de duelo e o título da cena. Títulos longos usam uma fonte menor.
+  - `dev/wish_test.js` testa os 148 eventos: 0 falhas.

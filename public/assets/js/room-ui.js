@@ -143,6 +143,7 @@
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const ICONS = {
+    mpw: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1.5 7a3.5 3.5 0 0 1-7 0z"/><path d="M12 13.5V18M8.5 21h7M9.5 18h5"/><circle cx="4" cy="8" r="1.3"/><circle cx="20" cy="8" r="1.3"/></svg>',
     pvp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11 11M20 4L9 15M14 20l-3.5-3.5M10 20l3.5-3.5M5 15l-1.5 4L7.5 17.5M19 15l1.5 4L16.5 17.5"/></svg>',
     mp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8"/></svg>',
   };
@@ -296,6 +297,9 @@
     bad_target: 'Escolha um alvo válido.', already_acted: 'Você já agiu neste turno.', spectator: 'Você é espectador nesta fase.',
     slow_down: 'Muitas ações seguidas. Espere um instante.', busy: 'A sala está ocupada. Tente de novo.',
     offline: 'Sem conexão com o servidor. Tentando de novo…',
+    left_behind: 'A guerra começou sem você. Esta vida segue sozinha.', not_started: 'A sala ainda não começou.',
+    gate_mismatch: 'Sua partida ficou fora de compasso com a sala. Tentando de novo…', nothing_to_force: 'Ninguém está esperando agora.',
+    bad_report: 'Relatório inválido.', not_in_room: 'Você não está nesta sala.', not_open: 'A sala já começou.',
   };
   const errMsg = e => ERR[e] || ('Não deu certo (' + (e || 'erro') + '). Tente de novo.');
 
@@ -330,7 +334,7 @@
       }
       const code = String(body && body.code || '').toUpperCase(), r = lsLoad()[code];
       if (!r) return { ok: false, error: 'room_not_found' };
-      if (op === 'state') { if (o.local.tick && o.local.tick(C, r)) lsSave(r); return { ok: true, room: C.view(r, myId), local: true }; }
+      if (op === 'state') { if (o.local.tick && o.local.tick(C, r)) lsSave(r); return { ok: true, room: C.view(r, myId, o.watch && o.watch()), local: true }; }
       if (op === 'join') {
         const tk = 'local-' + Math.random().toString(36).slice(2), x = C.joinRoom(r, myId, tk, body.player);
         if (x.error) return { ok: false, error: x.error };
@@ -338,7 +342,7 @@
       }
       const x = o.local.op(C, r, op, myId, body);
       if (!x || x.error) return { ok: false, error: x ? x.error : 'bad_op' };
-      lsSave(r); return { ok: true, room: C.view(r, myId), local: true };
+      lsSave(r); return { ok: true, room: C.view(r, myId, o.watch && o.watch()), local: true };
     }
     async function api(op, body) {
       const entering = !room && (op === 'create' || op === 'join');
@@ -346,7 +350,7 @@
       const st = op === 'state';
       let res, data = null;
       try {
-        res = await fetch('/api/' + kind + '/' + (st ? 'state?code=' + encodeURIComponent(body.code) + '&id=' + encodeURIComponent(myId) : op),
+        res = await fetch('/api/' + kind + '/' + (st ? 'state?code=' + encodeURIComponent(body.code) + '&id=' + encodeURIComponent(myId) + (o.watch && o.watch() ? '&watch=' + encodeURIComponent(o.watch()) : '') : op),
           st ? { cache: 'no-store' } : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
         data = await res.json().catch(() => null);
       } catch (e) { data = null; }
@@ -372,7 +376,7 @@
       if (d.ok) { fails = 0; setNet(true); setRoom(d.room); }
       else if (d.error === 'offline' || d.error === 'slow_down') { fails++; setNet(false); }
       else if (d.error === 'room_not_found') { leave(); if (o.onError) o.onError(errMsg('room_not_found')); return; }
-      if (room && room.status !== 'finished') schedule(fails ? Math.min(15000, 2000 * Math.pow(2, fails)) : 2000);
+      if (room && room.status !== 'finished') schedule(fails ? Math.min(15000, 2000 * Math.pow(2, fails)) : (o.fast && o.fast() ? 1000 : 2000));
     }
     const onVis = () => { if (!document.hidden && running) schedule(50); };
     const onStorage = e => { if (mode === 'local' && e.key === LS && running) schedule(30); };
@@ -403,7 +407,7 @@
       } finally { busy = false; if (o.onBusy) o.onBusy(false); }
     }
     return {
-      myId, start, stop, send, leave,
+      myId, start, stop, send, leave, poll: () => schedule(30),
       get room() { return room && room.ver !== -1 ? room : null; },
       get online() { return mode !== 'local'; },
       get net() { return net; },

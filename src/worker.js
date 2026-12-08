@@ -34,8 +34,10 @@
 import { KNOWN } from './known.js';
 import '../public/assets/js/pvp-core.js';
 import '../public/assets/js/mp-core.js';
+import '../public/assets/js/mpw-core.js';
 const PVP = globalThis.PvpCore;
 const MP = globalThis.MpCore;
+const MPW = globalThis.MpwCore;
 
 const json = (data, status = 200, extra = {}) =>
   new Response(JSON.stringify(data), {
@@ -893,35 +895,43 @@ async function roomUpdate(env, code, check, fn){
 function pvpAuth(room,b){ const p=room&&room.players.find(x=>x.id===b.id); return p&&p.token===b.token?p:null; }
 const roomCode = v => String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
 
-// Rotas comuns às duas salas (PvP 1x1 e Guerra MP): só muda o núcleo de regras.
+// Rotas comuns às salas: PvP 1x1, Guerra MP (turnos) e Guerra Fiel (vida nativa + guerra compartilhada).
+// Cada tipo só muda o núcleo de regras e as operações aceitas.
+const ROOM_KINDS = {
+  pvp: { core: () => PVP, mode: 'pvp', max: 4000, ops: ['close', 'act'] },
+  mp: { core: () => MP, mode: 'mp', max: 8000, ops: ['close', 'act', 'force'], tick: true },
+  mpw: { core: () => MPW, mode: 'mpw', max: 120000, ops: ['close', 'report', 'feed', 'leave', 'force'], tick: true },
+};
+const roomMode = room => room.mode || 'pvp'; // salas PvP antigas não gravavam mode
 async function roomApi(request, env, url, kind){
   if(!env.DB) return json({ok:false,error:'no_db'},503);
   await ensureSchema(env);
-  const C = kind==='mp' ? MP : PVP;
-  const isMine = room => kind==='mp' ? room.mode==='mp' : room.mode!=='mp';
-  const op=url.pathname.slice(kind==='mp'?8:9);
+  const K = ROOM_KINDS[kind], C = K.core();
+  const isMine = room => roomMode(room) === K.mode;
+  const op = url.pathname.slice(('/api/' + kind + '/').length);
   if(op==='state'){
-    const code=roomCode(url.searchParams.get('code')), id=url.searchParams.get('id')||'';
-    if(kind==='mp'){
+    const code=roomCode(url.searchParams.get('code')), id=url.searchParams.get('id')||'', watch=url.searchParams.get('watch')||'';
+    if(K.tick){
       // avanço automático por inatividade também passa pelo controle otimista
-      const u=await roomUpdate(env,code,isMine,room=>MP.maybeTimeout(room,Date.now())?{ok:true}:{ok:true,noop:true});
+      const u=await roomUpdate(env,code,isMine,room=>C.maybeTimeout(room,Date.now())?{ok:true}:{ok:true,noop:true});
       if(!u.room) return json({ok:false,error:'room_not_found'},404);
-      return json({ok:true,room:MP.view(u.room,id)});
+      return json({ok:true,room:C.view(u.room,id,watch)});
     }
     const room=await pvpLoad(env,code);
     if(!room||!isMine(room)) return json({ok:false,error:'room_not_found'},404);
     return json({ok:true,room:C.view(room,id)});
   }
   if(request.method!=='POST') return json({ok:false,error:'method'},405);
-  if(await slowDown(env,request,kind)) return SLOW();
-  const b=await readJson(request,kind==='mp'?8000:4000); if(!b) return json({ok:false,error:'bad_json'},400);
+  const b=await readJson(request,K.max); if(!b) return json({ok:false,error:'bad_json'},400);
   const id=str(b.id,ID); if(!id) return json({ok:false,error:'bad_id'},400);
+  // a Guerra Fiel manda relatório a cada noite e registro a cada 20 s: o limite conta por jogador, não por IP
+  if(await slowDown(env,request,kind==='mpw'?kind+':'+id:kind)) return SLOW();
   if(op==='create'){
     let code=pvpCode(), tries=0; while(await pvpRow(env,code)&&tries++<8) code=pvpCode();
-    const token=pvpTok();
-    const room=kind==='mp'
-      ? MP.createRoom(code,id,token,b.player||{},Math.floor(Math.random()*1e9),b.npcPool)
-      : PVP.createRoom(code,id,token,b.player||{},Math.floor(Math.random()*1e9));
+    const token=pvpTok(), seed=Math.floor(Math.random()*1e9);
+    const room=kind==='mp' ? MP.createRoom(code,id,token,b.player||{},seed,b.npcPool)
+      : kind==='mpw' ? MPW.createRoom(code,id,token,b.player||{},seed,b.opt||{})
+      : PVP.createRoom(code,id,token,b.player||{},seed);
     await pvpInsert(env,room);
     return json({ok:true,code,token,room:C.view(room,id)});
   }
@@ -932,15 +942,18 @@ async function roomApi(request, env, url, kind){
     if(u.res.error) return json({ok:false,error:u.res.error},u.status);
     return json({ok:true,code,token,room:C.view(u.room,id)});
   }
-  if(!['close','act','force'].includes(op)||(op==='force'&&kind!=='mp')) return json({ok:false,error:'not_found'},404);
+  if(!K.ops.includes(op)) return json({ok:false,error:'not_found'},404);
   const u=await roomUpdate(env,code,isMine,room=>{
     if(!pvpAuth(room,b)) return {error:'bad_token',status:403};
     if(op==='close') return C.closeRoom(room,id);
-    if(op==='force') return MP.forceAdvance(room,id);
+    if(op==='force') return C.forceAdvance(room,id);
+    if(op==='report') return C.report(room,id,b.rep||{});
+    if(op==='feed') return C.feed(room,id,b);
+    if(op==='leave') return C.leave(room,id);
     return kind==='mp'?MP.act(room,id,b.action,b.target):PVP.act(room,id,b.action);
   });
   if(u.res.error) return json({ok:false,error:u.res.error},u.status);
-  return json({ok:true,room:C.view(u.room,id)});
+  return json({ok:true,room:C.view(u.room,id,b.watch||'')});
 }
 
 export default {
@@ -974,6 +987,7 @@ export default {
       }
       if (url.pathname.startsWith('/api/pvp/')) return await roomApi(request, env, url, 'pvp');
       if (url.pathname.startsWith('/api/mp/')) return await roomApi(request, env, url, 'mp');
+      if (url.pathname.startsWith('/api/mpw/')) return await roomApi(request, env, url, 'mpw');
       if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
     } catch (e) {
       if (e instanceof TooBig) return json({ ok: false, error: 'too_big' }, 413);
