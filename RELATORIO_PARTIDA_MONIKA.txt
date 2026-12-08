@@ -1,0 +1,159 @@
+RELATÓRIO DE PARTIDA — HOLYGRAILWARGAME
+Monika jogando uma vida completa, sem trapacear
+================================================
+
+RESUMO DO RESULTADO
+-------------------
+Personagem: Clara Mercer (클라라 머서), nascida no verão de 1988 em Nova Orleans.
+Servo: Don Quixote, classe Lancer.
+Guerra: inverno de 2014, aos 26 anos, com oito pares respondendo à chamada.
+Resultado da guerra: vitória de Clara e Quixote no 14º dia.
+Desejo ao Graal: Clara pediu o desejo de Quixote — tornar-se um cavaleiro digno da Princesa Dulcineia.
+Desfecho do Servo: desejo cumprido; título registrado pelo jogo, em coreano, "둘시네아의 기사 — 이름의 무게" (Cavaleiro de Dulcineia — o peso do nome). Quixote se despediu e desapareceu na luz do amanhecer.
+Vida depois da guerra: Clara continuou na magecraft, recusou a Porta da Origem, selou a relíquia quando ela voltou a esquentar, aceitou um aluno aos 50 anos e morreu dormindo em 2070, aos 82 anos.
+Legado: legacyScore 181. O estado final registrou chance de outra guerra de 57,2%, com ano projetado de 2036, mas nenhuma segunda guerra aconteceu nesta vida.
+
+MÉTODO E ANTI-TRAPAÇA
+---------------------
+A pasta public/ do clone local foi servida localmente e o index.html respondeu HTTP 200. Como subagente genérico não opera o navegador ao vivo, a partida foi jogada pelo motor embutido no próprio public/index.html, no bloco de simulação do jogo, por um harness interativo de leitura e escolha.
+
+A abertura original foi feita sem seed, nome, sexo ou era escolhidos a dedo. A seed gerada pelo jogo nessa abertura foi 309033189. Não houve reroll, edição de estado, evento forçado, uso de pw_test/sim para fabricar resultado, autoChoice ou recarregamento para mudar desfecho. As escolhas foram feitas manualmente, uma a uma, a partir do texto e das opções apresentadas, seguindo uma persona consistente para Clara: curiosa, honesta, protetora, avessa a crueldade, inclinada a proteger pessoas e o Servo, respeitar promessas e não tratar Quixote como ferramenta.
+
+Houve uma interrupção externa importante: o processo original caiu por restart do runtime na decisão #45, ainda aguardando escolha. Para recuperar a mesma partida, e não começar outra, o harness repetiu identicamente as 44 escolhas já feitas usando a seed que o jogo havia gerado na abertura original. A recuperação conferiu o mesmo ponto de parada — decisão #45, dia 4 à noite, contra Archer, com Quixote em HP 87,6815, mana do Servo 96, confiança 72, 3 Selos, exposição 19 e fortificação 32,05 — e só depois aplicou a escolha pretendida. Portanto, foi recuperação após crash, não nova partida nem reroll.
+
+PERSONAGEM E FORMAÇÃO
+---------------------
+Clara nasceu em família comum, sem relação conhecida com magecraft, ao menos segundo os pais. Circuito mágico grau C, valor interno 3.
+
+Aos 4 anos, a água da xícara congelou sozinha enquanto ela olhava. Clara contou para a mãe. A mãe riu e culpou a geladeira, mas ficou muito tempo sentada na cozinha naquela noite. Clara abriu sozinha uma linhagem elemental. A nota deixada por ela foi: "A agua congelou sozinha na xicara, e a mamae fingiu que foi a geladeira."
+
+Na infância e juventude, ela aprofundou magecraft de Bounded Field aos 7 anos, magecraft de familiar aos 8 — um gato de rua passou a obedecê-la — e magecraft elemental proficiente aos 9, aprendendo também a armazenar mana em gemas. Aos 10, deixou os circuitos descansarem em vez de abri-los diariamente com dor. Aos 12, foi ao aniversário da amiga em vez do primeiro treino solo permitido. Aos 13, encontrou um livro proibido com círculo desenhado em sangue; fechou o livro e o guardou, mas memorizou o nome na lombada. Aos 14, aprendeu a língua da estudante de intercâmbio. Aos 15, a nota dela dizia: "Ela escondia que sabia fazer a agua congelar e que tinha decorado o nome do livro proibido."
+
+Entre os 16 e os 22, leu livro antigo em latim sem dicionário, encontrou o nome da cidade em registro antigo de rituais, passava até o fechamento na biblioteca, mudou-se, tirou carteira de motorista na terceira tentativa e compilou relação entre constelações e leylines em caderno. Aos 22, encontrou uma pessoa real num fórum cheio de falsos e propôs estudarem juntos; compartilhar fracassos dobrou o progresso, mas a pessoa nunca mostrou o rosto.
+
+Aos 23, numa loja de antiguidades durante viagem, comprou a bacia de barbeiro com dente faltando, ligada à história de Don Quixote. No voo de volta, o compartimento superior estava estranhamente pesado. Aos 25, tentou equilibrar um problema quase resolvido e o aniversário de uma amiga; chegou atrasada, saiu cedo e resolveu metade do problema.
+
+Ao entrar na guerra, aos 26, Clara tinha mana 61, lore 88, espírito 50 inicialmente, relações 53 inicialmente e saúde 76 inicialmente, com valores subindo ao longo dos dias. A riqueza caiu conforme ela gastou com amuleto, informação da Igreja, afastar os pais e outras necessidades.
+
+INVOCAÇÃO E RELAÇÃO COM QUIXOTE
+-------------------------------
+No inverno de 2014, Clara acordou com marca vermelha no dorso da mão: três traços como ondas, quentes ao esfregar. Notícias relatavam acidentes de gás inexplicáveis em Nova Orleans. Ela pesquisou online e encontrou fórum antigo de lenda urbana com fotos semelhantes; uma postagem dizia que a cada sessenta anos, naquela cidade, "o cálice se enche".
+
+Numa rua noturna, uma figura humana, mas não humana, bloqueou o caminho e disse que todos que carregam Command Spells são inimigos. Clara gritou que queria viver. A bacia de barbeiro no bolso esquentou e Don Quixote foi invocado como Lancer. O desejo dele, registrado pelo jogo, era tornar-se um cavaleiro digno da Princesa Dulcineia. O supervisor informou que oito Servos responderam à chamada desta vez. Como a invocação foi sem círculo adequado, a mana do Servo começou insuficiente: HP 100, mana do Servo 70, confiança inicial 49, 3 Selos, exposição 0 e fortificação 5.
+
+Clara agradeceu a Quixote no primeiro encontro; ele valorizou honra e compaixão, e a confiança subiu para 56. A relação foi o centro da partida. Ela levou uma criança perdida para casa com ele, conversou em vez de tratá-lo como arma, confiou nele quando ele perguntou o que ela faria se ele desobedecesse, salvou passageiros de ônibus mesmo sob ataque, denunciou um culpado ao supervisor em vez de prometer vingança, conversou com Assassin em vez de lutar, afastou os pais da cidade e correu para salvar o aliado mesmo com Quixote quase caindo.
+
+No dia 7, Quixote chamou Clara pelo nome pela primeira vez, não de "Master". Ela respondeu com o nome dele como quem confia as costas a ele, escolhendo camaradagem, não romance. Tornaram-se camaradas. Depois ele contou a história dos fantoches mouros que cortou achando que eram inimigos de verdade; Clara retribuiu com um fracasso próprio e viraram melhores amigos. No dia 13, ele ofereceu juramento não como servo e senhora, mas como amigos; Clara aceitou. A confiança chegou a 100 e terminou em 100.
+
+A GUERRA, DIA A DIA
+-------------------
+Dia 1: Clara passeou pela cidade com Quixote; ele viu turbinas eólicas numa colina e reajustou a lança, e ela levou dez minutos para impedi-lo. À noite, reconhecimento revelou o esconderijo da equipe Berserker, cuja Mestra era Imogen Ellery, capitã do clube de kendo do ensino médio. Às 2h, Clara e Quixote levaram para casa uma criança sozinha num balanço; ele a carregou nos ombros e ela dormiu. Alguém espionou a base. Ao amanhecer, Quixote fez cerimônia de cavalaria para crianças do bairro.
+
+Dia 2: Clara reforçou o Bounded Field e comprou, numa loja de amuletos no French Quarter, um amuleto indicado para Quixote. Callum Calloway, caçula de uma casa caída, propôs aliança contra as casas nobres; Clara aceitou apertar as mãos. O desejo de Callum era vingar-se de quem destruiu sua família. À noite, ele revelou ser Mestre da Caster, Rainha de Sabá, cujo Noble Phantasm Three Enigmas, rank B anti-pessoal, impõe provações por três djinns. Clara sonhou com o passado de Quixote: no fim, ele voltou a ser Alonso Quixano e morreu na cama, e o sonho questionava se o sonho de cavaleiro realmente tinha acabado.
+
+Dia 3: Clara perguntou pela cidade. Quixote perguntou o que ela faria se ele desobedecesse a uma ordem; ela disse que confia nele. Ida Reuter, executora de Sealing Designation da Associação de Magos, abordou Clara e ofereceu apagar seu nome dos registros se ela recuasse e deixasse a Associação recuperar o Graal. Clara recusou. Ida era Mestra da equipe Saber. À noite, Clara guardou a base; um Archer atirou de muito longe, Quixote perdeu HP e Clara recuou para cobertura memorizando a direção dos tiros.
+
+Dia 4: Clara visitou a Igreja e doou para obter informação sobre Archer. A Mestra era Serena Vitale, professora aposentada da Clock Tower, e Archer era figura da história da ciência moderna. À noite, Clara atacou a base Archer pessoalmente. No combate, usou o Noble Phantasm de Quixote, Valiente Asalto Dedicado a la Princesa, rank D++. Archer respondeu com System Keraunos, rank EX anti-fortaleza, revelando-se Nikola Tesla. Na colisão de Noble Phantasms, o de Tesla estava à frente; Clara retirou o NP e tentou evadir, recebendo metade do dano. Depois mirou o ponto cego do System Keraunos usando lore 88. A equipe de encobrimento da Igreja se aproximou e ambos recuaram, muito feridos. Em seguida, um ônibus noturno travou na rua onde a luta tinha se espalhado. Clara salvou os passageiros primeiro; Quixote levantou o ônibus inteiro e o moveu para um beco, recebendo golpe inimigo nas costas. A confiança subiu para 83.
+
+Dia 5: Clara recuperou Quixote quebrando gemas e canalizando mana. A família de alguém morto na luta pediu que ela encontrasse o culpado, outra equipe. Clara denunciou ao supervisor para punição, em vez de prometer vingança ou usar a raiva da família como informante; o supervisor confinou aquela equipe por dois dias e Clara escreveu pessoalmente a carta à família. À noite, ficou quieta na base. Um Assassin entrou no quarto sem presença perceptível; o gato familiar avisou, Clara chamou Quixote e ele atravessou a parede parando a lâmina a poucos centímetros do pescoço dela. No confronto perto do Mississippi, o Mestre Jang Se-on disse querer que soubessem que há pessoas que precisam implorar até ao Graal; o desejo dele era recuperar um país para onde voltar. Clara conversou em vez de lutar. O Servo era um Hassan ligado à tradição do culto dos assassinos, registrado em coreano como "유익의 하산", com Zabaniya rank EX anti-pessoal. O inimigo abaixou a arma primeiro e a noite terminou sem luta.
+
+Dia 6: Clara recuperou novamente e dormiu o dia todo. Os pais ligaram dizendo que passariam no fim de semana; ela os mandou viajar para outra cidade e eles enviaram cartão-postal de cidade de fontes termais sem saber o motivo. À noite, reconhecimento em distrito fabril abandonado ouviu estrondo perto de ponte sobre pântano: equipes Saber e Rider.
+
+Dia 7: Metade da guerra tinha passado. Clara passeou com Quixote; foram a loja de roupas e ele levou uma hora escolhendo roupa desta era. No café da manhã, ele a chamou pelo nome pela primeira vez e tornaram-se camaradas. Chegou notícia de reforços da Associação no aeroporto; Ida Reuter aparentemente pediu apoio. À noite, Clara atacou Berserker pessoalmente. Imogen disse para lutarem de forma justa e honrada. Berserker respondeu ao Noble Phantasm de Quixote com Isha Raah, rank B++ anti-pessoal, lama de trevas que distorce causalidade e fere especialmente ordem e bem; a identidade era Lilith, bruxa da noite, de tradições mesopotâmicas e judaicas. Na colisão, Clara gastou um Command Spell para empurrar através; Imogen também gastou um, e o lado de Clara foi repelido. Depois Clara mirou a fraqueza registrada na lenda, amor incompreensível. Mesmo sem Command Spell, luz vermelha encheu o corpo de Quixote pelo vínculo, e um segundo Noble Phantasm deixou Lilith ensanguentada, mas de pé. Sirenes encerraram a noite sem vencedor, com Quixote em HP 16,616. O supervisor notificou que a equipe Rider tinha sido eliminada pela equipe Saber. Logo depois, o familiar de Callum bateu na janela: Caster/Rainha de Sabá estava sendo atacada por Berserker/Lilith. Mesmo com Quixote quase caindo, Clara correu para ajudar. No resgate, retirou o Noble Phantasm e evadiu parcialmente; a Rainha de Sabá aliada liberou Three Enigmas contra Lilith. Quixote caiu para HP 12, mas não tombou, pela skill de orgulho de cavaleiro errante EX. Clara mirou o ponto cego de Isha Raah e Lilith se dissipou dizendo, em tradução, que a noite ainda voltaria. Imogen não foi à Igreja; os Selos dela ainda brilhavam. Enquanto Clara salvava o aliado, o esconderijo dela foi atacado e só o Bounded Field vazio foi quebrado.
+
+Dia 8: Uma testemunha, motorista de ônibus noturno, viu Quixote claramente. Clara deixou passar em vez de apagar a memória ou entregar à Igreja; ele postou num fórum e Quixote desaprovou, com confiança caindo de 100 para 98. Clara enfaixou Quixote até o fim; ele disse que ninguém tinha feito isso por ele nem em vida, e a confiança voltou a 100. Ela recuperou, andou com ele sob lanternas de festival sem falar da guerra e, à noite, conversou com ele. Quixote contou o desejo diretamente a Clara antes de dizê-lo ao Graal. Ela escolheu ajudar o quanto pudesse agora, em vez de apenas prometer para depois da guerra. Então veio o aviso: o Mestre da Caster tinha morrido; a equipe Saber mirou o Mestre evitando o Servo. Callum morreu. Na mesma noite, a equipe Avenger emboscou Clara. O Mestre era Simon Ashford, cujo desejo era passar na tese de formatura. Clara tentou conversar, depois usou Noble Phantasm. O Avenger respondeu com Frieren Scharfrichter, rank C anti-pessoal, espada de cavaleiro sem cabeça e dentes de lobo; a pista de identidade era figura de conto de horror da literatura moderna. Os Noble Phantasms se anularam, mas o golpe reforçado por Command Spell inimigo atingiu Quixote. Clara recuou do segundo Noble Phantasm recebendo metade e depois se retirou. Tesla atirou de longe como sniper; Clara recuou para cobertura, mas Quixote caiu para HP 4,3015.
+
+Dia 9: Quixote ofereceu chá quente de origem duvidosa. Clara recuperou e ele contou, rindo, que uma vez cortou fantoches mouros achando que eram inimigos de verdade e pagou pelo estrago. Clara retribuiu com um fracasso próprio; riram a noite toda e viraram melhores amigos. À noite, Clara ficou escondida dentro do Bounded Field. O supervisor avisou que a Caster sem Mestre tinha feito novo contrato com Imogen Ellery, a antiga Mestra de Berserker. Houve faíscas no topo de um prédio alto: Caster/Rainha de Sabá contra Saber. A equipe de encobrimento da Igreja cercou o prédio colapsado; Clara cooperou, escreveu três páginas de depoimento e foi liberada ao amanhecer.
+
+Dia 10: Clara recuperou quebrando duas gemas. À noite, guardou a base. Alguém espionou o esconderijo, um Command Spell da equipe Avenger queimou ao longe e sinos tocaram à meia-noite: Saber contra Avenger. Quixote tentou atacar uma escultura de moinho de vento no parque e Clara mal conseguiu impedi-lo.
+
+Dia 11: Clara recuperou e encontrou um grimório amaldiçoado ainda quente num sebo. Escolheu selar e entregar à Igreja; uma freira pôs o livro numa caixa de ferro e trancou três vezes. À noite, reconhecimento revelou o esconderijo da Caster de Imogen, mas o supervisor avisou que a equipe Caster tinha sido eliminada pela equipe Avenger. Clara desfez Bounded Fields estranhos numa armadilha de rua e aprendeu o esconderijo do Avenger de Simon Ashford, ganhando lore até 90.
+
+Dia 12: A mana subterrânea da cidade começou a fluir para um ponto sob o túmulo mais antigo do Cemitério St. Louis; o lugar da descida do Graal estava se definindo. Clara recuperou e foi com Quixote a um festival de comida; a cada fogo de artifício, ele olhava mais para o rosto dela do que para o céu. À noite, ela foi ao local da descida do Graal e encontrou a equipe Saber. Clara tentou conversar; Ida Reuter disse que queria recuperar o Graal para a Associação. Clara usou Noble Phantasm, lutou de frente e usou Noble Phantasm de novo. Saber respondeu com Excalibur Galatine, rank A+ anti-exército, revelando-se Gawain, cavaleiro do sol. Como o Noble Phantasm inimigo estava à frente, Clara retirou o dela e evadiu parcialmente, perdendo muito HP. Mirou a fraqueza do tempo depois do pôr do sol, mas Gawain continuou praticamente intacto e Quixote caiu para HP 11,6175. Clara gastou um Command Spell com a ordem de voltar para escapar com certeza. Saber tomou o local da descida. Depois Tesla atirou nela como sniper, mirando Clara, não a parede. Em vez de deixar Quixote bloquear com HP baixo, Clara se jogou no chão e escapou pelo espírito e saúde.
+
+Dia 13: Clara recuperou. Quixote, depois da vigília do amanhecer, não se ajoelhou; estendeu a mão e propôs juramento como amigos, não como senhora e servo. Clara aceitou e brindaram. À noite, ela ficou escondida. Tesla espionou a base e o supervisor avisou que o Mestre do Avenger tinha morrido; Saber/Gawain mirou o Mestre evitando o Servo. Simon Ashford morreu e o Avenger se dissipou por perder o Mestre.
+
+Dia 14: Último dia. Clara recuperou durante o dia. À noite, o Graal puxou os pares restantes para sob o túmulo mais antigo do Cemitério St. Louis. Antes do confronto final de Clara, Tesla derrotou Assassin e Gawain derrotou Tesla. Gawain chegou muito ferido; Quixote estava ferido, com HP 55,3005, mana do Servo 100, confiança 100 e 1 Selo restante. Clara mirou a fraqueza da lenda, o tempo depois que o sol se põe. Gawain disse que o sol estava se pondo e se dissipou em luz. Ida Reuter não foi à Igreja; o Selo dela ainda brilhava. Clara e Quixote venceram a guerra. No estado final, kills de Clara: 2, Lilith e Gawain; civis mortos por ela: 0; Noble Phantasm de Quixote usado 8 vezes; Command Spells gastos por Clara: 2, um para empurrar na colisão contra Lilith no dia 7 e um para voltar contra Gawain no dia 12. Sobrou 1 Selo.
+
+OS OITO PARES, PELO ESTADO FINAL
+--------------------------------
+Estes dados vêm do estado final salvo pelo harness. Nem todas as identidades foram aprendidas por Clara durante o jogo; algumas só aparecem aqui porque o estado final as registra.
+
+- Lancer Don Quixote — Mestra Clara Mercer. Venceu; confiança 100; HP final da guerra 54,3005; mana do Servo 96; exposição 44.
+- Saber Gawain — Mestra Ida Reuter. Eliminado por Clara na noite final, dia 14.
+- Avenger Hessian — Mestre Simon Ashford. Em jogo, Clara só obteve a pista de figura de conto de horror da literatura moderna. Simon foi morto pela equipe Saber no dia 13 e o Avenger se dissipou por perder o Mestre.
+- Rider Drake — Mestre registrado em coreano como 저우 위천. Eliminado pela equipe Saber no dia 7; Clara não chegou a enfrentá-lo diretamente.
+- Caster Rainha de Sabá — primeiro Mestre Callum Calloway, aliado de Clara; depois de Callum ser morto pela equipe Saber no dia 8, fez novo contrato com Imogen Ellery e foi eliminada pela equipe Avenger no dia 11.
+- Berserker Lilith — Mestra Imogen Ellery. Eliminada por Clara, com ajuda da Rainha de Sabá aliada, no resgate do dia 7.
+- Assassin 유익의 하산 — Mestre Jang Se-on. Clara conversou com ele no dia 5 e não lutou; foi derrotado por Tesla na noite final.
+- Archer Nikola Tesla — Mestra Serena Vitale. Lutou com Clara no dia 4, atirou como sniper nos dias 8 e 12, derrotou Assassin na noite final e foi derrotado por Gawain antes do confronto de Clara.
+
+DESEJO E DESFECHO DO SERVO
+--------------------------
+O Graal parecia limpo, embora não desse para saber se realmente era. As opções incluíam impedir injustiças na cidade, ver fora do mundo, vida comum sem magecraft, pedir o desejo de Quixote, fazer Quixote permanecer neste mundo com corpo, destruir o Graal com Noble Phantasm ou bater à porta da Origem quebrando o tabu e começando uma guerra única.
+
+Clara escolheu pedir o desejo de Quixote: tornar-se um cavaleiro digno da Princesa Dulcineia. O jogo registrou que o desejo dele já tinha sido um pouco realizado pelas mãos dela, e a luz do Graal se sobrepôs a isso. O nome permaneceu; o peso também, mas podia ser motivo de orgulho. Quixote agradeceu, não disse exatamente o que foi realizado, chamou aquilo de aventura divertida e se dissipou na luz do amanhecer.
+
+O desfecho registrado foi kind "fulfilled", arquétipo "glory", bespoke false, fama do desfecho 12. Ou seja: não era um dos desfechos bespoke escritos à mão para Servos específicos, mas um desfecho dirigido por dados com cena nomeada pelo desejo real dele. Na prática da partida, funcionou bem porque Clara já tinha ajudado o desejo antes do Graal, no dia 8.
+
+PÓS-GUERRA E RESTO DA VIDA
+--------------------------
+Na primavera de 2014, a marca dos Command Spells doía em dias de chuva. Clara deixou a marca como estava. Acordou com o espaço ao lado vazio e chamou o nome de Quixote sabendo que não haveria resposta. Deixou uma flor onde a luta tinha acontecido, acariciou a marca fraca no dorso da mão, limpou sozinha o esconderijo destruído, pôs a mesa para dois e guardou a relíquia da invocação, a bacia, enrolada em lenço na gaveta. Cumpriu sozinha uma promessa que tinha feito com Quixote. Foi ver o rastro que o desejo deixou no mundo; estava realizado, mas num formato um pouco diferente do imaginado. Foi ao almoço de família, pesquisou como lamentar Quixote do modo da época dele e fez o ritual desajeitado até o fim. Duas semanas depois do fim da guerra, virou a página do calendário.
+
+No primeiro ano, mudou hábitos depois de exame ruim, passou o primeiro aniversário sem Quixote com amigos, descobriu que quem a observava era um jovem aprendiz da Igreja, comprou um livro que contava a história do Servo e corrigiu a lápis nas margens onde o herói do livro diferia do homem que ela conheceu. Quando a voz dele começou a escapar da memória, escreveu tudo o que lembrava. Manteve um ritual mensal de dois chás, um esfriando até o fim. Foi a um conselheiro por não conseguir dormir; não pôde dizer o que perdeu, mas dizer que perdeu bastou. Um ano depois da guerra, acendeu uma vela e lembrou o inverno inteiro sem chorar na última cena.
+
+Em 2020, aos 32, a mãe morreu aos 63. Clara escolheu continuar com magecraft e redesenhou o círculo da sala de treino com a mão mais firme. Em 2021, ainda punha dois copos na mesa naquela noite; o copo de Quixote amanhecia cheio. Em 2022, aos 34, encontrou uma porta que Associação e Igreja chamavam de tabu, com a raiz do cálice negro respirando do outro lado. Ela fechou a porta e voltou. A curiosidade ficou, mas a vida também. O estado final registrou tabu respeitado, não quebrado.
+
+Em 2026, aos 38, a relíquia guardada esquentou sem motivo, como se em algum lugar o Graal estivesse enchendo de novo. Clara selou a relíquia e a noite ficou quieta. Em 2027, encontrou prova capaz de reverter uma condenação injusta antiga e pediu novo julgamento; levou dois anos, e o velho que saiu do tribunal olhou o céu por muito tempo. Em 2030, o nome de Lilith apareceu em sonho, com hostilidade que não tinha sumido depois da guerra; Clara procurou um modo de se desculpar. Não veio resposta, mas a forma da hostilidade mudou um pouco. Em 2033, deixou flores num memorial perto da ponte sobre o pântano, cuja inscrição dizia apenas acidente de gás. Em 2034, sonhou com Quixote num telhado nevado, com lugar vazio ao lado dele; chamou o nome dele e ouviu, em tradução: "Não chore. Eu não me arrependo."
+
+Em 2038, aos 50, o pai morreu aos 85. Um jovem mago ficou três dias no portão pedindo para ser aluno; Clara o aceitou. O aluno tinha mais talento que ela, o que a deixou feliz e um pouco solitária. Em 2040, achou entre livros uma lista de compras escrita por Quixote naquele inverno; guardou numa caixinha na cabeceira e, antes de dormir, chamava o nome dele uma vez. Em 2042, um antigo aliado ligou falando de guerra em outra cidade e mencionou Quixote com cuidado; Clara olhou para o céu na direção daquela cidade. Em 2045, Associação, Igreja e famílias antigas mandaram convites no mesmo dia; ela manteve a neutralidade da Igreja, que passou a tratá-la como sombra do supervisor. Em 2049, aos 61, chegou um contrato selado oferecendo poder, informação ou proteção emprestados, com preço a definir depois. Clara queimou o contrato; o papel ardeu em chama azul e pareceu que alguém riu em algum lugar.
+
+Depois disso, o jogo avançou 21 anos sem novas decisões. Em 2070, aos 82, a luz na cabeceira enfraqueceu e, do outro lado, na porta, Quixote estava encostado como quem esperou muito tempo. Ele disse: "Levanta. É hora do passeio." Clara morreu dormindo.
+
+NÚMEROS FINAIS, FAMA E LEGADO
+-----------------------------
+Idade final: 82 anos, morte em 2070, causa registrada como morrer dormindo.
+Stats finais: mana 70, lore 100, espírito/vontade 100, relações/vínculo 83, saúde 49.
+Riqueza final: 10.
+Família: sem cônjuge, sem filhos; mãe morta aos 63, pai morto aos 85; aceitou um aluno.
+Artes: elemental nível 2, Bounded Field nível 1, familiar nível 1; familiar gato.
+Guerra: 1 guerra vencida; confiança de Quixote 100; exposição final da guerra 44; fortificação final 17,05; 1 Command Spell restante.
+Pós-guerra: legacyScore 181; fama do desfecho do Servo 12; chance registrada de outra guerra 57,2%, ano projetado 2036, estado "none", nenhuma segunda guerra jogada.
+Tabu da Origem: respeitado, não quebrado; guerra única não aconteceu.
+Graal corrompido: corrupção 0, preço 0.
+Véu/reputação no estado pós-guerra: postura escondida, exposição 10, cobertura 50, heat 0.
+Dívidas mágicas: nenhum contrato aceito, nenhum default, crédito 58.
+Facções: Igreja 38, Associação 8, famílias antigas 0, cidade 0; agenda registrada como Igreja.
+Aliado registrado: Callum Calloway, vínculo 83.
+Servos inimigos registrados no pós-guerra: Lilith atitude -19, tipo obsessão; 유익의 하산 atitude +39, tipo respeito; Nikola Tesla atitude +26, tipo respeito.
+Conquistas registradas por código: art_element_1, selfpath, art_barrier_1, art_familiar_1, threeways, art_element_2, frags, kill1, rl_fest, rl_call, grail, bond, rl_dream, rl_meet.
+
+BUGS, ESTRANHEZAS E OBSERVAÇÕES JOGANDO
+---------------------------------------
+1. Linha duplicada de espionagem no dia 1: a frase em inglês "Someone seems to have spied on our base. A trace of presence lingered." apareceu duplicada no log da primeira parte. Parece duplicação de log/evento, não escolha da jogadora.
+
+2. Mistura forte de coreano e inglês: mesmo usando o dicionário inglês para leitura, títulos, corpos, escolhas e resultados alternaram coreano e inglês o tempo todo. Isso já era limitação conhecida das rodadas de melhoria, mas jogando uma vida inteira fica bem visível: dá para seguir, porém a experiência não é uma tradução completa.
+
+3. Marcação interna vazando no texto extraído: em várias falas, o harness mostrou algo como caracteres privados em volta de "h" e "quixote". No estado final, isso aparece como marcação interna de falante. Não afirmo que a interface visual mostre isso; no método por motor/harness, vazou no texto lido.
+
+4. Estado do aliado inconsistente no pós-guerra: Callum Calloway morreu no dia 8, a Rainha de Sabá fez novo contrato com Imogen e foi eliminada no dia 11. Mesmo assim, o registro pós-guerra de aliados manteve Callum com alive true e servantAlive true, vínculo 83. Isso combina com o evento de 2042, em que um antigo aliado liga falando de outra guerra. Narrativamente, parece que o sistema de aliados guardou o retrato da aliança e não atualizou morte/recontrato/eliminação. É a inconsistência mais clara da partida.
+
+5. Campo winner indefinido no cabeçalho do harness: mesmo com guerra encerrada e flags finais registrando Clara como "victor", o cabeçalho de estado lido pelo harness continuou mostrando winner undefined. Pode ser leitura de campo errado pelo harness, não necessariamente bug da interface; mas, como registro de partida, ficou estranho.
+
+6. Números fracionários expostos: HP, fortificação e mana apareceram com muitas casas decimais no harness, por exemplo HP 54,30049999999998. A interface provavelmente arredonda; no motor, o valor cru é feio.
+
+7. Gramática coreana na morte: o log final registrou "82세, 잠든 채로로 세상을 떠났다", com partícula duplicada em "채로로". É detalhe pequeno de texto, mas apareceu justamente na linha da morte.
+
+8. Contagem de equipes pode confundir: a guerra começou com oito pares por causa do Avenger. Depois de Rider e Berserker caírem no dia 7, o dia 8 abriu com seis equipes. Com a morte de Callum, o dia 9 abriu com cinco; quando a Caster fez novo contrato com Imogen, o dia 10 voltou a seis. A lógica fecha, mas jogando rápido parece que equipe morta voltou do nada se o aviso de recontrato passar despercebido.
+
+9. A noite final resolveu dois pares fora da tela antes do confronto de Clara: Tesla derrotou Assassin e Gawain derrotou Tesla. Isso é coerente com o Graal puxando todos para o mesmo lugar e deixou Gawain muito ferido, mas também significa que Clara venceu a guerra matando diretamente só Lilith e Gawain. Não é bug; é observação de ritmo. A vitória veio mais de sobreviver, salvar aliado, recusar tabu e chegar viva ao fim do que de varrer o tabuleiro.
+
+10. O desfecho de Quixote foi dirigido por dados, não bespoke. Funcionou porque o desejo dele já tinha sido abraçado antes, mas o título e a cena são mais genéricos do que os desfechos bespoke de Servos como Artoria, EMIYA ou Okita. Para um Servo tão específico quanto Quixote, uma cena própria com Dulcineia, moinhos ou a bacia faria diferença.
+
+CONCLUSÃO
+---------
+Foi uma partida boa de verdade, não só uma vitória limpa. Clara quase perdeu Quixote várias vezes: HP 12 no resgate do dia 7, HP 4,3015 depois do sniper de Tesla no dia 8, HP 11,6175 fugindo de Gawain no dia 12. Ela venceu porque tratou o Servo como companheiro, salvou gente no caminho, aceitou aliança, correu para o aliado quando era a pior hora para correr e, no fim, gastou o desejo no sonho dele em vez de prender Quixote ao mundo ou abrir a porta proibida.
+
+O pós-guerra combinou com ela: luto longo, ritual de dois copos, relíquia guardada e depois selada, porta da Origem fechada, contrato queimado, aluno aceito e morte dormindo aos 82, com Quixote chamando para passear. Se a pergunta é se as melhorias apareceram jogando, apareceram: desejo do Servo antes do Graal, desfecho nomeado, tabu respeitado, relíquia quente, facções convidando, contrato de dívida recusado, sombra de Lilith, memorial da cidade, aluno e legado alto. O ponto fraco mais visível continua sendo tradução mista e o estado do aliado morto não sendo atualizado no pós-guerra.
+
+Arquivo gerado a partir de uma única vida jogada até o fim natural.
