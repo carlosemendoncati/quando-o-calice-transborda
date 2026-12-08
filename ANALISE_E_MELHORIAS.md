@@ -871,3 +871,58 @@ Cloudflare: até 20.000 arquivos de até 25 MiB cada; nosso maior arquivo tem
   https://quando-o-calice-transborda.carlosemendonca.workers.dev
   (home 200 com room-ui.js, `/api/health` db:true, salas MP e PvP
   criadas no D1).
+
+## Correções e animações das salas (2026-12-08)
+
+Testado em Chrome headless de verdade (dois navegadores jogando entre si, worker
+real com D1 em memória), além dos testes de Node.
+
+### Bugs corrigidos
+
+1. **Ações simultâneas se perdiam (servidor).** Cada ação lia a sala, alterava e
+   gravava por cima. Com os dois jogadores clicando juntos, a segunda gravação
+   apagava a primeira e a rodada ficava presa para sempre. Agora `roomUpdate`
+   grava com controle otimista (`UPDATE … WHERE state = <lido>`) e repete se
+   outra requisição gravou no meio. Teste novo em `dev/pvp_test.js` (falha no
+   código antigo, passa no novo). PvP e MP passaram a usar a mesma rota
+   (`roomApi`); salas sem atividade por 3 dias são apagadas ao criar uma nova.
+2. **Lista de Servos vazia no PvP/MP.** `Sim` é `const` global, então
+   `window.Sim` é `undefined`: o seletor de Servo vinha vazio e "Criar sala"
+   quebrava. Corrigido para `typeof Sim`.
+3. **No PvP os dois cards apareciam como "caído".** O jogador do PvP não tinha o
+   campo `alive`. Agora tem, e o card considera `hp <= 0`.
+4. **`en.js` com erro de sintaxe.** A última linha começava com `sign(` em vez de
+   `Object.assign(` (patch anterior cortou o início). Lançava `ReferenceError` em
+   toda carga não coreana e perdia esse bloco de traduções.
+5. **Nome do Servo em coreano no registro da sala.** O nome enviado vinha do
+   `data-name` (cru); agora usa o texto já traduzido da opção.
+
+### Cliente das salas (`RoomUI.client`, compartilhado por PvP e MP)
+
+- Online/local decidido só ao criar/entrar: uma falha de rede no meio da partida
+  mostra "reconectando…" em vez de jogar a sala para o modo local.
+- Polling encadeado (sem requisições sobrepostas), recuo exponencial em falha,
+  pausa em aba oculta (exceto modo local), para quando a partida termina, e
+  ignora respostas atrasadas (`ver` menor).
+- Sessão (código + token) em `sessionStorage`: recarregar a página volta à sala.
+- Modo local reage ao evento `storage`: a outra aba atualiza na hora.
+- Botão "Sair da sala"/"Nova sala"; formulário some enquanto há sala ativa.
+- Nome do Mestre lembrado entre sessões; Enter no código entra na sala.
+- Botões sem mana/Selos ficam desabilitados; alvo escolhido no MP não é
+  perdido no re-render do polling; embaralhamento justo (Fisher–Yates) dos NPCs.
+- Mensagens de erro para todos os códigos da API.
+- Foco vai para o diálogo ao abrir (Esc fecha sem precisar clicar antes).
+
+### Animações (respeitam `prefers-reduced-motion`)
+
+- Cards entram em cascata; barras de HP/mana deslizam do valor antigo.
+- Dano sobe como número vermelho com tremida e clarão no card; cura, número
+  verde com brilho; quem cai desbota para cinza.
+- Faixa central na virada: "Rodada N", "Preparação", "Guerra · Dia N",
+  "Epílogo · Ano N", "Vitória"/"Derrota"/"Empate".
+- Vencedor com moldura dourada pulsante e faíscas.
+- Código da sala cai letra a letra; "×" do duelo pulsa; linhas novas do
+  registro deslizam; reticências animadas em "Aguardando…"; botão escolhido
+  pisca; ícones do menu giram no hover.
+
+Scripts alterados ganharam `?v=<hash>` no `index.html` para furar cache.

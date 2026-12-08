@@ -88,7 +88,10 @@ const P = (name, hero, power) => ({ name, hero, heroName: hero, cls: 'saber', po
     prepare(sql) {
       return { _b: [], bind(...a) { this._b = a; return this; },
         async first() { if (sql.includes('pvp_rooms')) { const s = store.get(this._b[0]); return s ? { state: s } : null; } return null; },
-        async run() { if (sql.includes('INSERT INTO pvp_rooms')) store.set(this._b[0], this._b[1]); return { meta: { changes: 1 } }; } };
+        async run() { await new Promise(r => setTimeout(r, 1)); // assíncrono de verdade: permite intercalar requisições
+          if (sql.includes('INSERT INTO pvp_rooms')) { store.set(this._b[0], this._b[1]); return { meta: { changes: 1 } }; }
+          if (sql.includes('UPDATE pvp_rooms')) { const [st, , code, prev] = this._b; if (store.get(code) !== prev) return { meta: { changes: 0 } }; store.set(code, st); return { meta: { changes: 1 } }; }
+          return { meta: { changes: 0 } }; } };
     },
     async batch(stmts) { return stmts.map(() => ({ results: [] })); },
   };

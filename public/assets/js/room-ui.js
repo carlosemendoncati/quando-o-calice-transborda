@@ -35,7 +35,7 @@
   .vs-sub{margin:4px 0 0;font-family:var(--f-story);font-size:13.5px;color:var(--dim)}
   .vs-x{flex:none;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font-size:14px;cursor:pointer}
   .vs-x:hover{color:var(--text);border-color:var(--gold)}
-  .vs-form{display:grid;gap:12px;margin-top:16px}
+  .vs-form{display:grid;gap:12px;margin-top:16px}.vs-form[hidden]{display:none}
   .vs-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:560px){.vs-grid2{grid-template-columns:1fr}}
   .vs-field{display:grid;gap:6px}
@@ -88,7 +88,58 @@
   .vs-log .entry{grid-template-columns:14px minmax(0,1fr);padding:5px 0;font-size:14.5px}
   .vs-log .entry .t{color:var(--gold)}
   .vs-busy{opacity:.55;pointer-events:none}
-  @media (prefers-reduced-motion:reduce){.sheet.vs-sheet{animation:none}}`;
+  .vs-leave{margin-left:6px}
+  /* ---- animações ---- */
+  #lb2 .l2-vs .vs-mi{animation:vsIn .6s cubic-bezier(.2,.8,.2,1) both}
+  #lb2 .l2-vs .vs-mi+.vs-mi{animation-delay:.08s}
+  #lb2 .l2-vs .vs-mi svg{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s}
+  #lb2 .l2-vs .vs-mi:hover svg{transform:rotate(-12deg) scale(1.12);filter:drop-shadow(0 0 6px rgba(230,200,140,.6))}
+  #lb2 .l2-vs .vs-mi .go{transition:transform .25s}
+  #lb2 .l2-vs .vs-mi:hover .go{transform:translateX(3px)}
+  @keyframes vsIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+  .vs-card{position:relative;transition:border-color .4s,opacity .4s,filter .6s}
+  .vs-card.vs-in{animation:vsIn .5s cubic-bezier(.2,.8,.2,1) both}
+  .vs-card.out{filter:grayscale(.85)}
+  @keyframes vsHit{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+  @keyframes vsFlash{from{background-color:rgba(192,58,69,.30)}to{background-color:var(--panel2)}}
+  .vs-card.vs-hit{animation:vsHit .45s ease,vsFlash .8s ease-out}
+  @keyframes vsHeal{0%,100%{box-shadow:0 0 0 0 rgba(120,200,140,0)}30%{box-shadow:0 0 20px 2px rgba(120,200,140,.45)}}
+  .vs-card.vs-heal{animation:vsHeal 1s ease-out}
+  .vs-float{position:absolute;right:14px;top:8px;z-index:2;font-family:var(--f-mono);font-size:21px;font-weight:700;pointer-events:none;
+    text-shadow:0 2px 8px rgba(0,0,0,.7);animation:vsFloat 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+  .vs-float.dmg{color:#ff7a84}.vs-float.heal{color:#8fe0a4}.vs-float.big{font-size:28px}
+  @keyframes vsFloat{0%{opacity:0;transform:translateY(8px) scale(.6)}15%{opacity:1;transform:translateY(-4px) scale(1.2)}100%{opacity:0;transform:translateY(-42px) scale(1)}}
+  .vs-card.vs-fall{animation:vsFall 1.1s ease both}
+  @keyframes vsFall{0%{filter:none;opacity:1;transform:none}35%{filter:brightness(2) saturate(0);transform:scale(1.02)}100%{filter:grayscale(1);opacity:.45;transform:translateY(3px)}}
+  .vs-card.vs-win{border-color:var(--gold);animation:vsWin 2.4s ease-in-out infinite}
+  @keyframes vsWin{0%,100%{box-shadow:0 0 0 1px rgba(230,190,110,.3),0 0 14px rgba(230,190,110,.12)}50%{box-shadow:0 0 0 1px rgba(230,190,110,.75),0 0 34px rgba(230,190,110,.38)}}
+  .vs-spark{position:absolute;left:50%;top:42%;width:6px;height:6px;border-radius:50%;background:#f3d892;box-shadow:0 0 8px #f3d892;
+    pointer-events:none;z-index:3;animation:vsSpark 1.2s cubic-bezier(.1,.7,.3,1) forwards;animation-delay:var(--d,0s)}
+  @keyframes vsSpark{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2)}}
+  .vs-vs{animation:vsPulse 2.6s ease-in-out infinite}
+  @keyframes vsPulse{0%,100%{text-shadow:0 0 0 rgba(192,58,69,0);transform:scale(1)}50%{text-shadow:0 0 16px rgba(192,58,69,.75);transform:scale(1.14)}}
+  .vs-code span{display:inline-block}
+  .vs-code.vs-reveal span{animation:vsDrop .55s cubic-bezier(.2,.8,.3,1.25) both;animation-delay:calc(var(--i) * 70ms)}
+  @keyframes vsDrop{from{opacity:0;transform:translateY(-16px) rotateX(75deg)}to{opacity:1;transform:none}}
+  .vs-log .entry.vs-new{animation:vsLog .45s ease both}
+  @keyframes vsLog{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+  .vs-wait::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:vsDots 1.4s steps(1,end) infinite}
+  @keyframes vsDots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+  .chip.vs-net{border-color:rgba(192,58,69,.6);color:#f0a2a8;animation:vsBlink 1.2s ease-in-out infinite}
+  @keyframes vsBlink{50%{opacity:.45}}
+  .choice.vs-picked{animation:vsPick .5s ease}
+  @keyframes vsPick{30%{transform:scale(.96);box-shadow:0 0 0 2px var(--gold)}}
+  .vs-banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:80}
+  .vs-banner b{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,5.5vw,44px);letter-spacing:.12em;color:var(--gold2);
+    padding:14px 70px;text-align:center;background:linear-gradient(90deg,transparent,rgba(10,8,14,.9) 18%,rgba(10,8,14,.9) 82%,transparent);
+    border-top:1px solid rgba(201,164,92,.5);border-bottom:1px solid rgba(201,164,92,.5);text-shadow:0 0 18px rgba(230,190,110,.45);
+    animation:vsBanner 2s cubic-bezier(.2,.8,.2,1) forwards}
+  .vs-banner b small{display:block;font-family:var(--f-story);font-size:14px;letter-spacing:.06em;color:var(--dim);margin-top:4px}
+  .vs-banner.lose b{color:#f0a2a8;border-color:rgba(192,58,69,.55);text-shadow:0 0 18px rgba(192,58,69,.5)}
+  @keyframes vsBanner{0%{opacity:0;transform:scaleX(.25)}16%{opacity:1;transform:scaleX(1)}78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
+  @media (prefers-reduced-motion:reduce){.sheet.vs-sheet,#lb2 .l2-vs .vs-mi,.vs-card.vs-in,.vs-card.vs-hit,.vs-card.vs-heal,.vs-card.vs-fall,.vs-card.vs-win,
+    .vs-vs,.vs-code.vs-reveal span,.vs-log .entry.vs-new,.chip.vs-net,.choice.vs-picked{animation:none}
+    .vs-wait::after{animation:none;content:'…'}.vs-float,.vs-spark,.vs-banner{display:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const ICONS = {
@@ -122,7 +173,7 @@
   // Diálogo no padrão do jogo (.dlg + .sheet), fecha no véu/Esc/botão.
   function dialog(id, eyebrow, titleHtml, sub, onClose) {
     let el = document.getElementById(id);
-    if (el) { el.classList.remove('hidden'); return el; }
+    if (el) { el.classList.remove('hidden'); focusSheet(el); return el; }
     el = document.createElement('div');
     el.id = id; el.className = 'dlg vs-dlg'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     el.innerHTML = `<div class="sheet war vs-sheet">
@@ -137,7 +188,12 @@
     el.addEventListener('click', e => { if (e.target === el) close(); });
     el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
     el._close = close;
+    focusSheet(el);
     return el;
+  }
+  function focusSheet(el) {
+    const sh = el.querySelector('.vs-sheet'); if (!sh) return;
+    sh.tabIndex = -1; requestAnimationFrame(() => { try { sh.focus({ preventScroll: true }); } catch (e) {} });
   }
 
   function showError(el, msg) {
@@ -150,7 +206,7 @@
 
   function bar(label, val, max, cls) {
     const pct = max > 0 ? Math.max(0, Math.min(100, Math.round(val / max * 100))) : 0;
-    return `<div class="vs-bar"><span class="lb">${label}</span><span class="track ${cls}"><i style="width:${pct}%"></i></span><span class="v">${Math.max(0, Math.round(val))}/${max}</span></div>`;
+    return `<div class="vs-bar"><span class="lb">${label}</span><span class="track ${cls}" data-k="${cls}"><i style="width:${pct}%"></i></span><span class="v">${Math.max(0, Math.round(val))}/${max}</span></div>`;
   }
 
   function playerCard(p, o) {
@@ -161,9 +217,10 @@
     if (o.host) tags.push('<span class="chip">host</span>');
     if (p.npc) tags.push('<span class="chip">NPC</span>');
     if (o.acted) tags.push('<span class="chip">✔ agiu</span>');
-    if (!p.alive) tags.push('<span class="chip war">caído</span>');
+    const down = p.alive === false || p.hp <= 0;
+    if (down) tags.push('<span class="chip war">caído</span>');
     const seals = [0, 1, 2].map(i => `<i class="${i < (p.seals || 0) ? 'on' : ''}"></i>`).join('');
-    return `<div class="vs-card${o.me ? ' me' : o.foe ? ' foe' : ''}${p.alive ? '' : ' out'}">
+    return `<div class="vs-card${o.me ? ' me' : o.foe ? ' foe' : ''}${down ? ' out' : ''}${o.win ? ' vs-win' : ''}" data-pid="${esc(p.id)}">
       <div class="vs-phd">${portrait(p.hero, o.foe)}<div>
         <div class="vs-pn">${esc(p.name)}</div>
         <div class="vs-ph">${esc(p.heroName)} · ${esc(p.cls)}</div>
@@ -174,10 +231,12 @@
     </div>`;
   }
 
-  function roomMeta(code, phaseLabel, online) {
-    return `<div class="vs-meta"><span class="eyebrow">Sala</span><span class="vs-code">${esc(code)}</span>
+  function roomMeta(code, phaseLabel, online, net) {
+    const letters = String(code || '').split('').map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join('');
+    return `<div class="vs-meta"><span class="eyebrow">Sala</span><span class="vs-code" aria-label="${esc(code)}">${letters}</span>
       <button type="button" class="vs-copy" data-copy="${esc(code)}">copiar código</button>
       ${online ? '' : '<span class="chip">modo local (abas)</span>'}
+      ${net === false ? '<span class="chip vs-net">reconectando…</span>' : ''}
       <span class="chip war vs-phase">${esc(phaseLabel)}</span></div>`;
   }
 
@@ -202,7 +261,7 @@
     return `<div class="vs-form">
       <div class="vs-grid2">
         <div class="vs-field"><label for="${prefix}Name">Seu nome de Mestre</label>
-          <input id="${prefix}Name" value="Kadu" maxlength="24" autocomplete="off"></div>
+          <input id="${prefix}Name" value="${esc(savedName())}" placeholder="Mestre" maxlength="24" autocomplete="off"></div>
         <div class="vs-field"><label for="${prefix}Hero">Servo</label>
           <select id="${prefix}Hero">${heroOptions}</select></div>
       </div>
@@ -225,5 +284,197 @@
     sel.onchange = upd; upd();
   }
 
-  window.RoomUI = { esc, mountMenu, dialog, showError, portrait, playerCard, roomMeta, wireCopy, logHtml, setupForm, wirePreview };
+  const NAME_KEY = 'cupnight.vs.name';
+  function savedName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
+  function saveName(n) { try { if (n) localStorage.setItem(NAME_KEY, n); } catch (e) {} }
+
+  const ERR = {
+    room_not_found: 'Sala não encontrada. Confira o código.', room_closed: 'A sala já foi fechada pelo host.',
+    room_full: 'A sala está cheia.', already_in: 'Você já está nesta sala.', bad_id: 'Algo deu errado ao entrar. Recarregue e tente de novo.',
+    bad_token: 'Sua sessão nesta sala expirou. Entre de novo.', not_host: 'Só o host pode fazer isso.',
+    need_2_players: 'É preciso pelo menos 2 jogadores.', no_mana: 'Mana insuficiente.', no_seals: 'Sem Selos de Comando.',
+    bad_target: 'Escolha um alvo válido.', already_acted: 'Você já agiu neste turno.', spectator: 'Você é espectador nesta fase.',
+    slow_down: 'Muitas ações seguidas. Espere um instante.', busy: 'A sala está ocupada. Tente de novo.',
+    offline: 'Sem conexão com o servidor. Tentando de novo…',
+  };
+  const errMsg = e => ERR[e] || ('Não deu certo (' + (e || 'erro') + '). Tente de novo.');
+
+  // ---------------------------------------------------------------------------
+  // Cliente de sala compartilhado (PvP e MP).
+  // - Decide online/local só ao criar/entrar; uma falha de rede no meio da partida
+  //   não joga mais a sala para o modo local (antes isso "sumia" com a sala).
+  // - Polling encadeado (sem requisições sobrepostas), com recuo em falhas,
+  //   pausa em aba oculta e parada quando a partida termina.
+  // - Sessão (código + token) guardada em sessionStorage: recarregar a página volta à sala.
+  // - Modo local reage ao evento 'storage' (a outra aba atualiza na hora).
+  // ---------------------------------------------------------------------------
+  function client(o) {
+    const kind = o.kind, SES = 'cupnight.' + kind + '.session', LS = 'cupnight.' + kind + '.rooms';
+    const myId = (() => { let id = sessionStorage.getItem('cupnight.' + kind + '.id'); if (!id) { id = 'p' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('cupnight.' + kind + '.id', id); } return id; })();
+    let room = null, token = null, mode = null, timer = null, fails = 0, running = false, busy = false, net = true;
+    const lsLoad = () => { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { return {}; } };
+    const lsSave = r => {
+      const all = lsLoad(), now = Date.now(); all[r.code] = r;
+      for (const k in all) if (now - (all[k].created || 0) > 3 * 864e5) delete all[k]; // limpa salas locais velhas
+      localStorage.setItem(LS, JSON.stringify(all));
+    };
+    const saveSes = () => { try { room ? sessionStorage.setItem(SES, JSON.stringify({ code: room.code, token, mode })) : sessionStorage.removeItem(SES); } catch (e) {} };
+    const newCode = () => Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 31)]).join('');
+
+    function localApi(op, body) {
+      const C = o.core();
+      if (op === 'create') {
+        const code = newCode(), tk = 'local-' + Math.random().toString(36).slice(2);
+        const r = o.local.create(C, code, myId, tk, body, Math.floor(Math.random() * 1e9));
+        lsSave(r); return { ok: true, code, token: tk, room: C.view(r, myId), local: true };
+      }
+      const code = String(body && body.code || '').toUpperCase(), r = lsLoad()[code];
+      if (!r) return { ok: false, error: 'room_not_found' };
+      if (op === 'state') { if (o.local.tick && o.local.tick(C, r)) lsSave(r); return { ok: true, room: C.view(r, myId), local: true }; }
+      if (op === 'join') {
+        const tk = 'local-' + Math.random().toString(36).slice(2), x = C.joinRoom(r, myId, tk, body.player);
+        if (x.error) return { ok: false, error: x.error };
+        lsSave(r); return { ok: true, code, token: tk, room: C.view(r, myId), local: true };
+      }
+      const x = o.local.op(C, r, op, myId, body);
+      if (!x || x.error) return { ok: false, error: x ? x.error : 'bad_op' };
+      lsSave(r); return { ok: true, room: C.view(r, myId), local: true };
+    }
+    async function api(op, body) {
+      const entering = !room && (op === 'create' || op === 'join');
+      if (mode === 'local') return localApi(op, body);
+      const st = op === 'state';
+      let res, data = null;
+      try {
+        res = await fetch('/api/' + kind + '/' + (st ? 'state?code=' + encodeURIComponent(body.code) + '&id=' + encodeURIComponent(myId) : op),
+          st ? { cache: 'no-store' } : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        data = await res.json().catch(() => null);
+      } catch (e) { data = null; }
+      // Servidor sem API/banco (hospedagem estática): só aí cai para sala local entre abas.
+      if (entering && (!data || data.error === 'no_db' || (res && res.status === 404 && op === 'create'))) { mode = 'local'; return localApi(op, body); }
+      if (!data) return { ok: false, error: 'offline' };
+      if (data.ok && entering) mode = 'online';
+      return data;
+    }
+    function setRoom(r, fresh) {
+      if (!r) return;
+      if (!fresh && room && r.code === room.code && (r.ver || 0) < (room.ver || 0)) return; // resposta atrasada: ignora
+      const prev = fresh || (room && room.ver === -1) ? null : room; room = r; saveSes(); o.onRoom(room, prev);
+    }
+    function setNet(v) { if (net !== v) { net = v; if (o.onNet) o.onNet(v); } }
+    function schedule(ms) { clearTimeout(timer); if (running) timer = setTimeout(tick, ms); }
+    async function tick() {
+      timer = null;
+      if (!running || !room) return;
+      if (document.hidden && mode !== 'local') return schedule(5000); // local é só ler o localStorage: não precisa pausar
+      if (busy) return schedule(800);
+      const d = await api('state', { code: room.code });
+      if (d.ok) { fails = 0; setNet(true); setRoom(d.room); }
+      else if (d.error === 'offline' || d.error === 'slow_down') { fails++; setNet(false); }
+      else if (d.error === 'room_not_found') { leave(); if (o.onError) o.onError(errMsg('room_not_found')); return; }
+      if (room && room.status !== 'finished') schedule(fails ? Math.min(15000, 2000 * Math.pow(2, fails)) : 2000);
+    }
+    const onVis = () => { if (!document.hidden && running) schedule(50); };
+    const onStorage = e => { if (mode === 'local' && e.key === LS && running) schedule(30); };
+    function start() {
+      if (running) return; running = true;
+      document.addEventListener('visibilitychange', onVis); window.addEventListener('storage', onStorage);
+      if (!room) { // retoma a sala depois de recarregar a página
+        try {
+          const s = JSON.parse(sessionStorage.getItem(SES) || 'null');
+          if (s && s.code) { token = s.token; mode = s.mode; room = { code: s.code, ver: -1, players: [], log: [], status: 'open' }; schedule(10); return; }
+        } catch (e) {}
+      }
+      schedule(room ? 10 : 2000);
+    }
+    function stop() { running = false; clearTimeout(timer); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('storage', onStorage); }
+    function leave() { room = null; token = null; mode = null; fails = 0; saveSes(); clearTimeout(timer); o.onRoom(null, null); }
+    async function send(op, body) {
+      if (busy) return { ok: false, error: 'busy_local' };
+      busy = true; if (o.onBusy) o.onBusy(true);
+      try {
+        if (op === 'create' || op === 'join') { room = null; token = null; mode = null; fails = 0; }
+        const b = Object.assign({ id: myId }, body || {});
+        if (room) { b.code = room.code; b.token = token; }
+        if (b.player && b.player.name) saveName(b.player.name);
+        const d = await api(op, b);
+        if (d.ok) { if (d.token) token = d.token; setNet(true); setRoom(d.room, op === 'create' || op === 'join'); schedule(2000); }
+        return d;
+      } finally { busy = false; if (o.onBusy) o.onBusy(false); }
+    }
+    return {
+      myId, start, stop, send, leave,
+      get room() { return room && room.ver !== -1 ? room : null; },
+      get online() { return mode !== 'local'; },
+      get net() { return net; },
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Animações dirigidas pela diferença entre o estado anterior e o novo.
+  // O render troca o innerHTML inteiro; aqui reconstituímos a continuidade visual:
+  // cards novos entram, barras deslizam do valor antigo, dano/cura sobem como números,
+  // quem cai desbota, a virada de turno/fase vira faixa e o vencedor solta faíscas.
+  // ---------------------------------------------------------------------------
+  const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pctOf = (v, m) => m > 0 ? Math.max(0, Math.min(100, Math.round(v / m * 100))) : 0;
+  function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  function sparks(el, n) {
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('i'), a = Math.random() * Math.PI * 2, r = 50 + Math.random() * 90;
+      s.className = 'vs-spark';
+      s.style.cssText = `--dx:${Math.round(Math.cos(a) * r)}px;--dy:${Math.round(Math.sin(a) * r)}px;--d:${(Math.random() * .35).toFixed(2)}s`;
+      el.appendChild(s); setTimeout(() => s.remove(), 1700);
+    }
+  }
+  function banner(dlg, title, sub, lose) {
+    if (!dlg || RM()) return;
+    dlg.querySelectorAll('.vs-banner').forEach(b => b.remove());
+    const b = document.createElement('div'); b.className = 'vs-banner' + (lose ? ' lose' : '');
+    b.innerHTML = `<b>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</b>`;
+    dlg.appendChild(b); setTimeout(() => b.remove(), 2100);
+  }
+  function animate(box, prev, room, o) {
+    o = o || {};
+    const code = box.querySelector('.vs-code');
+    if (!prev || prev.code !== room.code) { if (code && !RM()) code.classList.add('vs-reveal'); }
+    const prevP = new Map(((prev && prev.code === room.code && prev.players) || []).map(p => [p.id, p]));
+    const firstPaint = !prev || prev.code !== room.code;
+    box.querySelectorAll('.vs-card[data-pid]').forEach((el, i) => {
+      const p = room.players.find(x => x.id === el.dataset.pid); if (!p) return;
+      const q = prevP.get(p.id);
+      if (!q) { el.classList.add('vs-in'); el.style.animationDelay = (firstPaint ? i * 70 : 0) + 'ms'; return; }
+      el.querySelectorAll('.track[data-k] > i').forEach(bar => {
+        const k = bar.parentNode.dataset.k, from = k === 'hp' ? pctOf(q.hp, q.maxHp) : pctOf(q.mana, 100), to = bar.style.width;
+        if (from + '%' === to) return;
+        bar.style.transition = 'none'; bar.style.width = from + '%'; void bar.offsetWidth;
+        bar.style.transition = 'width .7s cubic-bezier(.2,.8,.2,1)'; bar.style.width = to;
+      });
+      if (RM()) return;
+      const d = Math.round(p.hp) - Math.round(q.hp);
+      if (d) {
+        const f = document.createElement('span');
+        f.className = 'vs-float ' + (d > 0 ? 'heal' : 'dmg') + (Math.abs(d) >= 40 ? ' big' : '');
+        f.textContent = (d > 0 ? '+' : '−') + Math.abs(d); el.appendChild(f); setTimeout(() => f.remove(), 1500);
+        restart(el, d < 0 ? 'vs-hit' : 'vs-heal');
+      }
+      const wasUp = q.alive !== false && q.hp > 0, isUp = p.alive !== false && p.hp > 0;
+      if (wasUp && !isUp) el.classList.add('vs-fall');
+    });
+    // novas linhas do registro deslizam (só as que chegaram agora)
+    if (prev && prev.code === room.code) {
+      const added = (room.log || []).length - (prev.log || []).length;
+      if (added > 0) { const es = box.querySelectorAll('.vs-log .entry'); for (let i = Math.max(0, es.length - added); i < es.length; i++) { es[i].classList.add('vs-new'); es[i].style.animationDelay = ((i - (es.length - added)) * 60) + 'ms'; } }
+    }
+    // faixa de virada (turno/fase/fim) e faíscas do vencedor
+    if (prev && prev.code === room.code && o.stage && o.stage(prev) !== o.stage(room)) {
+      const t = o.title ? o.title(room) : null;
+      if (t) banner(box.closest('.vs-dlg'), t.title, t.sub, t.lose);
+      if (room.status === 'finished') box.querySelectorAll('.vs-card.vs-win').forEach(el => { if (!RM()) sparks(el, 22); });
+    }
+  }
+
+  window.RoomUI = { esc, mountMenu, dialog, showError, portrait, playerCard, roomMeta, wireCopy, logHtml, setupForm, wirePreview,
+    client, animate, banner, errMsg, savedName };
+
 })();

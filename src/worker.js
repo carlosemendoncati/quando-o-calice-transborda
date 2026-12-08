@@ -858,80 +858,89 @@ async function getStats(request, env, ctx) {
   return statsRes(body);
 }
 
-// PvP sala fechada: estado da sala em D1 (pvp_rooms), regras em public/assets/js/pvp-core.js
 const pvpCode = () => Array.from({length:6},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
 const pvpTok = () => Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
-async function pvpLoad(env, code){ const r=await env.DB.prepare(`SELECT state FROM pvp_rooms WHERE code=?`).bind(code).first(); return r?JSON.parse(r.state):null; }
-async function pvpSave(env, room){ await env.DB.prepare(`INSERT INTO pvp_rooms(code,state,updated) VALUES(?,?,?) ON CONFLICT(code) DO UPDATE SET state=excluded.state,updated=excluded.updated`).bind(room.code,JSON.stringify(room),Date.now()).run(); }
-function pvpAuth(room,b){ const p=room&&room.players.find(x=>x.id===b.id); return p&&p.token===b.token?p:null; }
-async function pvpApi(request, env, url){
-  if(!env.DB) return json({ok:false,error:'no_db'},503);
-  await ensureSchema(env);
-  const op=url.pathname.slice(9);
-  if(op==='state'){
-    const room=await pvpLoad(env,(url.searchParams.get('code')||'').toUpperCase());
-    if(!room) return json({ok:false,error:'room_not_found'},404);
-    return json({ok:true,room:PVP.view(room,url.searchParams.get('id')||'')});
-  }
-  if(request.method!=='POST') return json({ok:false,error:'method'},405);
-  if(await slowDown(env,request,'pvp')) return SLOW();
-  const b=await readJson(request,4000); if(!b) return json({ok:false,error:'bad_json'},400);
-  const id=str(b.id,ID); if(!id) return json({ok:false,error:'bad_id'},400);
-  if(op==='create'){
-    let code=pvpCode(); while(await pvpLoad(env,code)) code=pvpCode();
-    const token=pvpTok();
-    const room=PVP.createRoom(code,id,token,b.player||{},Math.floor(Math.random()*1e9));
-    await pvpSave(env,room);
-    return json({ok:true,code,token,room:PVP.view(room,id)});
-  }
-  const room=await pvpLoad(env,String(b.code||'').toUpperCase());
-  if(!room) return json({ok:false,error:'room_not_found'},404);
-  if(op==='join'){
-    const token=pvpTok(); const r=PVP.joinRoom(room,id,token,b.player||{});
-    if(r.error) return json({ok:false,error:r.error},409);
-    await pvpSave(env,room); return json({ok:true,code:room.code,token,room:PVP.view(room,id)});
-  }
-  if(!pvpAuth(room,b)) return json({ok:false,error:'bad_token'},403);
-  const r=op==='close'?PVP.closeRoom(room,id):op==='act'?PVP.act(room,id,b.action):{error:'not_found'};
-  if(r.error) return json({ok:false,error:r.error},409);
-  await pvpSave(env,room); return json({ok:true,room:PVP.view(room,id)});
+const ROOM_TTL = 3 * 864e5; // salas sem atividade por 3 dias são apagadas
+async function pvpRow(env, code){ return await env.DB.prepare(`SELECT state FROM pvp_rooms WHERE code=?`).bind(code).first(); }
+async function pvpLoad(env, code){ const r=await pvpRow(env,code); return r?JSON.parse(r.state):null; }
+async function pvpInsert(env, room){
+  await env.DB.prepare(`INSERT INTO pvp_rooms(code,state,updated) VALUES(?,?,?)`).bind(room.code,JSON.stringify(room),Date.now()).run();
+  // limpeza oportunista: só na criação, barata e sem cron
+  await env.DB.prepare(`DELETE FROM pvp_rooms WHERE updated < ?`).bind(Date.now()-ROOM_TTL).run();
 }
+// Grava com controle otimista: só aplica se o estado no banco ainda for o que foi lido.
+// Sem isso, duas ações simultâneas (os dois jogadores clicando juntos) liam a mesma sala
+// e a segunda gravação apagava a primeira; a rodada ficava presa para sempre.
+async function pvpCas(env, code, prev, room){
+  const r=await env.DB.prepare(`UPDATE pvp_rooms SET state=?,updated=? WHERE code=? AND state=?`)
+    .bind(JSON.stringify(room),Date.now(),code,prev).run();
+  return !!(r&&r.meta&&r.meta.changes);
+}
+// Lê, aplica fn(room) e grava; repete se outra requisição gravou no meio. fn devolve {error}|{ok}.
+async function roomUpdate(env, code, check, fn){
+  for(let i=0;i<5;i++){
+    const row=await pvpRow(env,code);
+    if(!row) return {status:404,res:{error:'room_not_found'}};
+    const room=JSON.parse(row.state);
+    if(check&&!check(room)) return {status:404,res:{error:'room_not_found'}};
+    const res=fn(room);
+    if(!res||res.error) return {status:res&&res.status||409,res:res||{error:'server'},room};
+    if(res.noop) return {status:200,res,room};
+    if(await pvpCas(env,code,row.state,room)) return {status:200,res,room};
+  }
+  return {status:409,res:{error:'busy'}};
+}
+function pvpAuth(room,b){ const p=room&&room.players.find(x=>x.id===b.id); return p&&p.token===b.token?p:null; }
+const roomCode = v => String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
 
-// Guerra multiplayer até 7 (preparação → guerra → epílogo, barreira de turno):
-// mesma tabela pvp_rooms (estado JSON com mode:'mp'), regras em public/assets/js/mp-core.js
-async function mpApi(request, env, url){
+// Rotas comuns às duas salas (PvP 1x1 e Guerra MP): só muda o núcleo de regras.
+async function roomApi(request, env, url, kind){
   if(!env.DB) return json({ok:false,error:'no_db'},503);
   await ensureSchema(env);
-  const op=url.pathname.slice(8);
+  const C = kind==='mp' ? MP : PVP;
+  const isMine = room => kind==='mp' ? room.mode==='mp' : room.mode!=='mp';
+  const op=url.pathname.slice(kind==='mp'?8:9);
   if(op==='state'){
-    const room=await pvpLoad(env,(url.searchParams.get('code')||'').toUpperCase());
-    if(!room||room.mode!=='mp') return json({ok:false,error:'room_not_found'},404);
-    if(MP.maybeTimeout(room,Date.now())) await pvpSave(env,room);
-    return json({ok:true,room:MP.view(room,url.searchParams.get('id')||'')});
+    const code=roomCode(url.searchParams.get('code')), id=url.searchParams.get('id')||'';
+    if(kind==='mp'){
+      // avanço automático por inatividade também passa pelo controle otimista
+      const u=await roomUpdate(env,code,isMine,room=>MP.maybeTimeout(room,Date.now())?{ok:true}:{ok:true,noop:true});
+      if(!u.room) return json({ok:false,error:'room_not_found'},404);
+      return json({ok:true,room:MP.view(u.room,id)});
+    }
+    const room=await pvpLoad(env,code);
+    if(!room||!isMine(room)) return json({ok:false,error:'room_not_found'},404);
+    return json({ok:true,room:C.view(room,id)});
   }
   if(request.method!=='POST') return json({ok:false,error:'method'},405);
-  if(await slowDown(env,request,'mp')) return SLOW();
-  const b=await readJson(request,8000); if(!b) return json({ok:false,error:'bad_json'},400);
+  if(await slowDown(env,request,kind)) return SLOW();
+  const b=await readJson(request,kind==='mp'?8000:4000); if(!b) return json({ok:false,error:'bad_json'},400);
   const id=str(b.id,ID); if(!id) return json({ok:false,error:'bad_id'},400);
   if(op==='create'){
-    let code=pvpCode(); while(await pvpLoad(env,code)) code=pvpCode();
+    let code=pvpCode(), tries=0; while(await pvpRow(env,code)&&tries++<8) code=pvpCode();
     const token=pvpTok();
-    const room=MP.createRoom(code,id,token,b.player||{},Math.floor(Math.random()*1e9),b.npcPool);
-    await pvpSave(env,room);
-    return json({ok:true,code,token,room:MP.view(room,id)});
+    const room=kind==='mp'
+      ? MP.createRoom(code,id,token,b.player||{},Math.floor(Math.random()*1e9),b.npcPool)
+      : PVP.createRoom(code,id,token,b.player||{},Math.floor(Math.random()*1e9));
+    await pvpInsert(env,room);
+    return json({ok:true,code,token,room:C.view(room,id)});
   }
-  const room=await pvpLoad(env,String(b.code||'').toUpperCase());
-  if(!room||room.mode!=='mp') return json({ok:false,error:'room_not_found'},404);
+  const code=roomCode(b.code);
   if(op==='join'){
-    const token=pvpTok(); const r=MP.joinRoom(room,id,token,b.player||{});
-    if(r.error) return json({ok:false,error:r.error},409);
-    await pvpSave(env,room); return json({ok:true,code:room.code,token,room:MP.view(room,id)});
+    const token=pvpTok();
+    const u=await roomUpdate(env,code,isMine,room=>C.joinRoom(room,id,token,b.player||{}));
+    if(u.res.error) return json({ok:false,error:u.res.error},u.status);
+    return json({ok:true,code,token,room:C.view(u.room,id)});
   }
-  if(!pvpAuth(room,b)) return json({ok:false,error:'bad_token'},403);
-  const r=op==='close'?MP.closeRoom(room,id):op==='force'?MP.forceAdvance(room,id)
-    :op==='act'?MP.act(room,id,b.action,b.target):{error:'not_found'};
-  if(r.error) return json({ok:false,error:r.error},409);
-  await pvpSave(env,room); return json({ok:true,room:MP.view(room,id)});
+  if(!['close','act','force'].includes(op)||(op==='force'&&kind!=='mp')) return json({ok:false,error:'not_found'},404);
+  const u=await roomUpdate(env,code,isMine,room=>{
+    if(!pvpAuth(room,b)) return {error:'bad_token',status:403};
+    if(op==='close') return C.closeRoom(room,id);
+    if(op==='force') return MP.forceAdvance(room,id);
+    return kind==='mp'?MP.act(room,id,b.action,b.target):PVP.act(room,id,b.action);
+  });
+  if(u.res.error) return json({ok:false,error:u.res.error},u.status);
+  return json({ok:true,room:C.view(u.room,id)});
 }
 
 export default {
@@ -963,8 +972,8 @@ export default {
         const f = { new: syncNew, code: syncMakeCode, join: syncJoin, pull: syncPull, push: syncPush, leave: syncLeave, devs: syncDevs, kick: syncKick, name: syncName }[url.pathname.slice(10)];
         if (f) return await f(request, env);
       }
-      if (url.pathname.startsWith('/api/pvp/')) return await pvpApi(request, env, url);
-      if (url.pathname.startsWith('/api/mp/')) return await mpApi(request, env, url);
+      if (url.pathname.startsWith('/api/pvp/')) return await roomApi(request, env, url, 'pvp');
+      if (url.pathname.startsWith('/api/mp/')) return await roomApi(request, env, url, 'mp');
       if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
     } catch (e) {
       if (e instanceof TooBig) return json({ ok: false, error: 'too_big' }, 413);

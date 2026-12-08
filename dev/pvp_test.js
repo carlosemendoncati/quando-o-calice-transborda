@@ -30,7 +30,10 @@ const C = require('../public/assets/js/pvp-core.js');
     prepare(sql) {
       return { _b: [], bind(...a) { this._b = a; return this; },
         async first() { if (sql.includes('pvp_rooms')) { const s = store.get(this._b[0]); return s ? { state: s } : null; } return null; },
-        async run() { if (sql.includes('INSERT INTO pvp_rooms')) store.set(this._b[0], this._b[1]); return { meta: { changes: 1 } }; } };
+        async run() { await new Promise(r => setTimeout(r, 1)); // assíncrono de verdade: permite intercalar requisições
+          if (sql.includes('INSERT INTO pvp_rooms')) { store.set(this._b[0], this._b[1]); return { meta: { changes: 1 } }; }
+          if (sql.includes('UPDATE pvp_rooms')) { const [st, , code, prev] = this._b; if (store.get(code) !== prev) return { meta: { changes: 0 } }; store.set(code, st); return { meta: { changes: 1 } }; }
+          return { meta: { changes: 0 } }; } };
     },
     async batch(stmts) { return stmts.map(() => ({ results: [] })); },
   };
@@ -59,6 +62,17 @@ const C = require('../public/assets/js/pvp-core.js');
   assert.strictEqual(last.data.room.status, 'finished');
   const st = await call('/api/pvp/state?code=' + code + '&id=kadu');
   assert.ok(st.data.ok && st.data.room.winner);
+  // ações simultâneas: antes da correção, uma das duas se perdia e a rodada travava
+  const c2 = await call('/api/pvp/create', { id: 'kadu', player: { name: 'Kadu', hero: 'okita', heroName: 'Okita', cls: 'saber', power: 110 } });
+  const j2 = await call('/api/pvp/join', { id: 'monika', code: c2.data.code, player: { name: 'Monika', hero: 'quixote', heroName: 'Don Quixote', cls: 'lancer', power: 90 } });
+  await call('/api/pvp/close', { id: 'kadu', code: c2.data.code, token: c2.data.token });
+  await Promise.all([
+    call('/api/pvp/act', { id: 'kadu', code: c2.data.code, token: c2.data.token, action: 'attack' }),
+    call('/api/pvp/act', { id: 'monika', code: c2.data.code, token: j2.data.token, action: 'attack' }),
+  ]);
+  const st2 = await call('/api/pvp/state?code=' + c2.data.code + '&id=kadu');
+  assert.strictEqual(st2.data.room.round, 2, 'ação simultânea perdida: ' + JSON.stringify(st2.data.room.log));
+  console.log('concorrência ok');
   console.log('worker ok, sala:', code, 'vencedor:', st.data.room.winner);
   console.log('PVP_TEST_OK');
 })().catch(e => { console.error(e); process.exit(1); });

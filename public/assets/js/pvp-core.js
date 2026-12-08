@@ -8,7 +8,7 @@
     const power = clamp(Math.round(+p.power || 90), 60, 140);
     return { id, token, name: String(p.name || 'Mestre').slice(0, 24), hero: String(p.hero || '').slice(0, 40),
       heroName: String(p.heroName || p.hero || 'Servo').slice(0, 40), cls: String(p.cls || '').slice(0, 20),
-      power, hp: 100 + power, maxHp: 100 + power, mana: 60, seals: 3, guarding: false };
+      power, hp: 100 + power, maxHp: 100 + power, mana: 60, seals: 3, guarding: false, alive: true };
   }
   function createRoom(code, hostId, token, p, seed) {
     return { code, status: 'open', hostId, round: 1, seed: seed || 12345, pending: {}, log: ['Sala criada. Aguardando o segundo jogador…'],
@@ -69,6 +69,7 @@
     }
     room.pending = {}; room.round++;
     const dead = room.players.filter(x => x.hp <= 0);
+    dead.forEach(x => { x.alive = false; });
     if (dead.length) {
       room.status = 'finished';
       room.winner = dead.length === 2 ? 'draw' : room.players.find(x => x.hp > 0).id;
