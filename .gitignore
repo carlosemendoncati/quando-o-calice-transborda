@@ -8,13 +8,3 @@ dev/*.uicheck.html
 dev/zh/__pycache__/
 dev/kg/__pycache__/
 dev/ru/__pycache__/
-
-# assets binarios (fora do repo, ver ASSETS_NAO_ENVIADOS.md)
-*.png
-*.jpg
-*.jpeg
-*.webp
-*.gif
-*.mp3
-*.ogg
-*.wav
