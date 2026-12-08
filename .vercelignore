@@ -1,0 +1,9 @@
+dev/
+src/
+tools/
+*.md
+*.txt
+wrangler.jsonc
+/index.html
+/sw.js
+/favicon-32.png

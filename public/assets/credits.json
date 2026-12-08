@@ -1,0 +1,18 @@
+{
+"_": "로비 「도움을 주신 분들」 명단. 고치면 게임을 다시 빌드할 필요 없이 이 파일만 올리면 된다. k: tech(기술 지원) · res(리소스 도움) · tr(번역 도움) · sup(후원) · etc(그 외) — 이름이 없는 분류는 창에 안 보인다. 한 사람: name(필수) · url(https 주소, 없어도 됨) · lang(번역 언어 코드, 예: ru — 화면 언어로 이름을 바꿔 보여 줌)",
+"groups": [
+  {"k": "tech", "items": [
+    {"name": "Xom18", "url": "https://github.com/xom18"}
+  ]},
+  {"k": "res", "items": [
+    {"name": "@goligoli_1", "url": "https://x.com/goligoli_1"}
+  ]},
+  {"k": "tr", "items": [
+    {"name": "@iudanovsound", "lang": "ru", "url": "https://x.com/iudanovsound"}
+  ]},
+  {"k": "sup", "items": []},
+  {"k": "etc", "items": [
+    {"name": "플레이 해주시는 여러분."}
+  ]}
+]
+}

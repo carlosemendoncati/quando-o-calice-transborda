@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Quando o Cálice Transborda",
+  "short_name": "Cálice Transborda",
+  "description": "Simulação não oficial feita por fãs de uma Guerra do Graal. Nasça ao acaso e viva uma vida inteira na cidade onde a guerra acontece.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121019",
+  "theme_color": "#121019",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
