@@ -104,6 +104,28 @@ Ideias 3 e 5 do `IDEIAS_20.md`.
 
 Testes: `node dev/master_test.js 40` e `node dev/geas_test.js 40`.
 
+## Mestres inimigos que aprendem
+
+Ideia 4 do `IDEIAS_20.md` (`dev/v2/foe.js`).
+
+- **Arquétipo:** cada Mestre inimigo tem um, tirado da tática dele e de um hash do nome. O hash não consome o gerador aleatório, então sementes e replays antigos não mudam de rumo.
+  - **Caçador de Mestres:** mira você com mais frequência.
+  - **Duelista honrado:** poupa o seu Servo uma vez quando ele está quase caindo.
+  - **Covarde das armadilhas:** +6 no primeiro golpe quando você invade sem reconhecer o terreno.
+  - **Fanático do desejo:** luta mais forte ferido e não estuda ninguém.
+  - **Protetor de civis:** segura o primeiro golpe na cidade e aceita contratos com mais facilidade.
+  - **Traidor serial:** aceita contratos com facilidade, mas sempre deixa uma brecha.
+  - O arquétipo aparece numa fala no primeiro encontro e no dossiê ("Mestres que você enfrentou").
+- **Aprendizado:** a guerra guarda o que você fez em lutas anteriores (`S.war.hab`). Um inimigo só lê esse histórico se já lutou com você antes ou se a guerra já passou do dia 6 (boatos). A escolha atual nunca entra na conta. Os hábitos e as respostas:
+  - **Sempre mira o ponto fraco:** ele cobre o ponto antes.
+  - **Abre com o Fantasma Nobre:** ele espera o golpe.
+  - **Recua quando ferido:** ele fecha a rota de fuga.
+  - **Só espera para contra-atacar:** ele finge o ataque.
+  - **Repete o mesmo ataque mágico:** ele lê o golpe. Esse hábito é uma proporção, então some quando você varia.
+- Quando ele lê, o log diz ("ele esperava isso"), e o dossiê lista os hábitos lidos.
+
+Teste: `node dev/foe_test.js 40`. As vidas pares jogam com vícios fixos e as ímpares no automático. O teste confere que cada reação acontece só com o hábito correspondente já lido.
+
 ## A próxima geração
 
 Ideia 10 do `IDEIAS_20.md`. Quando uma vida que passou pela guerra termina com um filho vivo (ou com um irmão, que deixa um sobrinho), a tela final mostra **"Nascer como herdeiro"**. O pacote fica salvo em `cupnight.heir.v1` e é aplicado no próximo nascimento.

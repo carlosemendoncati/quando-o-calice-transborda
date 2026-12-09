@@ -286,5 +286,95 @@
   "Word spread that one of the participants is tied to {0}. A grudge from your parent's war.",
   "Correu a notícia de que um dos participantes tem ligação com {0}. Um rancor da geração anterior.",
   "参加者の中に{0}とつながる者がいるという話が流れた。親の代の怨恨だ。"
+ ],
+ [
+  "{0}의 눈은 서번트가 아니라 당신을 보고 있었다.",
+  "{0}'s eyes were on you, not on your Servant.",
+  "Os olhos de {0} estavam em você, não no seu Servo.",
+  "{0}の目はサーヴァントではなく、あなたを見ていた。"
+ ],
+ [
+  "{0}: “정정당당하게 하자. 나는 등 뒤를 치지 않아.”",
+  "{0}: “Let's do this fairly. I don't strike from behind.”",
+  "{0}: “Vamos lutar limpo. Eu não ataco pelas costas.”",
+  "{0}「正々堂々といこう。背中は斬らない」"
+ ],
+ [
+  "{0~은} 처음부터 한 걸음 뒤에 서 있었다. 발밑을 조심하라는 듯이.",
+  "{0} stood one step back from the start, as if warning you to watch your feet.",
+  "{0} ficou um passo atrás desde o começo. Como se avisasse para olhar onde pisa.",
+  "{0}は最初から一歩下がって立っていた。足元に気をつけろとでも言うように。"
+ ],
+ [
+  "{0}: “소원을 이룰 때까지는 아무것도 상관없어.”",
+  "{0}: “Nothing matters until my wish is granted.”",
+  "{0}: “Nada importa até o meu desejo se cumprir.”",
+  "{0}「願いが叶うまでは、何もかもどうでもいい」"
+ ],
+ [
+  "{0~은} 싸우기 전에 주변 창문부터 살폈다. 불 켜진 집이 있었다.",
+  "Before fighting, {0} checked the windows around. One house still had its lights on.",
+  "Antes de lutar, {0} olhou as janelas em volta. Havia uma casa com a luz acesa.",
+  "{0}は戦う前に周りの窓を確かめた。明かりのついた家があった。"
+ ],
+ [
+  "{0~은} 웃으며 악수를 청할 것 같은 얼굴이었다.",
+  "{0} wore the face of someone about to offer a handshake.",
+  "{0} tinha cara de quem ia oferecer um aperto de mão sorrindo.",
+  "{0}は笑って握手を求めてきそうな顔をしていた。"
+ ],
+ [
+  "발밑의 바닥이 빛났다. {0} 쪽이 미리 깔아 둔 함정이다.",
+  "The ground under your feet lit up. A trap {0} had laid in advance.",
+  "O chão sob seus pés brilhou. Uma armadilha que {0} deixou pronta.",
+  "足元の床が光った。{0}が仕掛けておいた罠だ。"
+ ],
+ [
+  "{0}: “소원을 이루기 전엔 못 쓰러져.”",
+  "{0}: “I can't fall before my wish comes true.”",
+  "{0}: “Não posso cair antes de o desejo se cumprir.”",
+  "{0}「願いを叶えるまでは倒れられない」"
+ ],
+ [
+  "{0}: “여기서는 안 돼. 사람들이 있어.”",
+  "{0}: “Not here. There are people around.”",
+  "{0}: “Aqui não. Tem gente por perto.”",
+  "{0}「ここでは駄目だ。人がいる」"
+ ],
+ [
+  "{0~은} 첫 합부터 보구를 기다리고 있었다. “그 수는 이미 봤어.”",
+  "{0} was waiting for your Noble Phantasm from the first exchange. “I've seen that move.”",
+  "{0} esperava o seu Fantasma Nobre desde o primeiro golpe. “Já vi esse truque.”",
+  "{0}は最初の一合から宝具を待ち構えていた。「その手はもう見た」"
+ ],
+ [
+  "{0~은} 같은 수를 읽고 있었다. “또 그거야?”",
+  "{0} read the same move coming. “That again?”",
+  "{0} leu o mesmo golpe. “De novo isso?”",
+  "{0}は同じ手を読んでいた。「またそれか?」"
+ ],
+ [
+  "{0}: “다친 상대를 베는 건 결투가 아니야. 다음에 보자.”",
+  "{0}: “Cutting down the wounded isn't a duel. Next time.”",
+  "{0}: “Abater um ferido não é duelo. Fica para a próxima.”",
+  "{0}「手負いを斬るのは決闘じゃない。また会おう」"
+ ],
+ [
+  "{0~은} 약점을 미리 가리고 있었다. 당신이 거기를 노릴 줄 알았던 것이다.",
+  "{0} had already covered the weak point. They knew you would aim there.",
+  "{0} já tinha coberto o ponto fraco. Sabia que você miraria ali.",
+  "{0}は弱点を先に庇っていた。あなたがそこを狙うと知っていたのだ。"
+ ],
+ [
+  "물러날 길목에 이미 {0~이} 서 있었다. 다치면 물러난다는 걸 알고 있었다.",
+  "{0} was already standing on your escape route. They knew you retreat when hurt.",
+  "{0} já estava na sua rota de fuga. Sabia que você recua quando se fere.",
+  "退く道には既に{0}が立っていた。傷つけば退くと知っていたのだ。"
+ ],
+ [
+  "{0~은} 들어오는 척만 하고 멈췄다. 당신이 받아칠 줄 알았던 것이다.",
+  "{0} feinted an attack and stopped short. They knew you would counter.",
+  "{0} fingiu que ia atacar e parou. Sabia que você ia contra-atacar.",
+  "{0}は踏み込むふりだけして止まった。あなたが受け返すと知っていたのだ。"
  ]
 ]

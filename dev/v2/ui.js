@@ -184,6 +184,9 @@ const V2=(()=>{
     if(mv.mc) out.push(`<h3>${E(T('예장'))}</h3><div class="v2-chips"><span class="main" title="${E(T(mv.mc.d))}">${E(T(mv.mc.n))}</span>${mv.pos?`<span>${E(T(mv.pos))}</span>`:''}</div>`);
     if(mv.wounds.length||mv.scars.length) out.push(`<h3>${E(T('몸에 남은 것'))}</h3><div class="v2-chips">${mv.wounds.map(x=>`<span class="hurt">${E(T(x.n))}${x.care?' · '+E(T('돌봄')):''}</span>`).join('')}${mv.scars.map(x=>`<span>${E(T(x))}</span>`).join('')}</div>`);
     if(gv&&gv.list.length) out.push(`<h3>${E(T('맺은 계약'))}</h3><div class="v2-chips">${gv.list.map(x=>`<span>${E(T(x.n))} · ${E(T('제'+x.until+'일'))}</span>`).join('')}</div>`);
+    let fv=null; try{ fv=Sim.foe&&Sim.foe.view(); }catch(e){}
+    if(fv&&fv.arcs.length) out.push(`<h3>${E(T('맞선 마스터들'))}</h3><div class="v2-chips">${fv.arcs.map(x=>`<span class="${x.alive?'':'dead'}">${E(T(x.n))} · ${E(T(x.arc))}</span>`).join('')}</div>`);
+    if(fv&&fv.learned.length) out.push(`<h3>${E(T('읽힌 버릇'))}</h3><div class="v2-chips">${fv.learned.map(x=>`<span class="hurt">${E(T(x))}</span>`).join('')}</div>`);
     return out.join(''); }
   function sheetTab(S){ const L=lookOf(S), O=(()=>{ try{ return Sim.ORIGINS.find(x=>x.id===S.origin); }catch(e){ return null; } })();
     let arts=[]; try{ arts=Sim.artsView()||[]; }catch(e){}

@@ -211,6 +211,7 @@
 @media (prefers-reduced-motion:reduce){.v2-msvg .ley,.v2-mn .omen{animation:none}.v2-map{transition:none}}
 
 .v2-chips span.hurt{border-color:rgba(255,90,100,.5);color:#ffb3b8}
+.v2-chips span.dead{opacity:.55;text-decoration:line-through}
 
 /* ---- herdeiro (ideia 10) */
 .v2-heir{margin-top:22px;padding-top:16px;border-top:1px solid rgba(217,181,106,.25);text-align:left}
