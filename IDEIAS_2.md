@@ -250,25 +250,6 @@ próxima da lenda lutam mais fortes — e mais presos ao mito.
 **Esforço:** alto (variações de regra + escrita). **Risco:** dispersão; lançar uma
 era por vez, reutilizando motor e elenco.
 
-## 12. Criador de Servo e modding leve: o elenco da comunidade
-
-**O que falta hoje:** 148 Servos fechados, sem editor (`modding`: 0 ocorrências).
-Num jogo de fã, a fantasia de invocar *o seu* herói — histórico, literário ou
-inventado — é metade do apelo, e hoje não tem porta.
-
-**Como funcionaria:** criador guiado: nome, classe, lenda (arquétipos de origem),
-stats por orçamento de pontos, skills de lista, NP montado por efeitos, desejo e
-desfecho por modelo com texto do jogador. Servo criado entra no pool de invocação,
-PvP e MP (com selo de "custom" e custo de poder para balancear), e pode ser
-compartilhado por código/link. Validação impede monstro quebrado; ranking de fichas
-compara criações. O mesmo formato serve para o editor de cenário (ideia 19).
-
-**Integração:** PvP draft (ideia 13) e desafio diário (ideia 19) ganham conteúdo
-infinito sem custo de produção; Servo criado pode virar lenda no legado do jogador.
-
-**Esforço:** médio-alto (UI + validação + balanceamento por custo). **Risco:**
-conteúdo ofensivo/quebrado em MP; custom só em sala fechada ou com aprovação do host.
-
 ---
 
 ## Ordem sugerida desta leva
