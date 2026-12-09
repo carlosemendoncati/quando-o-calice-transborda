@@ -166,7 +166,8 @@
     if (!w) { veil(null); return; }
     if (me && me.state === 'out') { Sim.mp.drop(); veil(null); UI.showError($('#mpwPanel'), UI.errMsg('left_behind')); return; }
     const W = room.world;
-    if (W && W.at === w.at && W.day === w.day && gateSent === gkey(w)) {
+    // o mundo já passou desta noite (o relatório dela chegou atrasado e o servidor aceitou): segue com o mundo mais novo (issue #1)
+    if (W && W.at === w.at && (W.day === w.day || (w.at === 'night' && W.day > w.day)) && gateSent === gkey(w)) {
       if (W.at === 'roster') { const s = W.seats.find(x => x.owner === net.myId); if (s) Sim.mp.seat(s.id); }
       gateSent = '';
       Sim.mp.pass(W);

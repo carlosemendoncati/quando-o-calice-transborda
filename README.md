@@ -51,6 +51,7 @@ Sem a API (por exemplo, abrindo `public/` num servidor estático), as salas func
 5. **Humano × humano:** quem ataca joga a batalha nativa. O defensor é controlado pela IA com os números reais dele. Espelhos de humanos não tomam a iniciativa.
 6. **Noite final:** se mais de um humano chegar vivo, o servidor decide entre eles pela força real de cada um. Só um sai vivo; nunca há dois vencedores.
 7. Quem morre, perde a guerra ou a termina passa a assistir ao registro de qualquer outro Mestre até o fim.
+8. **Velocidades diferentes (issue #1):** quem chega adiantado a uma noite conta como presente na noite que está aberta (o que fez entra nela) e espera na própria noite, sem prender os outros. Quem ficou para trás (celular em segundo plano, noite forçada sem ele) tem cada relatório velho aceito na hora e alcança o mundo mais novo. Os dois saem juntos da mesma noite. Teste: `dev/mpw_test.js`, blocos "issue #1" e as partidas ímpares, em que um jogador dorme no meio da guerra.
 
 Ficam desligados no modo compartilhado: a crise do Graal negro e o fantasma de outra guerra. Os pares da IA são movidos pelo anfitrião; se ele cair, o primeiro Mestre ainda na guerra assume. Ninguém fica para trás enquanto estiver jogando: a barreira só segue sem um Mestre que passou 5 minutos sem sinal. O anfitrião pode seguir antes, depois de 30 s de espera.
 
@@ -161,10 +162,10 @@ Em poucas vidas, o convite para a guerra muda de forma (fora do modo multijogado
 - **Ritual da Lua Crescente** (Fate/Samurai Remnant): o ritual de Keian volta a acontecer em Tóquio. A lua se enche a cada Servo que cai, e dois Servos errantes sem Mestre andam pela cidade, um deles oferecendo pacto. É uma extrapolação de fã: no original, o ritual acontece em Edo.
 - **Grande Guerra do Graal** (Fate/Apocrypha): Trifas, 7 contra 7. O jogador escolhe a facção Negra ou a Vermelha, e os aliados da mesma facção não se atacam até a aliança se desfazer (fim da facção rival, o Jardim Suspenso no dia 8 ou o dia 11).
 
-Novos Servos: Nursery Rhyme, Arcueid Brunestud, Alexandre Dumas e Pale Rider. Servos sem retrato usam a silhueta com o ideograma da classe. Textos novos em pt, en e ja; es, ru e zh usam o inglês onde faltar tradução própria.
+Novos Servos: Nursery Rhyme, Arcueid Brunestud, Alexandre Dumas e Pale Rider. Iori, Nursery e Arcueid ganharam sprite de duelo e retrato recortado do sprite (traço diferente dos retratos chibi; trocar o `.webp` em `public/assets/portraits/` quando houver arte no estilo). Dumas e Pale Rider não têm arte na pasta de sprites: usam a silhueta da classe. Textos novos em pt, en e ja; es, ru e zh usam o inglês onde faltar tradução própria.
 
 ### Sprites de duelo
-- `dev/duel_map.json`: id do Servo → chave exata do `duel_index.json` (`S###`). Conferido visualmente, retrato contra sprite. Servo sem chave usa a silhueta `CLASS_*` da classe; Avenger, Ruler, Moon Cancer e Alter Ego ficam com o ideograma.
+- `dev/duel_map.json`: id do Servo → chave exata do `duel_index.json` (`S###`). Conferido visualmente, retrato contra sprite. Os números `S###` são o número de coleção do Servo; os 14 últimos (Iori, Ricardo I, Odisseu, Hipólita, Circe, Prelati, Pentesileia, Dom Quixote, Shingen, Ptolomeu, Sheba, Huyan Zhuo, Lilith, Yamato Takeru) saíram da lista pública da Atlas Academy e foram conferidos numa folha de contato. `KEEP=1 node dev/duel_sprites.cjs` gera só os arquivos que faltam. Na tela de duelo, os sprites de Servo olham para a esquerda e o lado do jogador é espelhado; as silhuetas de classe olham para a direita e o espelho se inverte. Servo sem chave usa a silhueta `CLASS_*` da classe; Avenger, Ruler, Moon Cancer e Alter Ego ficam com o ideograma.
 - `node dev/duel_sprites.cjs` (precisa de `puppeteer-core` e do Chrome) recorta e converte para WebP ≤560 px em `public/assets/duel/`, e gera `duel.json`.
 - No jogo: abertura do duelo, corte de NP (`np_sprites` ou o estágio mais alto) e palco acima dos cartões da batalha. O estágio segue o dia da guerra (1–4, 5–9, 10+). Um traje fixo por vida aparece em 1 de cada 5.
 

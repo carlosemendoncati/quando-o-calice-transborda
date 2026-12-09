@@ -53,6 +53,43 @@ function newSim() {
   console.log('ok núcleo (barreira, atraso, noite final, fim)');
 }
 
+// 1b) issue #1: um Mestre adiantado e outro que dormiu (Android em segundo plano) não podem travar a guerra
+{
+  const mk = () => { const room = MPW.createRoom('GKWHXY', 'm', 'tm', { name: 'Monika' }, 7, { len: 20 }); MPW.joinRoom(room, 'k', 'tk', { name: 'Kadu' }); MPW.closeRoom(room, 'm');
+    const me = (hero) => ({ hero, cls: 'saber', mname: hero, hp: 100, alive: true, pw: 70, pow: 150, seals: 3 });
+    MPW.report(room, 'm', { at: 'roster', day: 0, me: me('a'), npc: [{ hero: 'n1', cls: 'lancer', mname: 'N1', hp: 100 }] }); MPW.report(room, 'k', { at: 'roster', day: 0, me: me('b') });
+    return { room, me }; };
+  const N = (room, id, day, extra) => MPW.report(room, id, Object.assign({ at: 'night', day, me: { hero: id, cls: 'saber', hp: 100, alive: true } }, extra || {}));
+  // (a) o servidor fechou noites sem o Kadu (timeout/forçado); quando ele volta, cada relatório velho passa na hora
+  { const { room } = mk();
+    for (let d = 1; d <= 6; d++) { assert.ok(N(room, 'm', d).ok); if (d <= 1) assert.ok(N(room, 'k', d).ok); else MPW.forceAdvance(room, 'm'); }
+    assert.strictEqual(room.world.day, 6);
+    for (let d = 2; d <= 6; d++) { const r = N(room, 'k', d, { deltas: [{ seat: 3, dhp: -5 }] }); assert.ok(r.ok && r.late, 'noite ' + d + ' já fechou: aceita atrasado'); }
+    assert.ok(N(room, 'm', 7).ok); assert.strictEqual(room.world.day, 6, 'Monika espera o Kadu na noite 7');
+    assert.ok(N(room, 'k', 7).ok); assert.strictEqual(room.world.day, 7, 'os dois saem juntos da noite 7');
+    assert.strictEqual(room.world.seats.find(s => s.id === 3).hp, 75, 'o que o Kadu fez nas noites atrasadas chegou ao mundo'); }
+  // (b) a Monika pula noites (chega na 12 com a barreira na 7): o Kadu não fica preso e a Monika espera na 12
+  { const { room } = mk();
+    for (let d = 1; d <= 6; d++) { N(room, 'm', d); N(room, 'k', d); }
+    assert.ok(N(room, 'k', 7).ok); assert.strictEqual(room.world.day, 6, 'noite 7 aberta, falta a Monika');
+    assert.ok(N(room, 'm', 12, { deltas: [{ seat: 3, dhp: -20 }] }).ok);
+    assert.strictEqual(room.world.day, 7, 'a Monika adiantada conta como presente na 7: o Kadu é liberado');
+    assert.strictEqual(room.world.seats.find(s => s.id === 3).hp, 80, 'o que a Monika fez entra na noite aberta');
+    for (let d = 8; d <= 11; d++) { assert.ok(N(room, 'k', d).ok); assert.strictEqual(room.world.day, d, 'Kadu passa a ' + d + ' sem esperar'); }
+    assert.ok(room.gate && room.gate.day === 12 && room.gate.reports.m, 'noite 12 aberta com a Monika dentro');
+    assert.ok(MPW.view(room, 'm').gate.waiting.includes('k'));
+    assert.ok(N(room, 'k', 12).ok); assert.strictEqual(room.world.day, 12, 'os dois juntos na 12');
+    assert.ok(!room.players.some(p => p.waitAt != null)); }
+  // (c) o adiantado chega primeiro numa barreira vazia: quem vem atrás não recebe gate_mismatch
+  { const { room } = mk();
+    for (let d = 1; d <= 3; d++) { N(room, 'm', d); N(room, 'k', d); }
+    assert.ok(N(room, 'm', 6).ok); assert.ok(room.gate && room.gate.day === 6);
+    const r = N(room, 'k', 4); assert.ok(r.ok, JSON.stringify(r)); assert.strictEqual(room.world.day, 4);
+    assert.ok(N(room, 'k', 5).ok); assert.strictEqual(room.world.day, 5);
+    assert.ok(N(room, 'k', 6).ok); assert.strictEqual(room.world.day, 6, 'juntos na 6'); }
+  console.log('ok issue #1 (adiantado, adormecido, barreira vazia)');
+}
+
 // 2) partidas inteiras com motores reais via worker
 async function main() {
   const store = new Map();
@@ -81,11 +118,16 @@ async function main() {
     const { warYear, city } = cl.room;
     P.forEach((p, i) => { p.sim.mp.on({ host: i === 0, seat: 0, code }); p.sim.newLife({ seed: 9000 + g * 31 + i * 7, len: 20, warYear, city }); p.sim.start(); });
     const send = async (p, op, extra) => { const body = Object.assign({ id: p.id, code, token: p.token }, extra); maxBody = Math.max(maxBody, JSON.stringify(body).length); return call('/api/mpw/' + op, body); };
-    let guard = 0, lastWorldK = 0;
+    let guard = 0, lastWorldK = 0, forced = 0, lateOk = 0;
+    // issue #1: na partida ímpar o último jogador "dorme" (Android em segundo plano) e o anfitrião não espera
+    const sleeper = g % 2 === 1 ? P[P.length - 1] : null;
+    let zz = -1; const asleep = () => { if (!sleeper) return false; const S0 = sleeper.sim.S; if (zz < 0 && S0 && S0.war && S0.war.day >= 2 && S0.war.heroAlive && !sleeper.sim.mp.wait()) zz = guard; return zz >= 0 && guard < zz + 12; };
     while (P.some(p => !p.done) && guard++ < 20000) {
       let progressed = false;
+      if (sleeper && asleep()) { const st = await call('/api/mpw/state?code=' + code + '&id=' + P[0].id); const G = st.room.gate; if (G && G.waiting && G.waiting.includes(sleeper.id)) { const r = await send(P[0], 'force', {}); if (r.ok) forced++; } }
       for (const p of P) {
         if (p.done) continue;
+        if (p === sleeper && asleep()) continue;
         const Sim = p.sim, S = Sim.S;
         if (S.dead || (S.war && S.war.ended && !Sim.mp.wait())) {
           const r = await send(p, 'report', { rep: Sim.mp.report('final') }); assert.ok(r.ok, JSON.stringify(r)); p.done = true; progressed = true;
@@ -95,10 +137,11 @@ async function main() {
         if (w) {
           if (!p.sent) { const rep = Sim.mp.report(); const r = await send(p, 'report', { rep }); if (r.error === 'left_behind') { Sim.mp.drop(); continue; } assert.ok(r.ok, JSON.stringify(r)); p.sent = true; progressed = true; }
           const st = await call('/api/mpw/state?code=' + code + '&id=' + p.id), W = st.room.world;
-          if (W && W.at === w.at && W.day === w.day) {
+          if (W && W.at === w.at && (W.day === w.day || (w.at === 'night' && W.day > w.day))) {
             if (W.at === 'roster') { const me = W.seats.find(x => x.owner === p.id); assert.ok(me, 'assento do jogador'); Sim.mp.seat(me.id); p.seat = me.id; }
+            if (W.day > w.day) lateOk++;
             assert.ok(Sim.mp.pass(W)); p.sent = false; progressed = true;
-            if (W.at === 'night' && W.aiSeat) { const drv = st.room.players.find(x => x.seat === W.aiSeat); assert.ok(drv && drv.state === 'war', 'IA movida por quem está na guerra'); }
+            if (W.at === 'night' && W.aiSeat && W.day === w.day) { const drv = st.room.players.find(x => x.seat === W.aiSeat); assert.ok(drv && drv.state === 'war', 'IA movida por quem está na guerra'); }
             if (W.k > lastWorldK) { lastWorldK = W.k; if (W.at === 'night') nights++; humanFights += W.hits.length; }
             // depois de aplicar: os pares locais batem com o mundo
             const pairs = Sim.S.war ? Sim.S.war.pairs : [];
@@ -114,7 +157,7 @@ async function main() {
         progressed = true;
         if (guard % 25 === 0) await send(p, 'feed', { log: Sim.mp.log(), me: Sim.mp.me() });
       }
-      assert.ok(progressed, 'travou');
+      assert.ok(progressed || (sleeper && asleep()), 'travou');
     }
     const st = await call('/api/mpw/state?code=' + code + '&id=' + P[0].id + '&watch=' + P[1].id);
     assert.strictEqual(st.room.status, 'finished', 'partida terminou');
@@ -124,7 +167,8 @@ async function main() {
     wins += won.length;
     const years = new Set(P.map(p => p.sim.S.warYear)); assert.strictEqual(years.size, 1, 'mesmo inverno de guerra');
     assert.ok(P.every(p => p.sim.S.city.n === city), 'mesma cidade');
-    console.log(`partida ${g + 1}: ${st.room.players.map(x => x.name + '=' + (x.out ? x.out.res || '?' : '?')).join(' ')} · ${city || 'cidades nativas'} ${warYear}`);
+    if (sleeper) { assert.ok(forced > 0, 'a guerra seguiu sem quem dormia'); assert.ok(lateOk > 0, 'quem dormiu voltou pelas noites atrasadas'); }
+    console.log(`partida ${g + 1}${sleeper ? ` (dormiu: ${forced} noites forçadas, ${lateOk} relatórios atrasados aceitos)` : ''}: ${st.room.players.map(x => x.name + '=' + (x.out ? x.out.res || '?' : '?')).join(' ')} · ${city || 'cidades nativas'} ${warYear}`);
   }
   console.log(`ok ${GAMES} partidas · ${nights} noites sincronizadas · ${humanFights} golpes entre humanos · ${wins} vencedor(es) humano(s) · maior corpo ${maxBody} bytes`);
   console.log('MPW_TEST_OK');

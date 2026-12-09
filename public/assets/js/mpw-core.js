@@ -63,7 +63,8 @@
     room.log.push('A sala fechou com ' + room.players.length + ' Mestres. Cada um nasce agora; a guerra começa quando todos chegarem a ela.');
     room.ver++; return { ok: true };
   }
-  const required = room => room.players.filter(p => p.state === 'life' || p.state === 'war');
+  // quem já mandou o relatório de uma noite mais à frente (waitAt) não é esperado nas noites de trás (issue #1)
+  const required = room => room.players.filter(p => (p.state === 'life' || p.state === 'war') && !(room.gate && room.gate.at === 'night' && p.waitAt > room.gate.day));
   function seatOf(room, pid) { const p = room.players.find(x => x.id === pid); return p ? room.seats.find(s => s.owner === pid) || null : null; }
   function pushFeed(p, lines) { if (!lines.length) return; p.feed = p.feed.concat(lines).slice(-FEED); }
   function syncHuman(room, p) { // assento humano segue o que o próprio jogador informa
@@ -90,11 +91,29 @@
       advance(room); room.ver++; return { ok: true };
     }
     if (p.state === 'out') return { error: 'left_behind' };
-    // relatório atrasado de uma barreira que já fechou (forçada sem ele): entra na próxima
-    if (room.world && room.world.at === at && room.world.day === day && (!room.gate || room.gate.at !== at || room.gate.day !== day)) {
-      if (at === 'roster') return { error: 'left_behind' };
+    // relatório atrasado de uma barreira que já fechou (forçada sem ele, ou ele dormiu): entra na próxima.
+    // Vale para QUALQUER noite que já fechou, não só a última (issue #1: Kadu preso no dia 7 com o mundo no dia 12)
+    if (at === 'roster' && room.world && !(room.gate && room.gate.at === 'roster')) return { error: 'left_behind' };
+    if (at === 'night' && room.world && room.world.at === 'night' && day <= room.world.day && !(room.gate && room.gate.at === 'night' && room.gate.day === day)) {
       p.state = 'war'; syncHuman(room, p); room.pend = room.pend.concat(deltas.map(d => Object.assign(d, { from: p.seat })));
-      room.ver++; return { ok: true };
+      room.ver++; return { ok: true, late: true };
+    }
+    if (at === 'night' && room.gate && room.gate.at === 'night') {
+      const g0 = room.gate;
+      // adiantado: o que fez conta para a noite aberta; espera na própria noite sem prender ninguém
+      if (day > g0.day) {
+        if (p.waitAt === day) { room.ver++; return { ok: true }; }
+        p.state = 'war'; syncHuman(room, p);
+        if (!g0.reports[id]) g0.reports[id] = { deltas, npc: null, fin: false };
+        else room.pend = room.pend.concat(deltas.map(d => Object.assign(d, { from: p.seat })));
+        p.waitAt = day; p.waitRep = { deltas: [], npc: null, fin: !!b.fin };
+        advance(room); room.ver++; return { ok: true };
+      }
+      // a noite aberta foi aberta por quem estava adiantado: volta para a noite deste, os adiantados seguem esperando
+      if (day < g0.day) {
+        for (const q of room.players) if (g0.reports[q.id] && !(q.waitAt > g0.day)) { q.waitAt = g0.day; q.waitRep = { deltas: [], npc: null, fin: !!g0.reports[q.id].fin }; g0.reports[q.id] = Object.assign({}, g0.reports[q.id], { fin: false }); }
+        room.gate = { at, day, since: Date.now(), reports: g0.reports };
+      }
     }
     if (!room.gate) room.gate = { at, day, since: Date.now(), reports: {} };
     const g = room.gate;
@@ -115,6 +134,15 @@
       if (miss.length && g.at === 'roster') miss.forEach(p => { p.state = 'out'; p.out = { day: 0, res: 'late', why: 'a guerra começou sem ele' }; room.log.push(p.name + ' não chegou à guerra a tempo.'); });
       if (g.at === 'roster') resolveRoster(room); else resolveNight(room);
       room.gate = null;
+      for (const p of room.players) if (p.waitAt != null && p.waitAt <= g.day) { delete p.waitAt; delete p.waitRep; }
+      // abre a noite seguinte de quem já está esperando à frente (com o relatório dele dentro)
+      const ws = room.players.filter(p => p.waitAt != null && p.state === 'war');
+      if (room.status === 'playing' && ws.length) {
+        const d = Math.min(...ws.map(p => p.waitAt));
+        room.gate = { at: 'night', day: d, since: Date.now(), reports: {} };
+        for (const p of ws) if (p.waitAt === d) room.gate.reports[p.id] = p.waitRep || { deltas: [], npc: null, fin: false };
+        return advance(room);
+      }
     }
     if (room.status === 'playing' && !room.players.some(p => p.state !== 'out')) finish(room);
     return true;
