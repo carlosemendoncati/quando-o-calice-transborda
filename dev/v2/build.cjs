@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '../..'), IDX = path.join(ROOT, 'public/index.html'), XF = path.join(ROOT, 'public/assets/i18n/x1208.js');
 const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 let bad = 0; const err = m => { bad++; console.log('ERRO', m); };
-const sim = rd('sim.js').trim().replace('/* V2_1210:SIM:END */', () => ['city.js', 'master.js', 'geas.js', 'heir.js', 'foe.js'].map(f => rd(f).trim()).join('\n') + '\n/* V2_1210:SIM:END */'), ui = rd('ui.js').trim(), css = rd('ui.css'), hero = JSON.parse(rd('hero.json'));
+const sim = rd('sim.js').trim().replace('/* V2_1210:SIM:END */', () => ['city.js', 'master.js', 'geas.js', 'heir.js', 'foe.js', 'veil.js'].map(f => rd(f).trim()).join('\n') + '\n/* V2_1210:SIM:END */'), ui = rd('ui.js').trim(), css = rd('ui.css'), hero = JSON.parse(rd('hero.json'));
 try { new Function(sim); } catch (e) { err('sim.js: ' + e.message); }
 try { new Function('const V2_CSS="";' + ui); } catch (e) { err('ui.js: ' + e.message); }
 
@@ -42,6 +42,7 @@ else rep('  function altSeraphHome(){', '  ' + sim + '\n  function altSeraphHome
 if (!s.includes('city:{view:()=>S?cityView():null')) rep('    duelStart:c=>duelStart(c||{}),', '    city:{view:()=>S?cityView():null,patrol:i=>{ if(S&&S.war) cityPatrol(i); },map:()=>S?cmap():null},\n    master:{view:()=>S?masterView():null},\n    geas:{view:()=>S?geasView():null},\n    duelStart:c=>duelStart(c||{}),', 'âncora api cidade');
 if (!s.includes('heir:{view:()=>heirView()')) rep('    duelStart:c=>duelStart(c||{}),', '    heir:{view:()=>heirView(),offer:()=>heirOffer()},\n    duelStart:c=>duelStart(c||{}),', 'âncora api herdeiro');
 if (!s.includes('foe:{view:()=>foeView()')) rep('    duelStart:c=>duelStart(c||{}),', '    foe:{view:()=>foeView()},\n    duelStart:c=>duelStart(c||{}),', 'âncora api inimigos');
+if (!s.includes('veil:{view:()=>S?veilView():null')) rep('    duelStart:c=>duelStart(c||{}),', '    veil:{view:()=>S?veilView():null},\n    duelStart:c=>duelStart(c||{}),', 'âncora api véu');
 // segNewLife (replay do servidor) precisa receber o herdeiro também
 if (!s.includes('bond: opts.bond || null, heir: opts.heir || null')) rep('bond: opts.bond || null, moon:', 'bond: opts.bond || null, heir: opts.heir || null, moon:', 'âncora segNewLife');
 if (!s.includes('geas:{view:()=>S?geasView():null')) rep('    duelStart:c=>duelStart(c||{}),', '    master:{view:()=>S?masterView():null},\n    geas:{view:()=>S?geasView():null},\n    duelStart:c=>duelStart(c||{}),', 'âncora api mestre/geas');

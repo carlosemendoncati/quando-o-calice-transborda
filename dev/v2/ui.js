@@ -302,15 +302,24 @@ const V2=(()=>{
     return `<div class="v2-mc"><small>${d.grail?E(T('성배의 자리')):d.base?E(T('본거지')):E(T('구역'))}</small><h3>${E(T(d.n))}</h3>
       <dl><dt>${E(T('레이라인'))}</dt><dd class="ley">${dots(d.ley,3)}</dd><dt>${E(T('인구'))}</dt><dd>${dots(d.pop,3)}</dd><dt>${E(T('영역의 주인'))}</dt><dd style="color:${mapOwnCol(o)}">${E(who)}</dd>
       ${o&&o.ag?`<dt>${E(T('움직임'))}</dt><dd>${E(T(o.ag))}</dd>`:''}${o&&o.hp!=null&&!o.me?`<dt>${E(T('상태'))}</dt><dd>${o.hp}%</dd>`:''}</dl>
+      ${VLV&&VLV.cord.includes(i)?`<p class="warn">${E(T('경찰 통제선 · 지금은 순찰할 수 없다'))}</p>`:''}
       ${v.omen&&v.omen.d===i?`<p class="warn">${E(T('오늘 밤 무언가 움직일 것 같다.'))}</p>`:''}
       <p class="hint">${E(T(o&&o.me?'밤에 「구역을 순찰한다」로 결계를 다시 다질 수 있다.':o&&!o.ally?'밤에 「구역을 순찰한다」로 이 결계를 캐거나 칠 수 있다.':'밤에 「구역을 순찰한다」로 이곳을 영역으로 삼을 수 있다.'))}</p></div>`; }
-  function mapRender(){ const v=CV(); if(!mapEl) return; const body=mapEl.querySelector('.v2-map-body');
+  let VLV=null; const VL_LBL='신비의 장막';
+  function vlHtml(v){ if(!v) return ''; const tg=[];
+    if(v.church==='defy') tg.push('교회와 척을 졌다'); if(v.assoc==='enemy') tg.push('협회의 표적'); if(v.assoc==='deal') tg.push('협회와 거래했다'); if(v.jr) tg.push('기자가 따라붙었다'); if(v.fame===2) tg.push('모두가 안다'); else if(v.fame) tg.push('밤의 괴인');
+    return `<div class="v2-veil"><div class="v2-vt"><small>${E(T('신비의 장막'))}</small><b>${E(T(v.tier))}</b><span>${v.h}</span></div>
+      <div class="v2-vbar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v.h}" aria-label="${E(T(VL_LBL))}"><i style="width:${v.h}%"></i>${v.th.map(t=>`<em style="left:${t}%"></em>`).join('')}</div>
+      ${tg.length?`<div class="v2-chips">${tg.map(x=>`<span class="hurt">${E(T(x))}</span>`).join('')}</div>`:''}
+      ${v.feed.length?`<ul class="v2-vfeed">${v.feed.slice().reverse().map(f=>`<li><b>${E(T('제'+f.d+'일'))}</b>${E(T(f.n))} · ${E(T(f.k))}</li>`).join('')}</ul>`:`<p class="hint">${E(T('사람이 많은 구역, 낮의 싸움, 보구는 눈에 띈다.'))}</p>`}</div>`; }
+  function mapRender(){ const v=CV(); try{ VLV=Sim.veil&&Sim.veil.view(); }catch(e){ VLV=null; } if(!mapEl) return; const body=mapEl.querySelector('.v2-map-body');
     if(!v){ body.innerHTML=`<p class="v2-empty">${E(T('전쟁이 시작되면 도시의 구역도가 열린다.'))}</p>`; return; }
     if(mapSel==null) mapSel=v.base;
     const mine=v.d.filter(d=>d.own&&d.own.me).length, foes=v.d.filter(d=>d.own&&!d.own.me&&!d.own.ally).length;
     mapEl.querySelector('.v2-map-t').innerHTML=`<small>${E(T('도시 구역도'))}</small><b>${E(T(v.city))}</b><span>${E(T('제'+v.day+'일'))}</span>`;
     body.innerHTML=`<div class="v2-mwrap">${mapSvg(v)}<div class="v2-mleg"><span><i style="background:rgba(217,181,106,.95)"></i>${E(T('당신'))}</span><span><i style="background:rgba(120,200,150,.9)"></i>${E(T('동맹'))}</span><span><i style="background:rgba(140,134,160,.7)"></i>${E(T('정체 불명'))}</span><span><i class="o"></i>${E(T('징조'))}</span><span>⌂ ${E(T('본거지'))}</span></div></div>
       <aside class="v2-mside"><div class="v2-mstat"><div><b>${mine}</b><small>${E(T('내 영역'))}</small></div><div><b>+${Math.round(v.inc)}</b><small>${E(T('아침 마력'))}</small></div><div><b>${foes}</b><small>${E(T('남의 영역'))}</small></div><div><b>${v.exp}</b><small>${E(T('노출'))}</small></div></div>
+      ${vlHtml(VLV)}
       <div class="v2-msel">${mapCard(v,mapSel)}</div>
       <h4>${E(T('전쟁 신문'))}</h4><div class="v2-news">${v.news.length?v.news.slice().reverse().map(n=>`<article><b>${E(T('제'+n.d+'일'))}</b>${n.l.map(x=>`<p>${E(T(x))}</p>`).join('')}</article>`).join(''):`<p class="v2-empty">${E(T('아직 신문이 없다. 첫 밤이 지나면 온다.'))}</p>`}</div></aside>`; }
   function mapOpen(){ if(!CV()) return;

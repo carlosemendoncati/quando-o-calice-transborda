@@ -376,5 +376,47 @@
   "{0} feinted an attack and stopped short. They knew you would counter.",
   "{0} fingiu que ia atacar e parou. Sabia que você ia contra-atacar.",
   "{0}は踏み込むふりだけして止まった。あなたが受け返すと知っていたのだ。"
+ ],
+ [
+  "{0} 쪽에서 밤새 이상한 소리를 들었다는 이야기가 돌았다.",
+  "Word went around that people near {0} heard strange noises all night.",
+  "Correu a história de que perto de {0} se ouviram ruídos estranhos a noite toda.",
+  "{0}の方で一晩中妙な音を聞いたという話が広まった。"
+ ],
+ [
+  "{0}에서 찍힌 흔들리는 영상이 하룻밤 사이에 퍼졌다. 빛의 줄기와 사람 같지 않은 그림자가 찍혀 있었다.",
+  "A shaky video shot in {0} spread overnight. It showed streaks of light and shadows that did not look human.",
+  "Um vídeo tremido gravado em {0} se espalhou da noite para o dia. Mostrava riscos de luz e sombras que não pareciam humanas.",
+  "{0}で撮られた揺れる動画が一晩で広まった。光の筋と、人とは思えない影が映っていた。"
+ ],
+ [
+  "아침 신문 사회면에 {0}의 사진이 실렸다. 부서진 벽과 녹은 가로등. 기사는 원인을 몰랐다.",
+  "The morning paper ran a photo of {0} in the local section. Broken walls, melted streetlights. The article had no explanation.",
+  "O jornal da manhã publicou uma foto de {0} no caderno local. Paredes quebradas, postes derretidos. A matéria não sabia a causa.",
+  "朝刊の社会面に{0}の写真が載った。崩れた壁と溶けた街灯。記事は原因を知らなかった。"
+ ],
+ [
+  "감독관은 {0} 조의 이름을 받아 적었다. 그 조의 거처 앞에 사제복 차림의 사람들이 서기 시작했다.",
+  "The overseer wrote down the name of team {0}. People in clerical robes began standing outside that team's hideout.",
+  "O supervisor anotou o nome da equipe {0}. Pessoas de batina começaram a ficar paradas diante do esconderijo dela.",
+  "監督役は{0}組の名を書き留めた。その組の拠点の前に、司祭服の者たちが立ち始めた。"
+ ],
+ [
+  "경찰이 {0} 일대에 통제선을 쳤다. 같은 날 협회의 집행자가 도시에 들어왔다는 연락이 왔다. 집행자는 문제를 일으킨 마술사를 처리하러 온다.",
+  "The police cordoned off the area around {0}. The same day word came that an Association enforcer had entered the city. Enforcers come to deal with the magus who caused the trouble.",
+  "A polícia isolou a área em volta de {0}. No mesmo dia chegou o aviso de que um executor da Associação entrou na cidade. Executores vêm resolver o mago que causou o problema.",
+  "警察が{0}一帯に規制線を張った。同じ日、協会の執行者が街に入ったと知らせが来た。執行者は問題を起こした魔術師を処理しに来る。"
+ ],
+ [
+  "집행자는 {0}의 첫 일격을 받고 물러났다. 떠나기 전에 당신의 얼굴을 오래 보았다.",
+  "The enforcer took {0}'s first blow and withdrew. Before leaving, they looked at your face for a long time.",
+  "O executor levou o primeiro golpe de {0} e recuou. Antes de ir, olhou seu rosto por muito tempo.",
+  "執行者は{0}の初撃を受けて退いた。去る前に、あなたの顔を長く見ていた。"
+ ],
+ [
+  "{0}에는 경찰 통제선이 쳐져 있었다. 돌아섰다.",
+  "{0} was behind a police cordon. You turned back.",
+  "{0} estava atrás de um cerco policial. Você deu meia-volta.",
+  "{0}には警察の規制線が張られていた。引き返した。"
  ]
 ]

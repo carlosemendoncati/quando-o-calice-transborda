@@ -243,3 +243,23 @@ Rotas raras: a Lua Crescente e o Apocrypha ganharam dois encontros cada.
 **Correção:** na noite final, se só restarem aliados (dois ou mais), o Graal desfaz as alianças. Antes, a guerra travava nesse caso.
 
 **Código e testes.** O código fica em `dev/exp/engine.js` e as traduções em `dev/exp/tr.json`. Rode `node dev/exp/build.cjs`: ele valida sintaxe e traduções e injeta tudo no motor entre os marcadores `EXP1209`. O teste `node dev/exp_test.js` joga vidas preferindo as opções novas.
+
+## O véu durante a guerra
+
+Ideia 6 do `IDEIAS_20.md` (`dev/v2/veil.js`). O `w.exposure` que já existia mede o que os **inimigos** sabem de você. O véu é outra conta, `S.war.vl.h` (0 a 100): o quanto o **mundo comum** viu.
+
+- **O que sobe:** cada luta soma pelo bairro onde aconteceu (a população do mapa da cidade), luta de dia (+6), rodadas e Fantasma Nobre (+5, +7 se ele cria um campo, +2 se a lenda é conhecida). O Protetor de civis segura 3. Uma luta grande vira boato, vídeo ou reportagem no log e na lista do mapa.
+- **O que desce:** cada manhã sem luta (−4; com luta na véspera, −1) e as escolhas das cenas.
+- **Quatro limiares, cada um com uma cena de escolha.** Nenhum é só castigo. A cena abre antes da decisão da noite, uma por noite:
+  - **25, o vídeo que se espalha:** apagar memórias (mana e mente), plantar uma explicação (teste de conhecimento), subornar, ou abraçar a fama (confiança sobe, os inimigos aprendem sobre o Servo).
+  - **45, a intimação do supervisor:** comparecer, ignorar (a igreja vira inimiga e os dois últimos limiares caem 10), ou denunciar outra equipe.
+  - **65, o cerco:** a polícia isola o bairro da última luta por dois dias (ele aparece desligado na patrulha e marcado no mapa) e chega um executor da Associação. As opções são negociar, mudar de esconderijo ou enfrentá-lo.
+  - **85, o repórter na sua cola:** apagar a memória dele, usá-lo (toda manhã traz informação de outra equipe, e o véu continua subindo) ou contar tudo.
+- **Depois da guerra:** o véu final (e o que você fez com a igreja, a Associação e a fama) vira o ponto de partida do véu do pós-guerra em `pwBigEnsure`. Antes, esse ponto era sorteado. Se o véu passa de 70 ou você contou tudo, o fim da guerra ganha uma linha própria.
+- **Saves antigos:** `S.war.vl` nasce vazio quando falta, então guerras em andamento começam com o véu em 0.
+
+Teste: `node dev/veil_test.js 40`. As vidas pares abrem o Fantasma Nobre sempre que podem. Cada cena tem as escolhas feitas em rodízio. O teste confere:
+- a ordem das cenas e que nenhuma abre antes do limiar;
+- que toda opção de "abafar" baixa o véu;
+- que o bairro isolado não pode ser patrulhado;
+- que o pós-guerra herda o véu de cada guerra.
