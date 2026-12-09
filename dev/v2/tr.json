@@ -481,4 +481,17 @@
 "밤의 괴인":["Night Phantom","Fantasma da Noite","夜の怪人"],
 "신비의 장막":["Veil of mystery","Véu do mistério","神秘の帳"],
 "사람이 많은 구역, 낮의 싸움, 보구는 눈에 띈다.":["Crowded districts, daytime fights and Noble Phantasms get noticed.","Bairros cheios, lutas de dia e Fantasmas Nobres chamam atenção.","人の多い区域、昼の戦い、宝具は目立つ。"],
-"퍼지는 영상":["The spreading video","O vídeo que se espalha","広がる動画"]}
+"퍼지는 영상":["The spreading video","O vídeo que se espalha","広がる動画"],
+"단서가 모였다. 밤에 「정체를 추리한다」로 맞춰 볼 수 있다.":["Enough clues. At night, use “Deduce the identity” to test them.","Pistas suficientes. À noite, use “Deduzir a identidade” para testá-las.","手がかりが揃った。夜に「正体を推理する」で照らし合わせられる。"],
+"누구의 정체를 추리할 것인가":["Whose identity will you deduce?","De quem você vai deduzir a identidade?","誰の正体を推理するか"],
+"단서가 모인 조가 여럿이다.":["Several teams have enough clues.","Há pistas suficientes sobre várias equipes.","手がかりが揃った組が複数ある。"],
+"정체를 추리한다":["Deduce the identity","Deduzir a identidade","正体を推理する"],
+"추리가 맞았다. ":["The deduction was right. ","A dedução estava certa. ","推理は当たった。"],
+"이름을 알자 보구도 보였다. ":["Knowing the name, you could see the Noble Phantasm too. ","Sabendo o nome, deu para ver o Fantasma Nobre também. ","名が分かると宝具も見えた。"],
+"모은 단서로 상대 서번트의 진명을 맞춰 본다":["Test the clues against the enemy Servant's true name","Confronta as pistas com o nome verdadeiro do Servo inimigo","集めた手がかりで敵サーヴァントの真名を当ててみる"],
+"맞히면 진명 · 약점":["If right: true name · weak point","Se acertar: nome verdadeiro · ponto fraco","当たれば真名 · 弱点"],
+"틀리면 첫 합 불리":["If wrong: worse first exchange","Se errar: primeiro golpe em desvantagem","外せば初手が不利"],
+"추리판":["Deduction board","Quadro de dedução","推理盤"],
+"단서":["Clues","Pistas","手がかり"],
+"싸워야만 단서를 흘린다":["Only drops clues in a fight","Só deixa pistas lutando","戦わなければ手がかりを残さない"],
+"아니었다":["wrong","não era","違った"]}

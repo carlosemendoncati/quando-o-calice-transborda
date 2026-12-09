@@ -418,5 +418,101 @@
   "{0} was behind a police cordon. You turned back.",
   "{0} estava atrás de um cerco policial. Você deu meia-volta.",
   "{0}には警察の規制線が張られていた。引き返した。"
+ ],
+ [
+  "{0}의 정체에 대한 단서 하나. {1}.",
+  "A clue to the identity of {0}. {1}.",
+  "Uma pista sobre a identidade de {0}. {1}.",
+  "{0}の正体に関する手がかりを一つ。{1}。"
+ ],
+ [
+  "출전: {0}",
+  "Source: {0}",
+  "Origem: {0}",
+  "出典: {0}"
+ ],
+ [
+  "성향: {0}",
+  "Leaning: {0}",
+  "Traço: {0}",
+  "性向: {0}"
+ ],
+ [
+  "근력: {0}",
+  "Strength: {0}",
+  "Força: {0}",
+  "筋力: {0}"
+ ],
+ [
+  "민첩: {0}",
+  "Agility: {0}",
+  "Agilidade: {0}",
+  "敏捷: {0}"
+ ],
+ [
+  "내구: {0}",
+  "Endurance: {0}",
+  "Resistência: {0}",
+  "耐久: {0}"
+ ],
+ [
+  "마력: {0}",
+  "Mana: {0}",
+  "Mana: {0}",
+  "魔力: {0}"
+ ],
+ [
+  "행운: {0}",
+  "Luck: {0}",
+  "Sorte: {0}",
+  "幸運: {0}"
+ ],
+ [
+  "지닌 것: {0}",
+  "Carries: {0}",
+  "Carrega: {0}",
+  "持ち物: {0}"
+ ],
+ [
+  "보구의 기세: {0}",
+  "Noble Phantasm's force: {0}",
+  "Ímpeto do Fantasma Nobre: {0}",
+  "宝具の気配: {0}"
+ ],
+ [
+  "{0}에 대해 모은 단서다. 맞는 이름을 고른다. 틀린 이름을 믿고 싸우면 대가를 치른다.",
+  "These are the clues about {0}. Pick the right name. Fighting on a wrong name has a price.",
+  "Estas são as pistas sobre {0}. Escolha o nome certo. Lutar acreditando no nome errado tem um preço.",
+  "{0}について集めた手がかりだ。正しい名を選ぶ。誤った名を信じて戦えば代償を払う。"
+ ],
+ [
+  "단서 {0}개",
+  "{0} clues",
+  "{0} pistas",
+  "手がかり{0}個"
+ ],
+ [
+  "{0}. 이름이 맞는 순간 흩어진 단서가 한 줄로 이어졌다. 약점과 소원이 보이기 시작했다.",
+  "{0}. The moment the name fit, the scattered clues lined up. The weak point and the wish came into view.",
+  "{0}. No instante em que o nome encaixou, as pistas soltas se alinharam. O ponto fraco e o desejo começaram a aparecer.",
+  "{0}。名が合った瞬間、散らばった手がかりが一本に繋がった。弱点と願いが見え始めた。"
+ ],
+ [
+  "{0}라고 결론지었다. 그 전승에 맞춰 대비책을 세웠다.",
+  "You concluded it was {0}, and prepared against that legend.",
+  "Você concluiu que era {0} e se preparou contra aquela lenda.",
+  "{0}だと結論づけた。その伝承に合わせて備えを立てた。"
+ ],
+ [
+  "{0}의 전승에 맞춰 세운 대비책이 빗나갔다. 상대는 전혀 다른 영웅이었다.",
+  "The preparations made against {0}'s legend missed. The enemy was a different hero entirely.",
+  "Os preparativos contra a lenda de {0} erraram o alvo. O inimigo era outro herói.",
+  "{0}の伝承に合わせた備えは外れた。相手はまるで別の英雄だった。"
+ ],
+ [
+  "당신은 {0}의 이름과 소원을 불렀다. 상대의 칼끝이 한 번 흔들렸다.",
+  "You called out {0}'s name and wish. The enemy's blade wavered once.",
+  "Você chamou o nome e o desejo de {0}. A lâmina do inimigo vacilou uma vez.",
+  "あなたは{0}の名と願いを呼んだ。相手の切っ先が一度揺れた。"
  ]
 ]

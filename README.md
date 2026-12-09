@@ -263,3 +263,27 @@ Teste: `node dev/veil_test.js 40`. As vidas pares abrem o Fantasma Nobre sempre 
 - que toda opção de "abafar" baixa o véu;
 - que o bairro isolado não pode ser patrulhado;
 - que o pós-guerra herda o véu de cada guerra.
+
+## Quem é o Servo inimigo
+
+Ideia 7 do `IDEIAS_20.md` (`dev/v2/deduce.js`). Descobrir a identidade do Servo inimigo deixa de ser só acumular informação até um limite. Agora você também pode deduzir.
+
+- **Pistas.** Junto com a informação (observar, conversar, rastrear, lutar), às vezes cai uma pista tirada da própria ficha do Servo: a lenda de origem, um traço, uma estatística, o objeto que ele carrega ou o jeito do Fantasma Nobre. As pistas fortes (objeto e Fantasma Nobre) só vêm depois de duas fracas. Como saem dos dados, valem para todas as fichas sem texto escrito à mão.
+- **Quadro de dedução.** Com 2 pistas aparece a ação da noite **"Deduzir a identidade"**. Ela lista as pistas e mostra quatro nomes da mesma classe: o verdadeiro e até três que batem com parte das pistas. Quem conhece as lendas acerta mais cedo. A opção automática é o nome que bate com mais pistas.
+- **Acertar:**
+  - revela o nome verdadeiro;
+  - aumenta a chance de acertar o ponto fraco;
+  - com 3 ou mais pistas, prevê o Fantasma Nobre;
+  - no primeiro golpe de cada luta, chamar o nome e o desejo dele faz a lâmina vacilar (+5).
+- **Errar:** o nome sai do quadro, o quadro daquela equipe fecha por 2 dias e a próxima luta contra ela começa com −8 ("os preparativos erraram o alvo").
+- **Quem esconde o nome** (habilidade 「무관의 무예」) só deixa pistas lutando, e o quadro dele pede 4.
+- O caminho antigo continua valendo: com informação suficiente, o nome aparece sozinho, como antes.
+- O dossiê ganhou a seção **"Quadro de dedução"**, com as pistas de cada equipe e os nomes descartados.
+- Ficaram para depois: provocar o Servo com o nome em conversa durante a luta, pistas vindas de sonhos do Servo aliado (fica com a ideia 1 do `IDEIAS_2.md`) e finais de desejo do tipo "você sabia quem ele era".
+
+Teste: `node dev/deduce_test.js 40`. As vidas pares acertam e as ímpares erram de propósito na primeira tentativa de cada equipe. O teste confere:
+- que toda pista vem da ficha verdadeira;
+- que o verdadeiro sempre está entre os candidatos;
+- que o quadro não abre antes da hora;
+- que a opção automática é a que bate com mais pistas;
+- os efeitos de acertar e de errar.
