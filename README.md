@@ -69,6 +69,41 @@ Ideias 1 e 2 do `IDEIAS_20.md`. Na guerra, a cidade vira um mapa de 8 distritos:
 
 Teste: `node dev/city_test.js 40`.
 
+## O Mestre no combate e os contratos geas
+
+Ideias 3 e 5 do `IDEIAS_20.md`.
+
+**Mestre (ideia 3).** Na primeira noite da guerra, você escolhe um Mystic Code e onde fica na luta.
+
+- Mystic Codes:
+  - **Casaco reforçado:** o dano que você leva quando é o alvo cai pela metade.
+  - **Pistola de balas mágicas:** um tiro por batalha (saúde inimiga −8, exposição +2).
+  - **Talismã de transferência:** uma fuga garantida por guerra, sem gastar Selo.
+  - **Gema carregada:** Od +20 em cada batalha.
+  - **Olho do familiar:** você vê quando é o alvo, e o Servo bloqueia sem levar dano.
+- Posição: atrás do Servo (metade da chance de ser o alvo), ao lado (Od +5) ou na frente com ele (Od +12, chance de ser o alvo 1,6 vez maior). Dá para mudar à noite.
+- Inimigos espertos (caçadores, ardilosos, assassinos, executores) às vezes ignoram o Servo e miram em você, até duas vezes por batalha. Você escolhe:
+  - o Servo entra na frente e leva o golpe;
+  - você tenta desviar e, se falhar, se fere.
+- Ferimentos sem tratamento doem toda manhã. "Cuidar das feridas" resolve com magia de cura ou com 4 de riqueza. Depois de 4 dias, o ferimento vira uma cicatriz que fica para o resto da vida e aparece no Dossiê.
+
+**Geas (ideia 5).** À noite, "Firmar um contrato" com uma equipe cujo esconderijo você conhece. Cada contrato tem uma condição:
+
+| Condição | Vigência | Castigo de quem quebrar |
+|---|---|---|
+| Não agressão | 3 noites | dor (saúde do Mestre e do Servo −15) |
+| Divisão de território | 5 noites, ninguém toma distrito do outro | marca na mão (exposição +15) |
+| Troca de informações | imediata (+30 sobre outra equipe, exposição +4) | — |
+| Defesa mútua | 5 noites, informação toda manhã | circuitos queimados (mana −10, mana do Servo −20) |
+| Refém | 4 noites, +40 de informação sobre eles; só com equipe mais fraca | saúde do Servo −25, confiança −10 |
+
+- A chance de aceite depende do temperamento, da situação deles e da sua reputação.
+- Quebrar um contrato cobra o castigo, derruba a reputação e sai no jornal da guerra.
+- Atacar um aliado pelas costas sem contrato custa meia reputação.
+- Equipes ardilosas ou orgulhosas às vezes assinam já de olho na brecha: "eu não vou atacar você" não diz nada sobre o Servo.
+
+Testes: `node dev/master_test.js 40` e `node dev/geas_test.js 40`.
+
 ## Ficha, laços e duelo
 
 - **Criador de aparência:** depois da cena de origem, o jogador escolhe penteado, cores, roupa e um detalhe. O retrato é desenhado em SVG e não muda atributos. Dá para manter a aparência na vida seguinte.

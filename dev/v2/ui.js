@@ -178,6 +178,13 @@ const V2=(()=>{
     const poly=K.map(([k],i)=>pt(i,clampN((st[k]||0)/100,0,1)).join(',')).join(' ');
     return `<svg class="v2-radar" viewBox="0 0 220 210">${grid}${K.map((_,i)=>`<line x1="${cx}" y1="${cy}" x2="${pt(i,1)[0]}" y2="${pt(i,1)[1]}" stroke="rgba(217,181,106,.15)"/>`).join('')}
       <polygon points="${poly}" fill="rgba(217,181,106,.22)" stroke="#d9b56a" stroke-width="1.6"/>${K.map(([k,l],i)=>{ const [x,y]=pt(i,1.2); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${E(T(l))} ${st[k]|0}</text>`; }).join('')}</svg>`; }
+  // 예장 · 상처 · 흉터 · 계약 (ideias 3+5)
+  function mgSheet(S){ let mv=null, gv=null; try{ mv=Sim.master&&Sim.master.view(); gv=Sim.geas&&Sim.geas.view(); }catch(e){} if(!mv) return '';
+    const out=[];
+    if(mv.mc) out.push(`<h3>${E(T('예장'))}</h3><div class="v2-chips"><span class="main" title="${E(T(mv.mc.d))}">${E(T(mv.mc.n))}</span>${mv.pos?`<span>${E(T(mv.pos))}</span>`:''}</div>`);
+    if(mv.wounds.length||mv.scars.length) out.push(`<h3>${E(T('몸에 남은 것'))}</h3><div class="v2-chips">${mv.wounds.map(x=>`<span class="hurt">${E(T(x.n))}${x.care?' · '+E(T('돌봄')):''}</span>`).join('')}${mv.scars.map(x=>`<span>${E(T(x))}</span>`).join('')}</div>`);
+    if(gv&&gv.list.length) out.push(`<h3>${E(T('맺은 계약'))}</h3><div class="v2-chips">${gv.list.map(x=>`<span>${E(T(x.n))} · ${E(T('제'+x.until+'일'))}</span>`).join('')}</div>`);
+    return out.join(''); }
   function sheetTab(S){ const L=lookOf(S), O=(()=>{ try{ return Sim.ORIGINS.find(x=>x.id===S.origin); }catch(e){ return null; } })();
     let arts=[]; try{ arts=Sim.artsView()||[]; }catch(e){}
     const h=S.hero&&Sim.H_BY[S.hero], w=S.war;
@@ -185,7 +192,7 @@ const V2=(()=>{
     return `<div class="v2-sheet"><div class="v2-sheet-l"><div class="v2-por-big">${portrait(L,{circ:S.circuit})}</div><button type="button" class="btn v2-edit" data-a="edit">${E(T('모습 고치기'))}</button></div>
       <div class="v2-sheet-m"><table class="v2-tbl">${rows.map(([a,b])=>`<tr><th>${E(T(a))}</th><td>${E(b)}</td></tr>`).join('')}</table>
         <h3>${E(T('익힌 마술'))}</h3><div class="v2-chips">${arts.length?arts.map(a=>`<span class="${a.main?'main':''}">${E(T(a.n))}${a.tier?' · '+E(T(a.tier)):''}</span>`).join(''):`<em>${E(T('아직 없다'))}</em>`}</div>
-        ${h?`<h3>${E(T('계약한 서번트'))}</h3><div class="v2-sv">${faceOf({hero:h.id},S,64)}<div><b>${E(T(h.name))}</b><small>${E(clsLabel(h.cls))} · ${E(T(h.title||''))}</small><small>${E(T('신뢰'))} ${Math.round(w&&w.trust!=null?w.trust:0)}</small></div></div>`:''}</div>
+        ${h?`<h3>${E(T('계약한 서번트'))}</h3><div class="v2-sv">${faceOf({hero:h.id},S,64)}<div><b>${E(T(h.name))}</b><small>${E(clsLabel(h.cls))} · ${E(T(h.title||''))}</small><small>${E(T('신뢰'))} ${Math.round(w&&w.trust!=null?w.trust:0)}</small></div></div>`:''}${mgSheet(S)}</div>
       <div class="v2-sheet-r"><h3>${E(T('능력치'))}</h3>${radar(S)}</div></div>`; }
   function webTab(S){ const P=people(S), W0=960, H0=600, cx=W0/2, cy=H0/2;
     const ring={blood:150,love:150,bond:225,rival:225,mentor:225,contract:150,ally:285,enemy:285};

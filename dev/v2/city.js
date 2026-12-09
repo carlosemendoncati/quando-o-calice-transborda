@@ -30,6 +30,7 @@
   // 밤이 끝난 뒤: 싸움의 자리, 쓰러진 조, 영역의 이동, 다음 밤의 징조
   function cityAfterNight(m,before){
     const w=W(), L=[]; if(!m) return;
+    for(const p of w.pairs) if(p.cd==null||!m.d[p.cd]){ const fr=[1,2,3,4,5,6,7].filter(j=>m.d[j].own==null); p.cd=fr.length?fr[0]:1+(p.i%7); p.ag=p.ag||ctyAg(p); if(p.alive&&m.d[p.cd].own==null) m.d[p.cd].own=p.i; }
     const nf=(w.nf||[]).slice();
     for(const [ai,bi] of nf){
       const a=pairBy(ai), b=pairBy(bi); if(!a||!b) continue;

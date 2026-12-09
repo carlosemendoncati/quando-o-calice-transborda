@@ -124,5 +124,107 @@
   "Day {0}",
   "Dia {0}",
   "{0}日目"
+ ],
+ [
+  "{0~을} 챙겼다.",
+  "You packed the {0}.",
+  "Você levou: {0}.",
+  "{0}を携えた。"
+ ],
+ [
+  "{0}의 일격이 당신에게 닿았다. {1}",
+  "{0}'s blow reached you. {1}",
+  "O golpe de {0} acertou você. {1}",
+  "{0}の一撃があなたに届いた。{1}"
+ ],
+ [
+  "사역마의 눈이 먼저 보았다. {0~이} 서번트를 지나쳐 당신 쪽으로 방향을 틀었다.",
+  "Your familiar's eye saw it first. {0} slipped past your Servant and turned toward you.",
+  "O olho do familiar viu primeiro. {0} passou pelo seu Servo e virou na sua direção.",
+  "使い魔の目が先に捉えた。{0}がサーヴァントをすり抜け、あなたの方へ向きを変えた。"
+ ],
+ [
+  "{0~이} 갑자기 방향을 틀었다. 노리는 것은 서번트가 아니라 당신이었다.",
+  "{0} suddenly changed direction. The target was not your Servant. It was you.",
+  "{0} mudou de direção de repente. O alvo não era o seu Servo. Era você.",
+  "{0}が急に向きを変えた。狙いはサーヴァントではなく、あなただった。"
+ ],
+ [
+  "{0~이} 막아선다",
+  "{0} blocks it",
+  "{0} se põe na frente",
+  "{0}が立ちはだかる"
+ ],
+ [
+  "{0~이} 당신 앞을 막아섰다. 일격이 서번트의 몸에 박혔다.",
+  "{0} stepped in front of you. The blow sank into your Servant.",
+  "{0} entrou na sua frente. O golpe acertou o Servo.",
+  "{0}があなたの前に立ちはだかった。一撃がサーヴァントの体に食い込んだ。"
+ ],
+ [
+  "{0~은} 이미 그 자리에 있었다. 일격은 허공을 갈랐다.",
+  "{0} was already there. The blow cut only air.",
+  "{0} já estava lá. O golpe cortou o ar.",
+  "{0}はすでにそこにいた。一撃は空を切った。"
+ ],
+ [
+  "성공하면 서번트가 자세를 잃지 않는다 · 실패하면 마스터가 다친다 [성공 {0}% · 실패 시 건강 −{1}]",
+  "On success your Servant keeps its stance · on failure you are hurt [success {0}% · health −{1} on failure]",
+  "Se der certo, o Servo não perde a postura · se falhar, você se fere [sucesso {0}% · saúde −{1} se falhar]",
+  "成功すればサーヴァントは体勢を崩さない・失敗するとマスターが傷つく[成功 {0}%・失敗時 健康 −{1}]"
+ ],
+ [
+  "당신은 마탄 권총을 겨눴다. 마력을 담은 탄환이 {0}의 영기를 꿰뚫었다.",
+  "You aimed the magic-bullet pistol. The charged round pierced {0}'s spirit body.",
+  "Você mirou a pistola de balas mágicas. O projétil carregado atravessou o corpo espiritual de {0}.",
+  "あなたは魔弾拳銃を構えた。魔力を込めた弾丸が{0}の霊基を貫いた。"
+ ],
+ [
+  "상처가 아물었다. {0~이} 남았다.",
+  "The wound closed. It left {0}.",
+  "A ferida fechou. Ficou {0}.",
+  "傷が塞がった。{0}が残った。"
+ ],
+ [
+  "상처 {0}곳",
+  "{0} wound(s)",
+  "{0} ferida(s)",
+  "傷 {0}か所"
+ ],
+ [
+  "지금: {0}",
+  "Now: {0}",
+  "Agora: {0}",
+  "現在: {0}"
+ ],
+ [
+  "{0} 조와의 계약을 깨고 친다",
+  "Break the contract with the {0} team and strike",
+  "Quebrar o contrato com a equipe {0} e atacar",
+  "{0}組との契約を破って討つ"
+ ],
+ [
+  "{0} 조에게 내밀 조건",
+  "Terms for the {0} team",
+  "Condições para a equipe {0}",
+  "{0}組に出す条件"
+ ],
+ [
+  "{0} 조는 조건을 듣고 고개를 저었다. 이번 전쟁에서 다시 내밀어도 소용없을 것 같다.",
+  "The {0} team heard the terms and shook their heads. Offering again this war seems pointless.",
+  "A equipe {0} ouviu as condições e recusou. Oferecer de novo nesta guerra parece inútil.",
+  "{0}組は条件を聞いて首を振った。この戦争でもう一度出しても無駄だろう。"
+ ],
+ [
+  "{0} 조가 조건을 받아들였다. {1}. 양피지에 피 한 방울씩을 떨어뜨리자 글자가 손등으로 옮겨 왔다.",
+  "The {0} team accepted. {1}. Each of you let a drop of blood fall on the parchment, and the letters moved onto the backs of your hands.",
+  "A equipe {0} aceitou. {1}. Cada lado pingou uma gota de sangue no pergaminho, e as letras passaram para o dorso das mãos.",
+  "{0}組が条件を受け入れた。{1}。羊皮紙に血を一滴ずつ落とすと、文字が手の甲へ移った。"
+ ],
+ [
+  "{0} 조와의 계약이 끝났다. 손등의 문양이 옅어졌다.",
+  "The contract with the {0} team ended. The mark on your hand faded.",
+  "O contrato com a equipe {0} terminou. A marca na mão desbotou.",
+  "{0}組との契約が終わった。手の甲の紋様が薄れた。"
  ]
 ]

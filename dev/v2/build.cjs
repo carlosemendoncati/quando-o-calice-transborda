@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '../..'), IDX = path.join(ROOT, 'public/index.html'), XF = path.join(ROOT, 'public/assets/i18n/x1208.js');
 const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 let bad = 0; const err = m => { bad++; console.log('ERRO', m); };
-const sim = rd('sim.js').trim().replace('/* V2_1210:SIM:END */', () => rd('city.js').trim() + '\n/* V2_1210:SIM:END */'), ui = rd('ui.js').trim(), css = rd('ui.css'), hero = JSON.parse(rd('hero.json'));
+const sim = rd('sim.js').trim().replace('/* V2_1210:SIM:END */', () => ['city.js', 'master.js', 'geas.js'].map(f => rd(f).trim()).join('\n') + '\n/* V2_1210:SIM:END */'), ui = rd('ui.js').trim(), css = rd('ui.css'), hero = JSON.parse(rd('hero.json'));
 try { new Function(sim); } catch (e) { err('sim.js: ' + e.message); }
 try { new Function('const V2_CSS="";' + ui); } catch (e) { err('ui.js: ' + e.message); }
 
@@ -39,7 +39,8 @@ if (!s.includes('{"id": "iori",')) { const a = s.indexOf('    {"id": "yamatotake
 if (s.includes('/* V2_1210:SIM:START')) s = s.replace(/\/\* V2_1210:SIM:START[\s\S]*?\/\* V2_1210:SIM:END \*\//, () => sim);
 else rep('  function altSeraphHome(){', '  ' + sim + '\n  function altSeraphHome(){', 'âncora sim');
 // API da cidade (ideias 1+2)
-if (!s.includes('city:{view:()=>S?cityView():null')) rep('    duelStart:c=>duelStart(c||{}),', '    city:{view:()=>S?cityView():null,patrol:i=>{ if(S&&S.war) cityPatrol(i); },map:()=>S?cmap():null},\n    duelStart:c=>duelStart(c||{}),', 'âncora api cidade');
+if (!s.includes('city:{view:()=>S?cityView():null')) rep('    duelStart:c=>duelStart(c||{}),', '    city:{view:()=>S?cityView():null,patrol:i=>{ if(S&&S.war) cityPatrol(i); },map:()=>S?cmap():null},\n    master:{view:()=>S?masterView():null},\n    geas:{view:()=>S?geasView():null},\n    duelStart:c=>duelStart(c||{}),', 'âncora api cidade');
+if (!s.includes('geas:{view:()=>S?geasView():null')) rep('    duelStart:c=>duelStart(c||{}),', '    master:{view:()=>S?masterView():null},\n    geas:{view:()=>S?geasView():null},\n    duelStart:c=>duelStart(c||{}),', 'âncora api mestre/geas');
 // 3. interface (retrato, criador, Dossiê, duelo) no script da interface, depois do módulo Birth
 const uiBlock = ui.replace('/* V2_1210:UI:START', '/* V2_1210:UI:START') .replace(/^(\/\* V2_1210:UI:START[^\n]*\n)/, (m) => m + 'const V2_CSS=' + JSON.stringify(css.replace('/*DUEL*/', '')) + ';\n');
 if (s.includes('/* V2_1210:UI:START')) s = s.replace(/\/\* V2_1210:UI:START[\s\S]*?\/\* V2_1210:UI:END \*\//, () => uiBlock);

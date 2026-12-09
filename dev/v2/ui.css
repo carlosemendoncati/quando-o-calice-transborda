@@ -209,3 +209,5 @@
 .v2-news p{margin:0 0 4px}
 @media (max-width:900px){.v2-map-in{padding:12px}.v2-map-body{grid-template-columns:1fr;overflow:auto}.v2-mwrap{min-height:62vw}.v2-mside{overflow:visible}}
 @media (prefers-reduced-motion:reduce){.v2-msvg .ley,.v2-mn .omen{animation:none}.v2-map{transition:none}}
+
+.v2-chips span.hurt{border-color:rgba(255,90,100,.5);color:#ffb3b8}
