@@ -96,14 +96,51 @@ As três rotas raras têm cinemáticas em canvas com câmera 3D, no mesmo format
 
 ### Enredo do SE.RA.PH
 - **Antes da guerra:** a Terra está sem mana. O mar engoliu as cidades costeiras e o que sobrou vive de apagões. Para entrar na Moon Cell, o mestre deita o corpo numa cápsula de sono criogênico. Quem perde não acorda mais. Ao fim da guerra, a cápsula descongela e o céu continua cinza.
-- **Fase de preparação de cada rodada:** antes de explorar a arena, o mestre tem um encontro no colégio, sorteado entre sete e sem repetir. Os encontros são:
+- **Fase de preparação de cada rodada:** antes de explorar a arena, o mestre tem um encontro no colégio, sorteado entre doze e sem repetir. Os encontros incluem:
   - o adversário no corredor;
   - uma troca de informações;
   - um derrotado se apagando no terraço;
   - uma trégua no almoço;
   - reparos na igreja;
   - notícias da Terra;
-  - um acordo até a final.
+  - um acordo até a final;
+  - o registro da biblioteca;
+  - a enfermaria;
+  - o Servo que perdeu o Mestre;
+  - o colega de classe que esquece os excluídos;
+  - o adversário diante da chave.
 
   Cada encontro tem três escolhas. Elas dão informação sobre o adversário, enfraquecem o adversário no duelo, mudam a confiança ou recuperam o Servo.
 - **Código:** os encontros ficam em `dev/altcx/srmeet.js` e as traduções em `dev/altcx/srplot_i18n.json`. Os dois são injetados com os marcadores `SRPLOT1209`.
+
+### Expansão de combate e encontros (EXP1209)
+**Conversa em combate.** "Puxar conversa" abre quatro abordagens. Cada uma pode ser usada uma vez por batalha.
+- **Perguntar o desejo:** o comportamento antigo.
+- **Falar com o Servo inimigo:** teste de Conhecimento, mais fácil se você souber o Nome Verdadeiro. Se der certo, o inimigo hesita por duas trocas.
+- **Provocar:** funciona com inimigos orgulhosos. Se der certo, o inimigo fica descuidado por três trocas. Se falhar, ele se concentra.
+- **Propor um acordo:** funciona com quem calcula lucro. Você entrega informação do seu Servo e encerra a noite.
+
+O temperamento do inimigo só aparece na dica quando você já tem 30 de informação sobre ele.
+
+**Táticas novas.**
+- **Sondar:** uma vez, nas duas primeiras trocas. Dá informação, custa pouca saúde e reforça o ataque seguinte. Pode revelar o Nome Verdadeiro.
+- **Postura de contra-ataque:** dá +10 contra quem ataca primeiro e −8 contra quem espera. Não pode ser usada duas trocas seguidas.
+- **Usar o terreno:** uma vez por batalha. O bônus depende da classe e da hora: o Archer pega o ponto alto e o Assassin se esconde nas sombras à noite, por exemplo.
+
+**Narração de abertura.** No início de cada batalha, há uma linha de narração conforme a classe do inimigo.
+
+**Encontros entre mestres** (eventos da noite, cada um uma vez por guerra):
+- território neutro na igreja;
+- a mão enfaixada e a rua de dia;
+- o desafio, que dá bônus contra aquela equipe por dois dias;
+- a proposta de trégua: dois dias, nunca na noite final;
+- a noite com o aliado;
+- a discussão na ponte;
+- duas sombras no telhado;
+- o número desconhecido.
+
+Rotas raras: a Lua Crescente e o Apocrypha ganharam dois encontros cada.
+
+**Correção:** na noite final, se só restarem aliados (dois ou mais), o Graal desfaz as alianças. Antes, a guerra travava nesse caso.
+
+**Código e testes.** O código fica em `dev/exp/engine.js` e as traduções em `dev/exp/tr.json`. Rode `node dev/exp/build.cjs`: ele valida sintaxe e traduções e injeta tudo no motor entre os marcadores `EXP1209`. O teste `node dev/exp_test.js` joga vidas preferindo as opções novas.
