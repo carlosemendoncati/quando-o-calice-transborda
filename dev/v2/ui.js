@@ -15,6 +15,7 @@ const V2=(()=>{
   const SKIN=[['상아','#f7e0cc'],['복숭아','#f0cfb0'],['밀','#e1b490'],['올리브','#c79670'],['구리','#a06e4e'],['흑단','#73492f']];
   const HSTY=['짧은 머리','긴 생머리','포니테일','양갈래','단발','헝클어진 머리','히메컷','반묶음'];
   const OUTF=[['코트','#262b40','#c9a45a'],['교복','#1f2633','#b33a3a'],['사제복','#16161b','#e9e4d8'],['후드','#4a4f5a','#d0d0d0'],['기모노','#5a2430','#d9b56a'],['정장','#22252d','#8b2e38'],['마술사 로브','#2b2142','#a58ad8'],['가죽 재킷','#3a2a22','#b08350']];
+  const POR_ST=['전신','치비','흉상'];
   const ACC=['없음','안경','머리 리본','귀걸이','뺨의 흉터','눈물점','안대','마술 각인','머리핀'];
   const AURA={0:'120,130,160',1:'140,150,190',2:'120,170,230',3:'150,140,240',4:'200,150,255',5:'240,190,110',6:'255,120,110'};
   const shade=(hex,k)=>{ const n=parseInt(hex.slice(1),16); let r=n>>16,g=n>>8&255,b=n&255; const f=k<0?0:255, t=Math.abs(k); r=Math.round(r+(f-r)*t); g=Math.round(g+(f-g)*t); b=Math.round(b+(f-b)*t); return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1); };
@@ -24,66 +25,153 @@ const V2=(()=>{
     return {hs:sex==='m'&&R()<.75?[0,5,0,2][Math.floor(R()*4)]:hs, hc:p(HAIR), ec:p(EYES), sk:p(SKIN), of:p(OUTF), ac:R()<.45?0:1+Math.floor(R()*(ACC.length-1)), sx:sex==='f'?'f':'m'}; }
   const lookOk=l=>l&&typeof l==='object'&&['hs','hc','ec','sk','of','ac'].every(k=>Number.isInteger(l[k]));
 
-  // retrato: busto em traço plano, com aro de círculo mágico no fundo (cor pela qualidade dos circuitos)
-  function portrait(L,o){ o=o||{}; if(!lookOk(L)) L=lookRand(1,'m'); const u='v2p'+(++UID), hc=HAIR[L.hc%HAIR.length][1], hd=shade(hc,-.35), hl=shade(hc,.35), ec=EYES[L.ec%EYES.length][1], sk=SKIN[L.sk%SKIN.length][1], skd=shade(sk,-.16), of=OUTF[L.of%OUTF.length], au=AURA[clampN(o.circ|0,0,6)]||AURA[2], f=L.sx==='f', hs=L.hs%HSTY.length;
-    const back={0:'M62 92 Q58 44 100 38 Q142 44 138 92 Q138 108 133 116 L67 116 Q62 108 62 92Z',
-      1:'M58 82 Q54 38 100 33 Q146 38 142 82 L150 186 Q132 196 118 176 L82 176 Q68 196 50 186Z',
-      2:'M62 92 Q58 44 100 38 Q142 44 138 92 Q138 108 133 116 L67 116 Q62 108 62 92Z M126 56 Q176 64 166 156 Q160 172 150 176 Q156 132 132 92Z',
-      3:'M62 92 Q58 44 100 38 Q142 44 138 92 Q138 108 133 116 L67 116 Q62 108 62 92Z M66 64 Q26 84 36 166 Q40 178 50 180 Q44 128 70 96Z M134 64 Q174 84 164 166 Q160 178 150 180 Q156 128 130 96Z',
-      4:'M57 86 Q55 38 100 34 Q145 38 143 86 L146 132 Q124 142 100 134 Q76 142 54 132Z',
-      5:'M60 92 Q50 40 100 32 Q150 40 140 92 L148 118 L134 110 L138 128 L122 116 L78 116 L62 128 L66 110 L52 118Z',
-      6:'M57 82 Q54 36 100 32 Q146 36 143 82 L146 184 L54 184Z',
-      7:'M58 84 Q54 38 100 33 Q146 38 142 84 L146 168 Q126 178 116 160 L84 160 Q74 178 54 168Z'}[hs];
-    const fringe={0:'M62 94 Q56 42 100 37 Q144 42 138 94 Q132 74 120 64 Q114 80 100 78 Q94 70 86 66 Q72 72 62 94Z',
-      1:'M60 96 Q56 40 100 35 Q144 40 140 96 Q134 70 118 62 Q108 76 92 74 Q80 70 74 76 Q64 84 60 96Z',
-      2:'M62 92 Q56 42 100 37 Q144 42 138 92 Q130 72 112 66 Q100 76 86 68 Q72 74 62 92Z',
-      3:'M61 94 Q56 41 100 36 Q144 41 139 94 Q132 74 118 66 Q106 80 100 70 Q94 80 82 66 Q68 74 61 94Z',
-      4:'M58 98 Q55 40 100 35 Q145 40 142 98 Q134 76 126 72 L120 84 L112 70 L104 84 L96 70 L88 84 L80 70 L74 84 Q64 80 58 98Z',
-      5:'M60 96 Q52 40 100 33 Q148 40 140 96 L132 76 L124 90 L118 68 L108 86 L100 64 L92 86 L82 68 L76 90 L68 76Z',
-      6:'M58 100 Q55 38 100 33 Q145 38 142 100 L142 84 L58 84Z',
-      7:'M60 96 Q56 40 100 35 Q144 40 140 96 Q136 76 124 68 Q114 84 104 74 Q90 66 78 74 Q66 82 60 96Z'}[hs];
-    const sides=[1,3,4,6,7].includes(hs)?`<path d="M60 90 Q56 120 62 146 L70 140 Q66 116 68 92Z" fill="${hc}"/><path d="M140 90 Q144 120 138 146 L130 140 Q134 116 132 92Z" fill="${hc}"/>`:'';
-    const outfit={0:`<path d="M24 222 Q30 168 74 154 L100 172 L126 154 Q170 168 176 222Z" fill="${of[1]}"/><path d="M74 154 L88 186 L100 172 L112 186 L126 154 L116 150 L100 168 L84 150Z" fill="${shade(of[1],-.3)}"/><path d="M60 166 L66 222 M140 166 L134 222" stroke="${of[2]}" stroke-width="1.2" opacity=".7"/>`,
-      1:`<path d="M24 222 Q30 168 74 154 L100 176 L126 154 Q170 168 176 222Z" fill="${of[1]}"/><path d="M84 152 L100 176 L116 152 L108 148 L100 160 L92 148Z" fill="#eef0f2"/><path d="M92 170 L100 178 L108 170 L104 186 L100 182 L96 186Z" fill="${of[2]}"/>`,
-      2:`<path d="M24 222 Q30 168 74 154 L100 164 L126 154 Q170 168 176 222Z" fill="${of[1]}"/><rect x="91" y="150" width="18" height="8" rx="2" fill="${of[2]}"/><path d="M100 176 L100 206 M90 186 L110 186" stroke="${shade(of[2],-.1)}" stroke-width="2.4" opacity=".55"/>`,
-      3:`<path d="M22 222 Q28 162 76 150 Q100 162 124 150 Q172 162 178 222Z" fill="${of[1]}"/><path d="M70 152 Q100 176 130 152 Q122 146 100 158 Q78 146 70 152Z" fill="${shade(of[1],-.25)}"/><path d="M92 170 L90 196 M108 170 L110 196" stroke="${of[2]}" stroke-width="1.6"/>`,
-      4:`<path d="M24 222 Q30 168 74 154 L100 192 L126 154 Q170 168 176 222Z" fill="${of[1]}"/><path d="M80 152 L100 192 L104 186 L88 150Z" fill="#efe7da"/><path d="M120 152 L100 192 L96 186 L112 150Z" fill="${of[2]}"/><rect x="40" y="206" width="120" height="7" fill="${of[2]}" opacity=".8"/>`,
-      5:`<path d="M24 222 Q30 168 74 154 L100 178 L126 154 Q170 168 176 222Z" fill="${of[1]}"/><path d="M86 152 L100 178 L114 152 L106 148 L100 158 L94 148Z" fill="#f2f2f2"/><path d="M97 160 L103 160 L106 196 L100 204 L94 196Z" fill="${of[2]}"/>`,
-      6:`<path d="M20 222 Q24 160 72 148 Q100 140 128 148 Q176 160 180 222Z" fill="${of[1]}"/><path d="M72 148 Q100 172 128 148" stroke="${of[2]}" stroke-width="2" fill="none"/><circle cx="100" cy="186" r="7" fill="none" stroke="${of[2]}" stroke-width="1.4"/><path d="M100 179 L100 193 M93 186 L107 186" stroke="${of[2]}" stroke-width="1"/>`,
-      7:`<path d="M24 222 Q30 168 74 154 L100 170 L126 154 Q170 168 176 222Z" fill="${of[1]}"/><path d="M74 154 L92 196 L100 170 L108 196 L126 154 L120 150 L100 166 L80 150Z" fill="${shade(of[1],-.35)}"/><circle cx="62" cy="190" r="2" fill="${of[2]}"/><circle cx="138" cy="190" r="2" fill="${of[2]}"/>`}[L.of%OUTF.length];
-    const eye=(cx,flip)=>{ const s=flip?-1:1, x=v=>cx+s*v, top=f?84:87, sc='M'+x(-13)+' 100 Q'+cx+' '+top+' '+x(13)+' 97 Q'+x(12)+' 109 '+cx+' 111 Q'+x(-11)+' 109 '+x(-13)+' 100Z';
-      return `<g><path d="${sc}" fill="#fbf7f2"/>
-        <g clip-path="url(#${u}c${flip?1:0})"><ellipse cx="${x(.6)}" cy="101.5" rx="${f?8.2:7.4}" ry="${f?9.8:8.6}" fill="url(#${u}i)"/><ellipse cx="${x(.6)}" cy="103" rx="3.3" ry="${f?5:4.4}" fill="#141216"/><circle cx="${x(-2.6)}" cy="97.5" r="2.6" fill="#fff"/><circle cx="${x(3.4)}" cy="106" r="1.2" fill="#fff" opacity=".85"/><path d="${sc}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/></g>
-        <path d="M${x(-14)} 100 Q${cx} ${top-2} ${x(14)} 96" stroke="#1d1619" stroke-width="${f?3.2:2.6}" fill="none" stroke-linecap="round"/>${f?`<path d="M${x(13)} 96.5 l${s*4.5} -3.5 M${x(13.5)} 98.5 l${s*4} -1" stroke="#1d1619" stroke-width="1.5" stroke-linecap="round"/>`:''}
-        <path d="M${x(-11)} ${f?81:80} Q${cx} ${f?76.5:75.5} ${x(11)} ${f?79.5:78.5}" stroke="${hd}" stroke-width="${f?1.8:2.5}" fill="none" stroke-linecap="round"/>
+  // retrato (POR2): busto anime com contorno e sombra em dois tons; modo chibi (L.st===1) com cabeça grande.
+  // Camadas com classe v2l-* para a animação por profundidade do criador (respira, pisca, cabelo balança, paralaxe).
+  function frPath(tips,depth,top){ // franja: crânio + mechas pontudas da direita para a esquerda
+    let d=`M62 102 Q56 ${top} 100 ${top-6} Q144 ${top} 138 102`;
+    for(let i=0;i<tips.length;i++){ const [tx,ty]=tips[i];
+      if(i===0){ d+=` L${tx} ${ty}`; continue; }
+      const [px,py]=tips[i-1], nx=(px+tx)/2, ny=Math.min(py,ty)-depth;
+      d+=` Q${px-(px-nx)*.25} ${py-depth*.55} ${nx} ${ny} Q${tx+(nx-tx)*.25} ${ty-depth*.55} ${tx} ${ty}`; }
+    return d+' Z'; }
+  const POR_FR={0:[[136,100],[128,90],[117,88],[106,92],[95,86],[84,92],[72,90],[64,100]],
+    1:[[137,104],[127,94],[116,96],[104,86],[92,96],[80,92],[68,98],[63,106]],
+    2:[[136,94],[124,88],[110,92],[98,84],[84,90],[72,88],[64,98]],
+    3:[[137,100],[126,92],[114,96],[100,86],[88,96],[76,92],[63,100]],
+    4:[[138,100],[130,92],[121,94],[112,92],[103,94],[94,92],[85,94],[76,92],[68,94],[62,100]],
+    5:[[140,102],[130,84],[121,98],[110,80],[100,96],[90,78],[80,94],[70,84],[62,102]],
+    6:[[139,96],[132,90],[125,93],[118,90],[111,93],[104,90],[97,93],[90,90],[83,93],[76,90],[69,93],[61,96]],
+    7:[[137,102],[126,92],[115,94],[104,84],[92,94],[80,90],[68,96],[63,104]]};
+  const POR_FD={0:16,1:18,2:16,3:18,4:8,5:22,6:6,7:18};
+  const POR_BACK={0:'M62 102 Q54 36 100 30 Q146 36 138 102 L141 120 L133 113 L134 127 L121 116 L79 116 L66 127 L67 113 L59 120Z',
+    1:'M60 92 Q52 30 100 26 Q148 30 140 92 L147 150 L153 200 L140 189 L135 204 L122 182 L78 182 L65 204 L60 189 L47 200 L53 150Z',
+    2:'M62 102 Q54 36 100 30 Q146 36 138 102 L139 118 L61 118Z M126 52 Q170 44 172 92 Q176 140 160 188 L156 166 L150 184 Q160 130 146 96 Q140 76 128 70Z',
+    3:'M62 102 Q54 36 100 30 Q146 36 138 102 L139 118 L61 118Z M70 58 Q32 66 30 120 Q28 166 44 196 L46 174 L54 190 Q40 130 62 92Z M130 58 Q168 66 170 120 Q172 166 156 196 L154 174 L146 190 Q160 130 138 92Z',
+    4:'M58 94 Q52 32 100 28 Q148 32 142 94 L147 140 L136 134 L131 144 L69 144 L64 134 L53 140Z',
+    5:'M60 98 Q48 32 100 24 Q152 32 140 98 L152 122 L136 114 L140 134 L124 118 L116 130 L84 130 L76 118 L60 134 L64 114 L48 122Z',
+    6:'M58 90 Q52 30 100 26 Q148 30 142 90 L146 196 L54 196Z',
+    7:'M60 92 Q52 30 100 26 Q148 30 140 92 L146 160 L150 192 L136 182 L130 196 L120 176 L80 176 L70 196 L64 182 L50 192 L54 160Z M88 30 Q100 12 112 30 Q100 24 88 30Z'};
+  // mechas da frente (ao lado do rosto), pontudas
+  const POR_SIDE=hs=>[1,3,4,6,7].includes(hs)?(hs===6?'M61 92 L57 150 L71 150 L70 96Z M139 92 L143 150 L129 150 L130 96Z'
+      :hs===4?'M60 94 Q55 120 60 140 L66 132 L70 140 Q66 116 70 96Z M140 94 Q145 120 140 140 L134 132 L130 140 Q134 116 130 96Z'
+      :'M61 92 Q54 128 58 162 L64 150 L68 164 Q64 126 70 98Z M139 92 Q146 128 142 162 L136 150 L132 164 Q136 126 130 98Z'):'';
+  // corpo inteiro (POR3): figura em pé, ~6,5 cabeças, contorno fino e sombra cel em dois tons (degradê com parada dura)
+  function figBody(L,u,c){ const {sk,skd,line,of,f}=c, SW=f?29:35, WW=f?16:22, HW=f?26:24, X=(s,d)=>(100+s*d).toFixed(1), oi=L.of%OUTF.length;
+    const defs=[]; let gi=0;
+    const cel=(col,k)=>{ const id=u+'g'+(gi++); k=k||.26; defs.push(`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${shade(col,.07)}"/><stop offset=".6" stop-color="${col}"/><stop offset=".6" stop-color="${shade(col,-k)}"/><stop offset="1" stop-color="${shade(col,-k-.1)}"/></linearGradient>`); return `url(#${id})`; };
+    const P=(d,fill,w)=>`<path d="${d}" fill="${fill}" stroke="${line}" stroke-width="${w||1}" stroke-linejoin="round"/>`;
+    const SP=[{sh:'#3b3f4d',pa:'#1f2129',so:'#2b2320',boot:1,out:of[1],len:336,open:1,tr:of[2]},
+      {sh:'#eceef1',pa:f?null:shade(of[1],-.12),sk:f?shade(of[1],-.08):null,skLen:262,leg:f?'#25232b':null,so:'#2a1d18',out:of[1],len:206,open:1,tie:of[2]},
+      {robe:of[1],len:420,collar:of[2],so:'#141216',btn:1},
+      {sh:of[1],pa:'#3a4862',so:'#dedede',out:of[1],len:214,hood:1,str:of[2]},
+      {robe:of[1],len:422,kimono:1,obi:of[2],so:'#d6c6a6'},
+      {sh:'#f2f2f2',pa:of[1],so:'#151417',out:of[1],len:216,open:1,tie:of[2],narrow:1},
+      {robe:of[1],len:428,cloak:1,tr:of[2],inner:'#1d1828',so:'#231c18'},
+      {sh:'#2c2c33',pa:'#2f3646',so:'#2a1f1a',boot:1,out:of[1],len:198,open:1,zip:of[2]}][oi];
+    const legCol=SP.pa||SP.leg||sk, kn=f?18:18;
+    const leg=s=>P(`M${X(s,HW)} 194 Q${X(s,HW+1)} 250 ${X(s,kn)} 312 L${X(s,14)} 414 L${X(s,5)} 414 L${X(s,3.6)} 312 Q${X(s,2)} 250 ${X(s,.6)} 206Z`,cel(legCol,.22));
+    const shoe=s=>(SP.boot?P(`M${X(s,14.4)} 362 L${X(s,14)} 418 L${X(s,4.6)} 418 L${X(s,5.6)} 362Z`,cel(SP.so,.3)):'')+P(`M${X(s,5)} 410 L${X(s,14)} 410 L${X(s,15)} 423 Q${X(s,21)} 431 ${X(s,19)} 436 L${X(s,4)} 436 Q${X(s,3)} 423 ${X(s,5)} 410Z`,SP.so);
+    const torso=`M${X(-1,SW)} 94 Q${X(-1,SW+1)} 130 ${X(-1,WW)} 168 L${X(-1,HW)} 198 L${X(1,HW)} 198 L${X(1,WW)} 168 Q${X(1,SW+1)} 130 ${X(1,SW)} 94 Q100 84 ${X(-1,SW)} 94Z`;
+    const robe=(len,fl)=>`M${X(-1,SW+1)} 93 Q${X(-1,SW+3)} 140 ${X(-1,WW+3)} 172 L${X(-1,HW+fl)} ${len} Q100 ${len+5} ${X(1,HW+fl)} ${len} L${X(1,WW+3)} 172 Q${X(1,SW+3)} 140 ${X(1,SW+1)} 93 Q100 84 ${X(-1,SW+1)} 93Z`;
+    const panel=(s,len,fl,lap)=>`M${X(s,SW+1)} 93 Q${X(s,SW+3)} 140 ${X(s,WW+3)} 172 L${X(s,HW+fl)} ${len} L${X(s,lap?3:2)} ${len} L${X(s,lap?4:3)} 176 L${X(s,lap?8:6)} ${lap?128:112} L${X(s,12)} 92 Q${X(s,SW-4)} 88 ${X(s,SW+1)} 93Z`;
+    const sl=SP.robe||SP.out||SP.sh, cuff=SP.tr||SP.obi||SP.collar||shade(sl,-.3);
+    const arm=s=>SP.kimono?P(`M${X(s,SW-2)} 96 Q${X(s,SW+10)} 100 ${X(s,SW+13)} 130 L${X(s,SW+18)} 214 Q${X(s,SW+8)} 220 ${X(s,SW)} 212 L${X(s,SW-1)} 150Z`,cel(sl,.24))
+      :P(`M${X(s,SW-1)} 94 Q${X(s,SW+8)} 102 ${X(s,SW+9)} 130 L${X(s,SW+11)} 168 L${X(s,SW+10.5)} 216 L${X(s,SW+.5)} 216 L${X(s,SW+1)} 170 L${X(s,SW-2)} 132Z`,cel(sl,.24))+`<path d="M${X(s,SW+.6)} 211 L${X(s,SW+10.6)} 211" stroke="${cuff}" stroke-width="2.4"/>`;
+    const hand=s=>P(`M${X(s,SW+1.4)} 215 Q${X(s,SW+.6)} 228 ${X(s,SW+4)} 234 Q${X(s,SW+8)} 236 ${X(s,SW+10)} 228 L${X(s,SW+10.4)} 215Z`,cel(sk,.14),.9);
+    let o=P(`M92.5 76 L107.5 76 L108.5 95 Q100 101 91.5 95Z`,skd)+`<path d="M93 80 Q100 88 107 80 L107.4 88 Q100 95 92.6 88Z" fill="#000" opacity=".12"/>`;
+    // pernas e calçados
+    o+=leg(-1)+leg(1)+shoe(-1)+shoe(1);
+    if(SP.pa&&!SP.robe) o+=P(`M${X(-1,HW)} 188 L${X(1,HW)} 188 L${X(1,HW)} 200 L101 216 L99 216 L${X(-1,HW)} 200Z`,cel(SP.pa,.22));
+    if(SP.sk) o+=P(`M${X(-1,WW+1)} 166 L${X(1,WW+1)} 166 L${X(1,HW+15)} ${SP.skLen} L${X(-1,HW+15)} ${SP.skLen}Z`,cel(SP.sk,.25))+`<path d="M90 170 L84 ${SP.skLen-2} M100 170 L100 ${SP.skLen-2} M110 170 L116 ${SP.skLen-2}" stroke="${line}" stroke-width=".7" opacity=".45"/>`;
+    // tronco
+    if(SP.robe){ const fl=SP.cloak?30:SP.kimono?12:16; o+=P(robe(SP.len,fl),cel(SP.robe,.25));
+      if(SP.cloak) o+=P(`M97 120 L103 120 L${X(1,14)} ${SP.len} L${X(-1,14)} ${SP.len}Z`,SP.inner)+`<path d="M97 120 L${X(-1,14)} ${SP.len} M103 120 L${X(1,14)} ${SP.len}" stroke="${SP.tr}" stroke-width="1.6"/>`;
+      if(SP.kimono) o+=P(`M88 90 L104 150 L110 150 L95 90Z`,'#efe7da',.8)+P(`M112 90 L100 132 L96 124 L105 90Z`,shade(SP.robe,-.35),.8)+P(`M${X(-1,WW+4)} 160 L${X(1,WW+4)} 160 L${X(1,WW+5)} 182 L${X(-1,WW+5)} 182Z`,cel(SP.obi,.2))+`<path d="M100 162 L100 180" stroke="${line}" stroke-width=".8"/>`;
+      if(SP.btn) o+=`<path d="M100 96 L100 ${SP.len-4}" stroke="${shade(SP.robe,-.45)}" stroke-width="1.2"/>`+[110,130,150,170,190].map(y=>`<circle cx="100" cy="${y}" r="1.5" fill="${shade(SP.robe,.25)}"/>`).join('')+P(`M93 87 L107 87 L107 95 L93 95Z`,SP.collar,.8);
+    } else {
+      o+=P(torso,cel(SP.sh,.2));
+      if(f) o+=`<path d="M${X(-1,15)} 128 Q${X(-1,8)} 138 100 132 Q${X(1,8)} 138 ${X(1,15)} 128" stroke="${line}" stroke-width=".8" fill="none" opacity=".5"/>`;
+      if(SP.tie) o+=P(`M97 95 L103 95 L105 ${SP.narrow?150:140} L100 ${SP.narrow?158:148} L95 ${SP.narrow?150:140}Z`,SP.tie,.8);
+      if(SP.hood) o+=P(robe(SP.len,4),cel(SP.out,.24))+P(`M${X(-1,19)} 96 Q100 112 ${X(1,19)} 96 Q${X(1,22)} 84 100 82 Q${X(-1,22)} 84 ${X(-1,19)} 96Z`,shade(SP.out,-.25))+`<path d="M95 102 L94 132 M105 102 L106 132" stroke="${SP.str}" stroke-width="1.3"/>`+P(`M86 176 L114 176 L118 200 L82 200Z`,shade(SP.out,-.12),.8);
+      if(SP.open){ const fl=SP.len>260?16:4; o+=P(panel(-1,SP.len,fl,SP.narrow),cel(SP.out,.26))+P(panel(1,SP.len,fl,SP.narrow),cel(SP.out,.3));
+        if(SP.tr) o+=`<path d="M${X(-1,3)} 176 L${X(-1,2)} ${SP.len} M${X(1,3)} 176 L${X(1,2)} ${SP.len}" stroke="${SP.tr}" stroke-width="1.4" opacity=".8"/>`;
+        if(SP.zip) o+=`<path d="M${X(-1,6)} 112 L${X(-1,3)} ${SP.len-2}" stroke="${SP.zip}" stroke-width="1.2" stroke-dasharray="2 2"/>`;
+        o+=`<path d="M${X(-1,12)} 92 L${X(-1,SP.narrow?8:6)} ${SP.narrow?128:112} M${X(1,12)} 92 L${X(1,SP.narrow?8:6)} ${SP.narrow?128:112}" stroke="${line}" stroke-width=".8" opacity=".6"/>`; }
+    }
+    // braços, mãos e pescoço
+    o+=arm(-1)+arm(1)+hand(-1)+hand(1);
+    if(SP.robe&&SP.cloak) o+=P(`M${X(-1,SW+7)} 98 Q100 126 ${X(1,SW+7)} 98 Q${X(1,SW)} 86 100 86 Q${X(-1,SW)} 86 ${X(-1,SW+7)} 98Z`,cel(shade(SP.robe,-.1),.2))+`<path d="M${X(-1,SW+7)} 98 Q100 126 ${X(1,SW+7)} 98" stroke="${SP.tr}" stroke-width="1.6" fill="none"/>`;
+    return {defs:defs.join(''),svg:o}; }
+  function portrait(L,o){ o=o||{}; if(!lookOk(L)) L=lookRand(1,'m'); const u='v2p'+(++UID), hc=HAIR[L.hc%HAIR.length][1], hd=shade(hc,-.32), hl=shade(hc,.42), hln=shade(hc,-.62),
+      ec=EYES[L.ec%EYES.length][1], sk=SKIN[L.sk%SKIN.length][1], skd=shade(sk,-.13), skl=shade(sk,-.3), of=OUTF[L.of%OUTF.length], au=AURA[clampN(o.circ|0,0,6)]||AURA[2], f=L.sx==='f', hs=L.hs%HSTY.length,
+      st=(o.style!=null?o.style:L.st)|0, chibi=st===1, full=!!o.full&&st===0, line='#22181c', LW=chibi?1.1:1.3;
+    const fr=frPath(POR_FR[hs],POR_FD[hs],hs===5?40:44), side=POR_SIDE(hs);
+    const outfit={0:`<path d="M22 224 Q28 168 74 154 L100 172 L126 154 Q172 168 178 224Z" fill="${of[1]}"/><path d="M74 154 L88 188 L100 172 L112 188 L126 154 L116 149 L100 168 L84 149Z" fill="${shade(of[1],-.3)}"/><path d="M60 168 L66 224 M140 168 L134 224" stroke="${of[2]}" stroke-width="1.2" opacity=".7"/>`,
+      1:`<path d="M22 224 Q28 168 74 154 L100 176 L126 154 Q172 168 178 224Z" fill="${of[1]}"/><path d="M84 152 L100 176 L116 152 L108 147 L100 160 L92 147Z" fill="#eef0f2"/><path d="M92 170 L100 178 L108 170 L104 188 L100 183 L96 188Z" fill="${of[2]}"/>`,
+      2:`<path d="M22 224 Q28 168 74 154 L100 164 L126 154 Q172 168 178 224Z" fill="${of[1]}"/><rect x="91" y="149" width="18" height="9" rx="2" fill="${of[2]}"/><path d="M100 176 L100 208 M90 188 L110 188" stroke="${shade(of[2],-.1)}" stroke-width="2.4" opacity=".6"/>`,
+      3:`<path d="M20 224 Q26 162 76 150 Q100 162 124 150 Q174 162 180 224Z" fill="${of[1]}"/><path d="M70 152 Q100 178 130 152 Q122 146 100 158 Q78 146 70 152Z" fill="${shade(of[1],-.25)}"/><path d="M92 170 L90 198 M108 170 L110 198" stroke="${of[2]}" stroke-width="1.6"/>`,
+      4:`<path d="M22 224 Q28 168 74 154 L100 194 L126 154 Q172 168 178 224Z" fill="${of[1]}"/><path d="M80 152 L100 194 L104 188 L88 150Z" fill="#efe7da"/><path d="M120 152 L100 194 L96 188 L112 150Z" fill="${of[2]}"/><rect x="38" y="208" width="124" height="8" fill="${of[2]}" opacity=".85"/>`,
+      5:`<path d="M22 224 Q28 168 74 154 L100 178 L126 154 Q172 168 178 224Z" fill="${of[1]}"/><path d="M86 152 L100 178 L114 152 L106 147 L100 158 L94 147Z" fill="#f2f2f2"/><path d="M97 160 L103 160 L106 198 L100 206 L94 198Z" fill="${of[2]}"/>`,
+      6:`<path d="M18 224 Q22 160 72 148 Q100 140 128 148 Q178 160 182 224Z" fill="${of[1]}"/><path d="M72 148 Q100 172 128 148" stroke="${of[2]}" stroke-width="2" fill="none"/><circle cx="100" cy="188" r="7" fill="none" stroke="${of[2]}" stroke-width="1.4"/><path d="M100 181 L100 195 M93 188 L107 188" stroke="${of[2]}" stroke-width="1"/>`,
+      7:`<path d="M22 224 Q28 168 74 154 L100 170 L126 154 Q172 168 178 224Z" fill="${of[1]}"/><path d="M74 154 L92 198 L100 170 L108 198 L126 154 L120 149 L100 166 L80 149Z" fill="${shade(of[1],-.35)}"/><circle cx="62" cy="192" r="2" fill="${of[2]}"/><circle cx="138" cy="192" r="2" fill="${of[2]}"/>`}[L.of%OUTF.length];
+    // olho anime: pálpebra grossa com asa, íris alta em degradê, dois brilhos, cílio de baixo curto
+    const eye=(cx,flip)=>{ const s=flip?-1:1, x=v=>(cx+s*v).toFixed(1), K=chibi?1.12:1, ty=f?88:90, by=f?112:110;
+      const sc=`M${x(-12.5*K)} 97.5 Q${x(-7)} ${ty-.5} ${x(2)} ${ty} Q${x(11*K)} ${ty+1.5} ${x(13.5*K)} 100 Q${x(11*K)} ${by} ${cx} ${by+1} Q${x(-10*K)} ${by} ${x(-12.5*K)} 97.5Z`;
+      return `<g class="v2l-eye"><path d="${sc}" fill="#f4efe9"/>
+        <g clip-path="url(#${u}c${flip?1:0})"><ellipse cx="${x(.8)}" cy="102" rx="${(f?9.4:8.6)*K}" ry="${(f?11.2:10)*K}" fill="url(#${u}i)"/><ellipse cx="${x(.8)}" cy="103.5" rx="${3.2*K}" ry="${(f?5.2:4.6)*K}" fill="#120f14"/>
+          <path d="M${x(-14)} 92 Q${cx} 88 ${x(14)} 92 L${x(14)} 97 Q${cx} 93 ${x(-14)} 97Z" fill="#000" opacity=".28"/><circle cx="${x(-2.8)}" cy="97" r="${2.8*K}" fill="#fff"/><circle cx="${x(3.6)}" cy="107" r="${1.3*K}" fill="#fff" opacity=".9"/></g>
+        <path d="M${x(-12.5*K)} 97 Q${x(-7)} ${ty-2.6} ${x(2)} ${ty-2} Q${x(11*K)} ${ty-.6} ${x(15*K)} 100" stroke="${line}" stroke-width="${f?3.4:2.8}" fill="none" stroke-linecap="round"/>
+        ${f?`<path d="M${x(14.6*K)} 99.6 l${s*5} -3.2 M${x(12.5)} 96.4 l${s*4.2} -3.4" stroke="${line}" stroke-width="1.5" stroke-linecap="round"/>`:`<path d="M${x(14.6*K)} 98.6 l${s*2.6} -1.4" stroke="${line}" stroke-width="1.8" stroke-linecap="round"/>`}
+        <path d="M${x(-7)} ${by+.6} Q${cx} ${by+2.2} ${x(8)} ${by-.4}" stroke="${line}" stroke-width=".8" fill="none" opacity=".35"/>
+        <path d="M${x(-11)} ${f?81:79.5} Q${x(-1)} ${f?76.5:75} ${x(12)} ${f?79:77.5}" stroke="${hln}" stroke-width="${f?1.7:2.6}" fill="none" stroke-linecap="round"/>
         <clipPath id="${u}c${flip?1:0}"><path d="${sc}"/></clipPath></g>`; };
-    const ac={1:`<g fill="none" stroke="#2a2630" stroke-width="1.6"><rect x="70" y="92" width="27" height="19" rx="6"/><rect x="103" y="92" width="27" height="19" rx="6"/><path d="M97 100 Q100 97 103 100"/></g><path d="M74 95 l6 0" stroke="#fff" stroke-width="1.2" opacity=".5"/>`,
-      2:`<g transform="translate(128 50) rotate(18)"><path d="M0 0 L-14 -9 L-14 9Z M0 0 L14 -9 L14 9Z" fill="#a8323a"/><circle r="3.2" fill="#c84650"/></g>`,
-      3:`<circle cx="64" cy="108" r="2.4" fill="#e3c06a"/><path d="M64 110 l0 6" stroke="#e3c06a" stroke-width="1.2"/><circle cx="64" cy="117" r="1.8" fill="#e3c06a"/>`,
-      4:`<path d="M110 112 L126 106" stroke="#b5555a" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><path d="M114 114 l3 -4 M120 112 l3 -4" stroke="#b5555a" stroke-width="1" opacity=".7"/>`,
-      5:`<circle cx="${f?122:120}" cy="113" r="1.5" fill="#3a2a26"/>`,
-      6:`<path d="M60 86 L140 80" stroke="#1c1a1f" stroke-width="2"/><path d="M104 92 Q116 88 130 92 Q131 106 116 110 Q104 106 104 92Z" fill="#1c1a1f"/>`,
-      7:`<path d="M76 114 L84 118 L92 114 M80 118 l4 5" stroke="rgb(${au})" stroke-width="1.4" fill="none" opacity=".95"/><circle cx="84" cy="124" r="1.2" fill="rgb(${au})"/>`,
-      8:`<path d="M70 66 L86 60" stroke="#d9b56a" stroke-width="3" stroke-linecap="round"/><circle cx="88" cy="59" r="3" fill="#e2c37a"/>`}[L.ac]||'';
+    const ac={1:`<g fill="rgba(200,220,255,.08)" stroke="#2a2630" stroke-width="1.5"><rect x="69" y="92" width="29" height="20" rx="6"/><rect x="102" y="92" width="29" height="20" rx="6"/><path d="M98 100 Q100 97 102 100" fill="none"/></g><path d="M73 95 l7 0" stroke="#fff" stroke-width="1.2" opacity=".5"/>`,
+      2:`<g transform="translate(128 50) rotate(18)"><path d="M0 0 L-15 -10 L-13 10Z M0 0 L15 -10 L13 10Z" fill="#a8323a" stroke="${line}" stroke-width="1"/><circle r="3.4" fill="#c84650" stroke="${line}" stroke-width=".8"/></g>`,
+      3:`<circle cx="64" cy="110" r="2.4" fill="#e3c06a"/><path d="M64 112 l0 6" stroke="#e3c06a" stroke-width="1.2"/><circle cx="64" cy="119" r="1.8" fill="#e3c06a"/>`,
+      4:`<path d="M110 114 L126 108" stroke="#b5555a" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><path d="M114 116 l3 -4 M120 114 l3 -4" stroke="#b5555a" stroke-width="1" opacity=".7"/>`,
+      5:`<circle cx="${f?122:120}" cy="115" r="1.4" fill="#3a2a26"/>`,
+      6:`<path d="M60 84 L140 78" stroke="#1c1a1f" stroke-width="2"/><path d="M103 92 Q116 87 131 92 Q132 107 116 111 Q103 107 103 92Z" fill="#1c1a1f"/>`,
+      7:`<path d="M76 116 L84 120 L92 116 M80 120 l4 5" stroke="rgb(${au})" stroke-width="1.4" fill="none" opacity=".95"/><circle cx="84" cy="126" r="1.2" fill="rgb(${au})"/>`,
+      8:`<path d="M70 64 L86 58" stroke="#d9b56a" stroke-width="3" stroke-linecap="round"/><circle cx="88" cy="57" r="3" fill="#e2c37a" stroke="${line}" stroke-width=".7"/>`}[L.ac]||'';
+    const face=`M66 88 Q64 50 100 48 Q136 50 134 88 Q134 106 127 118 Q116 ${f?132:134} 100 ${f?141:143} Q84 ${f?132:134} 73 118 Q66 106 66 88Z`;
     const ring=o.ring===false?'':`<g class="v2-ring" opacity=".55"><circle cx="100" cy="112" r="94" fill="none" stroke="rgba(${au},.5)" stroke-width="1"/><circle cx="100" cy="112" r="86" fill="none" stroke="rgba(${au},.25)" stroke-dasharray="2 5"/><path d="M100 20 L180 158 L20 158Z M100 204 L20 66 L180 66Z" fill="none" stroke="rgba(${au},.18)"/></g>`;
-    return `<svg class="v2-por" viewBox="0 0 200 222" ${o.size?`width="${o.size}" height="${o.size*1.11}"`:''} role="img" aria-hidden="true"><defs>
+    // chibi: corpo encolhe para baixo, cabeça cresce e desce até o pescoço
+    const tB=chibi?'translate(100 224) scale(.5) translate(-100 -224)':'', tH=chibi?'translate(100 186) scale(1.42) translate(-100 -132)':'';
+    const G=(cls,t,inner)=>`<g class="v2l ${cls}"><g class="v2a"><g${t?` transform="${t}"`:''}>${inner}</g></g></g>`;
+    const back=G('v2l-back',tH,`<path d="${POR_BACK[hs]}" fill="url(#${u}h)" stroke="${hln}" stroke-width="${LW}" stroke-linejoin="round"/><path d="${POR_BACK[hs]}" fill="${hd}" opacity=".35" transform="translate(3 4)" clip-path="url(#${u}bk)"/>`);
+    const body=G('v2l-body',tB,`<path d="M89 120 L111 120 L113 156 L87 156Z" fill="${skd}" stroke="${line}" stroke-width="${LW}"/><path d="M87 128 Q100 146 113 128 L113 138 Q100 152 87 138Z" fill="${skl}" opacity=".45"/>
+      <g transform="translate(0 -8)" stroke="${line}" stroke-width="${LW}" stroke-linejoin="round">${outfit}</g><path d="M22 216 Q28 162 74 146 L80 152 Q46 170 40 216Z" fill="#000" opacity=".16"/>`);
+    const head=G('v2l-face',tH,`<path d="M60 96 Q58 104 63 109 Q66 110 67 104Z M140 96 Q142 104 137 109 Q134 110 133 104Z" fill="${skd}" stroke="${line}" stroke-width="${LW*.8}"/>
+      <path d="${face}" fill="url(#${u}s)" stroke="${line}" stroke-width="${LW}" stroke-linejoin="round"/>
+      <g clip-path="url(#${u}fc)"><path d="${fr}" fill="${skl}" opacity=".5" transform="translate(1 6)"/><path d="M74 120 Q100 ${f?150:152} 126 120 L134 140 L66 140Z" fill="${skl}" opacity=".18"/></g>
+      ${f?`<ellipse cx="78" cy="117" rx="7.5" ry="3.2" fill="#ff8f8a" opacity=".26"/><ellipse cx="122" cy="117" rx="7.5" ry="3.2" fill="#ff8f8a" opacity=".26"/><path d="M75 117 l3 -2 M80 118 l3 -2 M118 118 l3 -2 M123 117 l3 -2" stroke="#e66" stroke-width=".7" opacity=".4"/>`:''}
+      <g class="v2l-eyes">${eye(84,true)}${eye(116,false)}</g>
+      <path d="M101 112 L99 117.5 L101.6 118" stroke="${skl}" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <path d="M95 ${f?126:127} Q100 ${f?128.5:128.5} 105 ${f?125.6:126.4}" stroke="#7a3e3c" stroke-width="1.5" fill="none" stroke-linecap="round"/>${f?`<path d="M97 129.6 Q100 130.6 103 129.6" stroke="#d98a88" stroke-width="1" fill="none" opacity=".6"/>`:''}`);
+    const front=G('v2l-fr',tH,`${side?`<path d="${side}" fill="url(#${u}h)" stroke="${hln}" stroke-width="${LW}" stroke-linejoin="round"/>`:''}<path d="${fr}" fill="url(#${u}h)" stroke="${hln}" stroke-width="${LW}" stroke-linejoin="round"/>
+      <path d="M72 ${hs===5?58:60} Q86 52 98 56 M104 55 Q118 51 130 ${hs===5?58:60}" stroke="${hl}" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".55"/><path d="M80 66 l4 -3 M118 63 l4 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".35"/>${ac}`);
+    if(full){ const fb=figBody(L,u,{sk,skd,line,of,f}), hw=x=>'<g transform="translate(100 4) scale(.66) translate(-100 -26)">'+x+'</g>';
+      return `<svg class="v2-por full${o.anim?' v2-anim':''}" viewBox="0 0 200 444" role="img" aria-hidden="true"><defs>
+      <radialGradient id="${u}b" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="rgba(${au},.32)"/><stop offset=".6" stop-color="rgba(${au},.06)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
+      <radialGradient id="${u}i" cx="50%" cy="78%" r="78%"><stop offset="0" stop-color="${shade(ec,.55)}"/><stop offset=".45" stop-color="${ec}"/><stop offset="1" stop-color="${shade(ec,-.62)}"/></radialGradient>
+      <linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hl}"/><stop offset=".35" stop-color="${hc}"/><stop offset="1" stop-color="${hd}"/></linearGradient>
+      <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk}"/><stop offset="1" stop-color="${skd}"/></linearGradient>
+      <clipPath id="${u}fc"><path d="${face}"/></clipPath><clipPath id="${u}bk"><path d="${POR_BACK[hs]}"/></clipPath>${fb.defs}</defs>
+      ${o.bg===false?'':`<rect width="200" height="444" fill="url(#${u}b)"/>`}<g class="v2-fring"><ellipse cx="100" cy="434" rx="78" ry="13" fill="none" stroke="rgba(${au},.55)" stroke-width="1"/><ellipse cx="100" cy="434" rx="64" ry="10" fill="none" stroke="rgba(${au},.3)" stroke-dasharray="2 4"/><ellipse cx="100" cy="435" rx="44" ry="6" fill="#000" opacity=".4"/></g>
+      ${hw(back)}${G('v2l-body','',fb.svg)}${hw(head+front)}</svg>`; }
+    return `<svg class="v2-por${o.anim?' v2-anim':''}${chibi?' chibi':''}" viewBox="0 0 200 222" ${o.size?`width="${o.size}" height="${o.size*1.11}"`:''} role="img" aria-hidden="true"><defs>
       <radialGradient id="${u}b" cx="50%" cy="46%" r="60%"><stop offset="0" stop-color="rgba(${au},.42)"/><stop offset=".6" stop-color="rgba(${au},.08)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
-      <radialGradient id="${u}i" cx="50%" cy="72%" r="70%"><stop offset="0" stop-color="${shade(ec,.45)}"/><stop offset=".55" stop-color="${ec}"/><stop offset="1" stop-color="${shade(ec,-.55)}"/></radialGradient>
-      <linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hl}"/><stop offset=".45" stop-color="${hc}"/><stop offset="1" stop-color="${hd}"/></linearGradient>
-      <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk}"/><stop offset="1" stop-color="${skd}"/></linearGradient></defs>
-      <mask id="${u}m"><rect width="200" height="222" fill="url(#${u}f)"/></mask><linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>${o.bg===false?'':`<rect width="200" height="222" fill="url(#${u}b)"/>`}${ring}<g mask="url(#${u}m)">
-      <path d="${back}" fill="url(#${u}h)"/>
-      <path d="M90 118 L110 118 L112 152 L88 152Z" fill="${skd}"/><path d="M91 128 Q100 136 109 128 L109 120 L91 120Z" fill="${shade(sk,-.3)}" opacity=".35"/>
-      <g transform="translate(0 -8)">${outfit}</g>
-      <ellipse cx="63" cy="101" rx="5" ry="8.5" fill="${skd}"/><ellipse cx="137" cy="101" rx="5" ry="8.5" fill="${skd}"/>
-      <path d="M63 84 Q63 48 100 47 Q137 48 137 84 L136 100 Q132 122 100 ${f?135:137} Q68 122 64 100Z" fill="url(#${u}s)"/>
-      <path d="M78 128 Q100 ${f?142:144} 122 128 Q112 136 100 ${f?138:140} Q88 136 78 128Z" fill="${skd}" opacity=".35"/>
-      ${f?`<ellipse cx="78" cy="115" rx="7" ry="3" fill="#ff8f8a" opacity=".22"/><ellipse cx="122" cy="115" rx="7" ry="3" fill="#ff8f8a" opacity=".22"/>`:''}
-      ${eye(84,false)}${eye(116,true)}
-      <path d="M100 108 L98 116 L102 116" stroke="${shade(sk,-.32)}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-      <path d="M95 124 Q100 ${f?127:126} 105 124" stroke="#8a4a46" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      ${sides}<path d="${fringe}" fill="url(#${u}h)"/><path d="M76 52 Q100 42 124 52" stroke="#fff" stroke-width="2.4" fill="none" opacity=".22" stroke-linecap="round"/>
-      ${ac}</g></svg>`; }
+      <radialGradient id="${u}i" cx="50%" cy="78%" r="78%"><stop offset="0" stop-color="${shade(ec,.55)}"/><stop offset=".45" stop-color="${ec}"/><stop offset="1" stop-color="${shade(ec,-.62)}"/></radialGradient>
+      <linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hl}"/><stop offset=".35" stop-color="${hc}"/><stop offset="1" stop-color="${hd}"/></linearGradient>
+      <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk}"/><stop offset="1" stop-color="${skd}"/></linearGradient>
+      <clipPath id="${u}fc"><path d="${face}"/></clipPath><clipPath id="${u}bk"><path d="${POR_BACK[hs]}"/></clipPath>
+      <linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+      <mask id="${u}m"><rect width="200" height="222" fill="url(#${u}f)"/></mask></defs>${o.bg===false?'':`<rect width="200" height="222" fill="url(#${u}b)"/>`}${ring}<g mask="url(#${u}m)">
+      ${back}${body}${head}${front}</g></svg>`; }
+  // criador: o retrato acompanha o ponteiro (camadas em profundidade diferente) — efeito 3D sem modelo 3D
+  function porParallax(box){ if(!box||box._px) return; box._px=1; const set=(x,y)=>{ box.style.setProperty('--px',x.toFixed(3)); box.style.setProperty('--py',y.toFixed(3)); };
+    box.addEventListener('pointermove',e=>{ const r=box.getBoundingClientRect(); set(((e.clientX-r.left)/r.width-.5)*2,((e.clientY-r.top)/r.height-.5)*2); });
+    box.addEventListener('pointerleave',()=>set(0,0)); set(0,0); }
 
   // ------------------------------------------------------------ estado (cosmético: guardado em S.v2, sem efeito na simulação)
   const SS=()=>{ try{ return Sim.S; }catch(e){ return null; } };
@@ -98,13 +186,13 @@ const V2=(()=>{
     const O=(()=>{ try{ return Sim.ORIGINS.find(x=>x.id===S.origin); }catch(e){ return null; } })();
     const nm=(()=>{ try{ return LANG==='ko'?S.name:tr(S.name); }catch(e){ return S.name; } })();
     const sw=(k,list,lab)=>`<div class="v2-row"><span class="v2-lab">${E(T(lab))}</span><div class="v2-sw">${list.map((c,i)=>`<button type="button" class="v2-c${L[k]===i?' on':''}" data-k="${k}" data-i="${i}" style="--c:${c[1]}" title="${E(T(c[0]))}" aria-label="${E(T(c[0]))}"></button>`).join('')}</div></div>`;
-    const tx=(k,list,lab,lb)=>`<div class="v2-row"><span class="v2-lab">${E(T(lab))}</span><div class="v2-tx">${list.map((c,i)=>`<button type="button" class="v2-t${L[k]===i?' on':''}" data-k="${k}" data-i="${i}">${E(T(lb?lb(c):c))}</button>`).join('')}</div></div>`;
-    const draw=()=>{ el.querySelector('.v2-big').innerHTML=portrait(L,{circ:S.circuit}); el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',L[b.dataset.k]===+b.dataset.i)); };
+    const tx=(k,list,lab,lb)=>`<div class="v2-row"><span class="v2-lab">${E(T(lab))}</span><div class="v2-tx">${list.map((c,i)=>`<button type="button" class="v2-t${(L[k]|0)===i?' on':''}" data-k="${k}" data-i="${i}">${E(T(lb?lb(c):c))}</button>`).join('')}</div></div>`;
+    const draw=()=>{ const bx=el.querySelector('.v2-big'); bx.innerHTML=portrait(L,{circ:S.circuit,anim:true,full:true}); porParallax(bx); el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',(L[b.dataset.k]|0)===+b.dataset.i)); };
     el.innerHTML=`<div class="v2-cre-bg"></div><div class="v2-cre-in">
       <div class="v2-cre-l"><div class="v2-eyebrow">${E(T(edit?'모습 고치기':'태어난 아이의 모습'))}</div><div class="v2-big"></div>
         <div class="v2-cre-name">${E(nm)}</div><div class="v2-cre-sub">${E([T(S.city&&S.city.n||''),O?T(O.label):'',T('마술회로')+' '+(S.circuit|0)].filter(Boolean).join(' · '))}</div></div>
       <div class="v2-cre-r"><h2>${E(T('당신의 모습'))}</h2><p class="v2-note">${E(T('겉모습은 이야기에만 남는다. 능력치와 운명은 바뀌지 않는다.'))}</p>
-        ${tx('hs',HSTY,'머리 모양')}${sw('hc',HAIR,'머리색')}${sw('ec',EYES,'눈동자')}${sw('sk',SKIN,'피부')}${tx('of',OUTF,'옷차림',c=>c[0])}${tx('ac',ACC,'특징')}
+        ${tx('st',POR_ST,'그림체')}${tx('hs',HSTY,'머리 모양')}${sw('hc',HAIR,'머리색')}${sw('ec',EYES,'눈동자')}${sw('sk',SKIN,'피부')}${tx('of',OUTF,'옷차림',c=>c[0])}${tx('ac',ACC,'특징')}
         <label class="v2-keep"><input type="checkbox" id="v2Keep"> ${E(T('다음 생에도 이 모습으로'))}</label>
         <div class="v2-act"><button type="button" class="btn" data-a="dice">${E(T('무작위로'))}</button><button type="button" class="btn primary" data-a="ok">${E(T(edit?'이 모습으로':'이 모습으로 살아간다'))}</button></div></div></div>`;
     document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add('on'));
@@ -197,7 +285,7 @@ const V2=(()=>{
     let arts=[]; try{ arts=Sim.artsView()||[]; }catch(e){}
     const h=S.hero&&Sim.H_BY[S.hero], w=S.war;
     const rows=[['이름',nameOf(S.name)],['나이',(S.age|0)+T('세')],['태어난 곳',T(S.city&&S.city.n||'')],['출신',O?T(O.label):'-'],['마술회로',String(S.circuit|0)],['재산',String(S.wealth|0)],['성별',T(S.sex==='f'?'여성':'남성')]];
-    return `<div class="v2-sheet"><div class="v2-sheet-l"><div class="v2-por-big">${portrait(L,{circ:S.circuit})}</div><button type="button" class="btn v2-edit" data-a="edit">${E(T('모습 고치기'))}</button></div>
+    return `<div class="v2-sheet"><div class="v2-sheet-l"><div class="v2-por-big">${portrait(L,{circ:S.circuit,full:true,anim:true})}</div><button type="button" class="btn v2-edit" data-a="edit">${E(T('모습 고치기'))}</button></div>
       <div class="v2-sheet-m"><table class="v2-tbl">${rows.map(([a,b])=>`<tr><th>${E(T(a))}</th><td>${E(b)}</td></tr>`).join('')}</table>
         <h3>${E(T('익힌 마술'))}</h3><div class="v2-chips">${arts.length?arts.map(a=>`<span class="${a.main?'main':''}">${E(T(a.n))}${a.tier?' · '+E(T(a.tier)):''}</span>`).join(''):`<em>${E(T('아직 없다'))}</em>`}</div>
         ${h?`<h3>${E(T('계약한 서번트'))}</h3><div class="v2-sv">${faceOf({hero:h.id},S,64)}<div><b>${E(T(h.name))}</b><small>${E(clsLabel(h.cls))} · ${E(T(h.title||''))}</small><small>${E(T('신뢰'))} ${Math.round(w&&w.trust!=null?w.trust:0)}</small></div></div>`:''}${mgSheet(S)}</div>

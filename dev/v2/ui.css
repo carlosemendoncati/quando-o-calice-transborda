@@ -232,3 +232,33 @@
 .v2-dc>div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 10px}.v2-dc>div.dead{opacity:.55}
 .v2-dc b{display:block;font-size:13px;color:#f1ead8}.v2-dc em{font-style:normal;font-size:12px;color:#d9b56a}.v2-dc small{font-size:11px;color:#8d88a6}
 .v2-dc ul{list-style:none;margin:6px 0 0;padding:0;font-size:12px;color:#bdb6cf}.v2-dc li{padding:2px 0}.v2-dc li.no{color:#c46a5a;text-decoration:line-through}
+/* POR2: retrato vivo no criador — respira, pisca, cabelo balança; camadas em profundidade seguem o ponteiro (--px/--py) */
+.v2-big{perspective:700px;--px:0;--py:0}
+.v2-big svg.v2-anim{transform:rotateY(calc(var(--px)*7deg)) rotateX(calc(var(--py)*-5deg));transition:transform .25s ease-out;transform-style:preserve-3d}
+.v2-anim .v2l{transition:translate .25s ease-out}
+.v2-anim .v2l-back{translate:calc(var(--px)*-3px) calc(var(--py)*-2px)}
+.v2-anim .v2l-body{translate:calc(var(--px)*-1px) 0}
+.v2-anim .v2l-face{translate:calc(var(--px)*2px) calc(var(--py)*1.5px)}
+.v2-anim .v2l-fr{translate:calc(var(--px)*3.4px) calc(var(--py)*2.4px)}
+.v2-anim .v2a{transform-box:view-box}
+.v2-anim .v2l-body>.v2a{animation:v2Breath 3.8s ease-in-out infinite;transform-origin:100px 222px}
+.v2-anim .v2l-face>.v2a,.v2-anim .v2l-fr>.v2a{animation:v2Bob 3.8s ease-in-out infinite}
+.v2-anim .v2l-back>.v2a{animation:v2Sway 4.6s ease-in-out infinite;transform-origin:100px 40px}
+.v2-anim .v2l-fr>.v2a{animation:v2Bob 3.8s ease-in-out infinite,v2Sway2 3.1s ease-in-out infinite;transform-origin:100px 44px}
+.v2-anim .v2l-eye{transform-box:fill-box;transform-origin:50% 55%;animation:v2Blink 5.2s infinite}
+.v2-anim .v2l-eye:nth-child(2){animation-delay:.03s}
+@keyframes v2Breath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.012) translateY(-.6px)}}
+@keyframes v2Bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.3px)}}
+@keyframes v2Sway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
+@keyframes v2Sway2{0%,100%{rotate:-.4deg}50%{rotate:.5deg}}
+@keyframes v2Blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+@media (prefers-reduced-motion:reduce){.v2-anim .v2a,.v2-anim .v2l-eye{animation:none!important}.v2-big svg.v2-anim{transform:none}}
+/* POR3: corpo inteiro no criador e na ficha */
+.v2-big svg.full,.v2-por-big svg.full{width:auto;max-width:100%;height:min(74vh,640px);margin:0 auto}
+.v2-por-big svg.full{height:min(60vh,520px)}
+.v2-anim.full .v2l-body>.v2a{transform-origin:100px 436px;animation-name:v2BreathF}
+@keyframes v2BreathF{0%,100%{transform:scale(1,1)}50%{transform:scale(1.004,1.006)}}
+@media (max-width:820px){.v2-big svg.full{height:44vh}}
+.v2-anim .v2-fring{transform-box:view-box;transform-origin:100px 434px;animation:v2Fring 4s ease-in-out infinite}
+@keyframes v2Fring{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.v2-anim .v2-fring{animation:none}}
