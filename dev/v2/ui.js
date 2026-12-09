@@ -388,6 +388,13 @@ const V2=(()=>{
     const fx=duelFx3d(o,col(d.me.cls),col(d.e.cls));
     const end=()=>{ if(o._done) return; o._done=1; tm.forEach(clearTimeout); fx(); o.classList.add('out'); setTimeout(()=>cfxEnd(),380); };
     o.addEventListener('click',end); cfxT=setTimeout(end,D); }
+  // SUM3D: na invocação, o Servo sobe de corpo inteiro de dentro do círculo, girando em Y, atrás do cartão do rosto
+  try{ const s0=summonFx; summonFx=function(){ const r=s0.apply(this,arguments);
+    try{ const o=document.querySelector('#cfx.sfx'), h=Sim.hero(), src=h&&dsprPick(h.id,{np:false}); if(!o||!src) return r;
+      const low=innerHeight<520, el=document.createElement('div'); el.className='v2s-rise'; el.setAttribute('aria-hidden','true');
+      el.style.bottom=(innerHeight*(1-(low?.9:.84)))+'px'; el.style.height=Math.round(innerHeight*(low?.7:.66))+'px';
+      el.innerHTML=`<img src="${src}" alt="" onerror="this.parentNode.remove()">`; const card=o.querySelector('.sfx-card'); o.insertBefore(el,card||null); }catch(e){}
+    return r; }; }catch(e){}
   try{ const f0=duelShow; duelShow=function(d){ try{ return duelShow2(d); }catch(e){ console.error('v2 duel',e); return f0(d); } }; }catch(e){}
 
   /* ---------- mapa da cidade (ideias 1+2): distritos, donos, leylines e jornal da guerra ---------- */
@@ -451,7 +458,7 @@ const V2=(()=>{
   document.addEventListener('keydown',ev=>{ if((ev.key==='m'||ev.key==='M')&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){ const t=ev.target; if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)) return; const g=document.getElementById('game'); if(!g||g.classList.contains('hidden')) return; if(mapEl&&!mapEl.hidden) mapClose(); else mapOpen(); } });
   const geo=n=>{ try{ const c=((typeof BCX!=='undefined'&&BCX.CITIES)||[]).find(x=>x.n===n); return c?{lat:c.lat,lon:c.lon}:null; }catch(e){ return null; } };
   let LAND=null; const land=()=>{ if(LAND) return LAND; try{ LAND=((BCX&&BCX.LAND)||[]).map(r=>r.map(v=>v/10)); }catch(e){ LAND=[]; } return LAND; };
-  return {portrait,lookRand,lookOf,people,open:dosOpen,close:dosClose,creator,duel:duelShow2,geo,land,tr:T,map:mapOpen};
+  return {portrait,lookRand,lookOf,people,open:dosOpen,close:dosClose,creator,duel:duelShow2,geo,land,tr:T,map:mapOpen,summon:()=>summonFx()};
 })();
 window.__v2=V2;   // depuração e testes
 /* ideia 10: herdeiro no fim da vida. O pacote fica em cupnight.heir.v1 e entra no próximo nascimento */

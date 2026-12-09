@@ -289,3 +289,13 @@
 @keyframes v2dLungeR{40%{transform:translateX(-5vw) translateZ(60px) scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.v2d-cam,.v2d-floor svg,.v2d-art{animation:none!important}.v2d-stage{transform:none}}
 
+/* SUM3D: aparição do Servo (tempos casados com summonFx: estouro aos 2,8 s, saída aos 5,7 s) */
+.v2s-rise{position:absolute;left:50%;width:0;perspective:900px;pointer-events:none}
+.v2s-rise img{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform-origin:50% 100%;opacity:0;
+  animation:v2sRise 2.9s cubic-bezier(.2,.8,.25,1) 2.72s forwards,v2sOut .6s ease 5.5s forwards}
+@keyframes v2sRise{0%{opacity:0;transform:translateX(-50%) rotateY(80deg) translateY(14%) scale(.9);clip-path:inset(100% 0 0 0);filter:brightness(4) saturate(0) blur(2px)}
+  25%{opacity:.85;clip-path:inset(30% 0 0 0);filter:brightness(2.2) saturate(.3) blur(.5px)}
+  60%{transform:translateX(-50%) rotateY(-8deg) translateY(0) scale(1)}
+  100%{opacity:.62;transform:translateX(-50%) rotateY(0) translateY(0) scale(1);clip-path:inset(0 0 0 0);filter:brightness(1) saturate(.9) drop-shadow(0 0 22px rgba(255,255,255,.35))}}
+@keyframes v2sOut{to{opacity:0;transform:translateX(-50%) translateY(-4%) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.v2s-rise{display:none}}
