@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '../..'), IDX = path.join(ROOT, 'public/index.html'), XF = path.join(ROOT, 'public/assets/i18n/x1208.js');
 const rd = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 let bad = 0; const err = m => { bad++; console.log('ERRO', m); };
-const sim = rd('sim.js').trim().replace('/* V2_1210:SIM:END */', () => ['city.js', 'master.js', 'geas.js'].map(f => rd(f).trim()).join('\n') + '\n/* V2_1210:SIM:END */'), ui = rd('ui.js').trim(), css = rd('ui.css'), hero = JSON.parse(rd('hero.json'));
+const sim = rd('sim.js').trim().replace('/* V2_1210:SIM:END */', () => ['city.js', 'master.js', 'geas.js', 'heir.js'].map(f => rd(f).trim()).join('\n') + '\n/* V2_1210:SIM:END */'), ui = rd('ui.js').trim(), css = rd('ui.css'), hero = JSON.parse(rd('hero.json'));
 try { new Function(sim); } catch (e) { err('sim.js: ' + e.message); }
 try { new Function('const V2_CSS="";' + ui); } catch (e) { err('ui.js: ' + e.message); }
 
@@ -23,7 +23,7 @@ const base = ['en', 'pt', 'ja'].map(L => fs.readFileSync(path.join(ROOT, 'public
 let X = fs.readFileSync(XF, 'utf8'); const i0 = X.indexOf('})({') + 3, i1 = X.lastIndexOf(');'); const XT = JSON.parse(X.slice(i0, i1));
 const has = k => TR[k] || (XT.en[k] && XT.pt[k] && XT.ja[k]) || base.every(t => t.includes(JSON.stringify(k) + ':'));
 // valores de código (chaves de tabela, comparação), nunca exibidos sozinhos
-const CODE = new Set(['제', '일', '밤', '낮', 'reunion', '다시.', "${E(T('닫기'))}"]);
+const CODE = new Set(['제', '일', '대', '밤', '낮', 'reunion', '다시.', "${E(T('닫기'))}"]);
 const SKIPRE = /^(VOICE|HLINE|HDAY|TALKX|WEAK|LASTW|ARTX|SK|SKX|NPR|HX|FAME|EDGE|HAL|LAND_D|RX_G|ALT_POOL|PW_WISH_DATA|WISH_EV|KG_SV|TOUR_EP|PAIRV)$/;
 const keysOnly = new Set(['동아시아', '검호 전승', '일본', '교토']);
 const miss = [...new Set([...hangul(sim), ...hangul(ui), ...heroStr])].filter(k => !CODE.has(k) && !keysOnly.has(k) && !SKIPRE.test(k) && !has(k));
@@ -40,6 +40,9 @@ if (s.includes('/* V2_1210:SIM:START')) s = s.replace(/\/\* V2_1210:SIM:START[\s
 else rep('  function altSeraphHome(){', '  ' + sim + '\n  function altSeraphHome(){', 'âncora sim');
 // API da cidade (ideias 1+2)
 if (!s.includes('city:{view:()=>S?cityView():null')) rep('    duelStart:c=>duelStart(c||{}),', '    city:{view:()=>S?cityView():null,patrol:i=>{ if(S&&S.war) cityPatrol(i); },map:()=>S?cmap():null},\n    master:{view:()=>S?masterView():null},\n    geas:{view:()=>S?geasView():null},\n    duelStart:c=>duelStart(c||{}),', 'âncora api cidade');
+if (!s.includes('heir:{view:()=>heirView()')) rep('    duelStart:c=>duelStart(c||{}),', '    heir:{view:()=>heirView(),offer:()=>heirOffer()},\n    duelStart:c=>duelStart(c||{}),', 'âncora api herdeiro');
+// segNewLife (replay do servidor) precisa receber o herdeiro também
+if (!s.includes('bond: opts.bond || null, heir: opts.heir || null')) rep('bond: opts.bond || null, moon:', 'bond: opts.bond || null, heir: opts.heir || null, moon:', 'âncora segNewLife');
 if (!s.includes('geas:{view:()=>S?geasView():null')) rep('    duelStart:c=>duelStart(c||{}),', '    master:{view:()=>S?masterView():null},\n    geas:{view:()=>S?geasView():null},\n    duelStart:c=>duelStart(c||{}),', 'âncora api mestre/geas');
 // 3. interface (retrato, criador, Dossiê, duelo) no script da interface, depois do módulo Birth
 const uiBlock = ui.replace('/* V2_1210:UI:START', '/* V2_1210:UI:START') .replace(/^(\/\* V2_1210:UI:START[^\n]*\n)/, (m) => m + 'const V2_CSS=' + JSON.stringify(css.replace('/*DUEL*/', '')) + ';\n');

@@ -226,5 +226,65 @@
   "The contract with the {0} team ended. The mark on your hand faded.",
   "O contrato com a equipe {0} terminou. A marca na mão desbotou.",
   "{0}組との契約が終わった。手の甲の紋様が薄れた。"
+ ],
+ [
+  "제{0}대",
+  "Generation {0}",
+  "Geração {0}",
+  "第{0}代"
+ ],
+ [
+  "부모 {0}의 이야기를 처음 들었다. 어느 겨울, 성배전쟁에 나갔던 사람이다.",
+  "You first heard the story of your parent, {0}. One winter, they went to a Holy Grail War.",
+  "Você ouviu pela primeira vez a história de {0}, que te criou. Num inverno, foi a uma Guerra do Santo Graal.",
+  "親である{0}の話を初めて聞いた。ある冬、聖杯戦争に出た人だ。"
+ ],
+ [
+  "친척 어른 {0}의 이야기를 처음 들었다. 어느 겨울, 성배전쟁에 나갔던 사람이다.",
+  "You first heard the story of your relative, {0}. One winter, they went to a Holy Grail War.",
+  "Você ouviu pela primeira vez a história de um parente, {0}. Num inverno, foi a uma Guerra do Santo Graal.",
+  "親戚の{0}の話を初めて聞いた。ある冬、聖杯戦争に出た人だ。"
+ ],
+ [
+  "그 곁에는 {0~이} 있었다고 했다. 집 안 어딘가에 그 이름이 적힌 쪽지가 남아 있다.",
+  "They said {0} stood beside them. Somewhere in the house there is still a note with that name.",
+  "Diziam que {0} estava ao lado. Em algum canto da casa ainda há um bilhete com esse nome.",
+  "その傍らには{0}がいたという。家のどこかにその名が書かれたメモが残っている。"
+ ],
+ [
+  "{0~이} 찾아왔다. 부모 대의 동맹이었다는 그 사람은 마술의 기초를 가르쳐 주겠다고 했다.",
+  "{0} came to visit. Once an ally in your parent's war, they offered to teach you the basics of magecraft.",
+  "{0} veio visitar. Foi aliado na guerra da geração anterior e se ofereceu para ensinar o básico da magia.",
+  "{0}が訪ねてきた。親の代の同盟者だったその人は、魔術の基礎を教えると言った。"
+ ],
+ [
+  "{0~이} 집 앞을 지나갔다. 부모 대의 적이었다. 그날 밤 집 안의 결계가 처음으로 울렸다.",
+  "{0} walked past the house. An enemy from your parent's war. That night the house's bounded field rang for the first time.",
+  "{0} passou na frente da casa. Um inimigo da geração anterior. Naquela noite, o campo delimitado da casa soou pela primeira vez.",
+  "{0}が家の前を通り過ぎた。親の代の敵だった。その夜、家の結界が初めて鳴った。"
+ ],
+ [
+  "꿈에서 {0~을} 보았다. 그쪽은 당신을 알아보는 것 같았다.",
+  "You saw {0} in a dream. They seemed to recognize you.",
+  "Você viu {0} em sonho. Parecia te reconhecer.",
+  "夢で{0}を見た。向こうはあなたを知っているようだった。"
+ ],
+ [
+  "성배가 당신의 피를 알아보았다. {0}의 핏줄이 다시 전쟁에 섰다.",
+  "The Grail recognized your blood. The line of {0} stands in the war again.",
+  "O Graal reconheceu o seu sangue. A linhagem de {0} volta à guerra.",
+  "聖杯があなたの血を見抜いた。{0}の血筋が再び戦争に立った。"
+ ],
+ [
+  "{0~이} 당신의 얼굴을 오래 보았다. “그 사람의 눈이다.” 처음부터 서로를 아는 사이 같았다.",
+  "{0} looked at your face for a long time. “Those are their eyes.” It felt as if you had known each other from the start.",
+  "{0} olhou seu rosto por muito tempo. “São os olhos daquela pessoa.” Parecia que vocês se conheciam desde o começo.",
+  "{0}があなたの顔を長く見つめた。「あの人の目だ」。最初から互いを知る仲のようだった。"
+ ],
+ [
+  "참가자 가운데 {0~과} 이어진 사람이 있다는 말이 돌았다. 부모 대의 원한이다.",
+  "Word spread that one of the participants is tied to {0}. A grudge from your parent's war.",
+  "Correu a notícia de que um dos participantes tem ligação com {0}. Um rancor da geração anterior.",
+  "参加者の中に{0}とつながる者がいるという話が流れた。親の代の怨恨だ。"
  ]
 ]

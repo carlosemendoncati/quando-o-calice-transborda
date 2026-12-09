@@ -330,4 +330,26 @@ const V2=(()=>{
   return {portrait,lookRand,lookOf,people,open:dosOpen,close:dosClose,creator,duel:duelShow2,geo,land,tr:T,map:mapOpen};
 })();
 window.__v2=V2;   // depuração e testes
+/* ideia 10: herdeiro no fim da vida. O pacote fica em cupnight.heir.v1 e entra no próximo nascimento */
+(function(){ const K='cupnight.heir.v1', T=s=>{ try{ return V2.tr(s); }catch(e){ return s; } }, E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const OUT={victor:'성배를 쥐었다',survived:'살아남았다',shared:'성배를 나눴다',withdrew:'물러났다',dead:'전쟁에서 죽었다',lost:'서번트를 잃었다',refused:'싸우지 않았다'};
+  function lineHtml(L){ return `<div class="v2-line">${L.map((x,i)=>`<div class="v2-ln"><small>${E(T('제'+(i+1)+'대'))}</small><b>${E(x.n)}</b><span>${E(x.y||'')}${x.hero?' · '+E(T(x.hero)):''}</span><em>${E(T(OUT[x.out]||''))}</em></div>`).join('<i>›</i>')}</div>`; }
+  let pend=null;
+  const _sb=segBirth; segBirth=function(opt){ if(pend){ opt=Object.assign({},opt,{heir:pend}); pend=null; } return _sb.call(this,opt); };
+  const _se=showEnding; showEnding=function(r,fromHistory){ const out=_se.apply(this,arguments); try{
+      if(fromHistory) return out; const v=Sim.heir&&Sim.heir.view(); if(!v) return out; const box=document.querySelector('#ending .record'); if(!box) return out;
+      const sec=document.createElement('section'); sec.className='v2-heir';
+      const L=(v.heir?v.heir.line:[]).concat(v.offer?[v.offer.line[v.offer.line.length-1]]:[]);
+      let h='';
+      if(v.lineEnd) h+=`<h3>${E(T('한 핏줄의 끝'))}</h3><p>${E(T('세 대에 걸친 겨울이 끝났다. 성배는 이 집안의 이름을 더는 부르지 않는다.'))}</p>`;
+      if(L.length>=2) h+=`<h3>${E(T('핏줄'))}</h3>${lineHtml(L)}`;
+      if(v.offer){ const o=v.offer, who=o.kidName||T(o.kind==='kin'?'조카':'아이');
+        try{ localStorage.setItem(K,JSON.stringify(o)); }catch(e){}
+        h+=`<h3>${E(T('다음 세대'))}</h3><p>${E(T(o.kind==='kin'?'남은 핏줄이 이 겨울을 물려받는다.':'아이가 이 겨울을 물려받는다.'))}</p>
+          <ul class="v2-inh"><li>${E(T('마술회로'))} ${o.circ}</li>${o.wealth?`<li>${E(T('재산'))} +${o.wealth}</li>`:''}${o.hero?`<li>${E(T('서번트의 기억'))}</li>`:''}${o.ally?`<li>${E(T('부모 대의 동맹'))}</li>`:''}${o.foes.length?`<li>${E(T('부모 대의 원한'))}</li>`:''}${o.broke?`<li class="dn">${E(T('깨진 계약의 값'))}</li>`:''}</ul>
+          <button type="button" class="btn primary v2-heir-go">${E(T('물려받아 태어난다'))} · ${E(who)}</button>`; }
+      if(!h) return out; sec.innerHTML=h; box.appendChild(sec);
+      const b=sec.querySelector('.v2-heir-go'); if(b) b.onclick=()=>{ let o=null; try{ o=JSON.parse(localStorage.getItem(K)||'null'); }catch(e){} if(!o) return; pend=o; try{ localStorage.removeItem(K); }catch(e){} birth(); };
+    }catch(e){ console.error('v2 heir',e); } return out; };
+})();
 /* V2_1210:UI:END */

@@ -104,6 +104,24 @@ Ideias 3 e 5 do `IDEIAS_20.md`.
 
 Testes: `node dev/master_test.js 40` e `node dev/geas_test.js 40`.
 
+## A próxima geração
+
+Ideia 10 do `IDEIAS_20.md`. Quando uma vida que passou pela guerra termina com um filho vivo (ou com um irmão, que deixa um sobrinho), a tela final mostra **"Nascer como herdeiro"**. O pacote fica salvo em `cupnight.heir.v1` e é aplicado no próximo nascimento.
+
+- **Herança:** sobrenome e cidade da família, Circuitos Mágicos (o maior entre os do filho e os do pai menos 1, até 5) e 40% da riqueza (no máximo 60). O herdeiro também recebe a lembrança do Servo, com mais chance de invocá-lo; se o Servo vier, a confiança começa +15.
+- **Infância assombrada:**
+  - aos 7 anos, a história do pai ou da mãe;
+  - aos 12, uma das quatro: a marca de um contrato quebrado cobra o preço, o antigo aliado vira professor, o antigo inimigo passa na porta, ou cartas da família;
+  - aos 16, um sonho com o Servo.
+- **Guerra de sangue:** o Graal reconhece a família.
+  - Se o pai ou a mãe venceu, os outros vigiam você (exposição +10).
+  - Se morreu, a leyline lembra (mana do Servo +15).
+  - Um participante carrega o rancor da geração anterior e vem atrás de você.
+- **Três gerações:** a terceira não deixa herdeiro. Se ela sobrevive à guerra, a tela final mostra "O fim de uma linhagem" com a árvore das três gerações.
+- O pacote vem do aparelho do jogador, então o motor limita todos os valores. Ele também passa por `segNewLife` para o replay do servidor bater.
+
+Teste: `node dev/heir_test.js 30`.
+
 ## Ficha, laços e duelo
 
 - **Criador de aparência:** depois da cena de origem, o jogador escolhe penteado, cores, roupa e um detalhe. O retrato é desenhado em SVG e não muda atributos. Dá para manter a aparência na vida seguinte.

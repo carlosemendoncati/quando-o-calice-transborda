@@ -211,3 +211,13 @@
 @media (prefers-reduced-motion:reduce){.v2-msvg .ley,.v2-mn .omen{animation:none}.v2-map{transition:none}}
 
 .v2-chips span.hurt{border-color:rgba(255,90,100,.5);color:#ffb3b8}
+
+/* ---- herdeiro (ideia 10) */
+.v2-heir{margin-top:22px;padding-top:16px;border-top:1px solid rgba(217,181,106,.25);text-align:left}
+.v2-heir h3{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#d9b56a;margin:14px 0 8px}
+.v2-heir p{margin:0 0 8px;color:#cfc8b6;font-size:14px;line-height:1.5}
+.v2-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.v2-line>i{color:#d9b56a;font-style:normal}
+.v2-ln{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border:1px solid rgba(217,181,106,.25);border-radius:8px;background:rgba(255,255,255,.03);min-width:120px}
+.v2-ln small{font-size:10px;color:#8d88a6;letter-spacing:.2em}.v2-ln b{color:#f1ead8}.v2-ln span{font-size:12px;color:#a59fb8}.v2-ln em{font-size:12px;color:#d9b56a;font-style:normal}
+.v2-inh{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 12px}.v2-inh li{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);color:#e9e3d3}.v2-inh li.dn{border-color:rgba(255,90,100,.5);color:#ffb3b8}
+.v2-heir-go{margin-top:4px}

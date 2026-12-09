@@ -68,7 +68,7 @@
   { const _mD0=dawnEvent; dawnEvent=function(){ try{ mDawn(); }catch(_){} return _mD0.apply(this,arguments); }; }
   { const _mA0=classActs; classActs=function(ch_){ const r=_mA0.apply(this,arguments); try{ const w=W();
       const L=mOpen().filter(x=>!x.care); if(L.length&&w.heroAlive) ch_.push({t:'상처를 돌본다',d:artLv('heal')>=1?'치유 마술로 상처를 덮는다 · 상처가 더는 아프지 않다':'붕대와 약으로 직접 꿰맨다 [재산 −4] · 상처가 더는 아프지 않다',chips:[{l:`상처 ${L.length}곳`,c:'dn'}],auto:S.st.health<50,f:()=>{ w.queue.unshift(()=>mCare()); }});
-      if(w.mc&&w.heroAlive) ch_.push({t:'싸움터의 위치를 바꾼다',d:`지금: ${MPOS[w.mpos||'side'].n}`,f:()=>{ w.queue.unshift(()=>mPosPick(()=>nightDecision())); }});
+      if(w.mc&&w.heroAlive) ch_.push({t:'싸움터의 위치를 바꾼다',d:`지금: ${MPOS[w.mpos||'side'].n}`,f:()=>{ w.queue.unshift(()=>mPosPick(()=>nightBack())); }});
     }catch(_){} return r; }; }
   function masterView(){ const w=S&&S.war; return {mc:w&&w.mc?{k:w.mc,n:MC_LIST[w.mc].n,d:MC_LIST[w.mc].d}:null,pos:w&&w.mpos?MPOS[w.mpos].n:null,
     wounds:mOpen().map(x=>({n:x.n,d:x.d,care:!!x.care})),scars:(S&&S.mScars||[]).slice()}; }
