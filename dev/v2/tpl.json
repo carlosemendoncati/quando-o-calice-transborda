@@ -514,5 +514,107 @@
   "You called out {0}'s name and wish. The enemy's blade wavered once.",
   "Você chamou o nome e o desejo de {0}. A lâmina do inimigo vacilou uma vez.",
   "あなたは{0}の名と願いを呼んだ。相手の切っ先が一度揺れた。"
+ ],
+ [
+  "{0~이} 오늘 밤 처음으로 당신 쪽을 돌아보지 않고 앞으로 나섰다. 뒤를 맡긴다는 뜻이었다. 둘이 맞춰 볼 것을 하나 정한다.",
+  "Tonight, for the first time, {0} stepped forward without looking back at you. It meant your back was trusted. The two of you settle on one thing to practice together.",
+  "Hoje à noite, pela primeira vez, {0} avançou sem olhar para trás. Era sinal de que confiava as costas a você. Vocês escolhem uma coisa para treinar juntos.",
+  "今夜初めて、{0}はあなたの方を振り返らずに前へ出た。背中を預けるという意味だった。二人で合わせることをひとつ決める。"
+ ],
+ [
+  "{0~은} 당신과 적 사이에 설 자리를 정했다. 그 자리에서는 먼저 치지 않는다.",
+  "{0} picked the spot to stand between you and the enemy. From there, it never strikes first.",
+  "{0} escolheu o lugar entre você e o inimigo. Dali, não ataca primeiro.",
+  "{0}はあなたと敵の間に立つ位置を決めた。その位置からは先に打たない。"
+ ],
+ [
+  "{0~은} 한참 말이 없다가 성배에 바라는 것을 이야기했다. 거창한 말은 아니었다. 당신은 그 말을 끝까지 들었다.",
+  "{0} was silent a long time, then told you what it wants from the Grail. It was nothing grand. You listened to the end.",
+  "{0} ficou muito tempo calado e depois contou o que quer do Graal. Não era nada grandioso. Você ouviu até o fim.",
+  "{0}は長く黙ったあと、聖杯に願うことを話した。大げさな言葉ではなかった。あなたは最後まで聞いた。"
+ ],
+ [
+  "{0}의 전승에는 정해진 끝이 있다. {0~은} 그 끝을 알고 있고, 이번에도 그렇게 될 거라고 말했다. 당신이 그 말에 대답할 차례다.",
+  "{0}'s legend has a fixed ending. {0} knows it and said it will end that way again. It is your turn to answer.",
+  "A lenda de {0} tem um fim marcado. {0} conhece esse fim e disse que desta vez será igual. É a sua vez de responder.",
+  "{0}の伝承には決まった結末がある。{0}はそれを知っていて、今回もそうなると言った。あなたが答える番だ。"
+ ],
+ [
+  "“이번에는 다르게 끝난다.” {0~은} 웃지 않았다. 대신 오래 쥐고 있던 무언가를 내려놓는 손짓을 했다.",
+  "“This time it ends differently.” {0} did not smile. Instead it made the gesture of setting down something held for a long time.",
+  "“Desta vez termina diferente.” {0} não sorriu. Fez o gesto de largar algo que segurava havia muito tempo.",
+  "「今度は違う終わり方をする」{0}は笑わなかった。代わりに、長く握っていた何かを手放す仕草をした。"
+ ],
+ [
+  "당신은 {0}의 끝을 바꾸자고 하지 않았다. {0~은} 그게 고맙다고 했다.",
+  "You did not ask to change {0}'s ending. {0} said it was grateful for that.",
+  "Você não pediu para mudar o fim de {0}. {0} agradeceu por isso.",
+  "あなたは{0}の結末を変えようとは言わなかった。{0}はそれがありがたいと言った。"
+ ],
+ [
+  "「{0}」{0~은} 이번 전쟁에서 대부분 누군가를 지키려고 쓰였다. 마력의 결이 그쪽으로 굳어 가고 있다.",
+  "In this war, “{0}” was used mostly to protect someone. Its prana is settling that way.",
+  "Nesta guerra, “{0}” foi usado quase sempre para proteger alguém. A mana dele está se firmando nesse sentido.",
+  "この戦争で「{0}」はほとんど誰かを守るために使われた。魔力の性質がそちらへ固まりつつある。"
+ ],
+ [
+  "「{0}」{0~은} 이번 전쟁에서 대부분 숨통을 끊으려고 쓰였다. 마력의 결이 그쪽으로 굳어 가고 있다.",
+  "In this war, “{0}” was used mostly to finish someone off. Its prana is settling that way.",
+  "Nesta guerra, “{0}” foi usado quase sempre para acabar com alguém. A mana dele está se firmando nesse sentido.",
+  "この戦争で「{0}」はほとんど息の根を止めるために使われた。魔力の性質がそちらへ固まりつつある。"
+ ],
+ [
+  "「{0}」의 빛이 둥글게 말렸다. 베는 힘은 줄었고, 감싸는 힘이 남았다.",
+  "The light of “{0}” curled into a sphere. Less of it cuts now; more of it shelters.",
+  "A luz de “{0}” se curvou em esfera. Corta menos; protege mais.",
+  "「{0}」の光が丸く巻いた。斬る力は減り、包む力が残った。"
+ ],
+ [
+  "「{0}」의 끝이 가늘어졌다. 한 번에 끝내는 데만 맞춰진 형태다. {1~은} 그 형태를 오래 보지 않았다.",
+  "The tip of “{0}” grew thin. Its shape is made only to end things in one blow. {1} did not look at it for long.",
+  "A ponta de “{0}” ficou fina. A forma serve só para acabar com tudo num golpe. {1} não olhou para ela por muito tempo.",
+  "「{0}」の先が細くなった。一撃で終わらせることだけに合わせた形だ。{1}はその形を長く見なかった。"
+ ],
+ [
+  "{0~은} 당신의 지시를 듣지 않고 제멋대로 움직였다.",
+  "{0} ignored your orders and moved on its own.",
+  "{0} ignorou suas ordens e agiu por conta própria.",
+  "{0}はあなたの指示を聞かず、勝手に動いた。"
+ ],
+ [
+  "{0~이} 정해 둔 자리로 물러나 공격을 받아 냈다.",
+  "{0} fell back to the agreed spot and took the blow.",
+  "{0} recuou para o lugar combinado e aguentou o golpe.",
+  "{0}は決めておいた位置へ退き、攻撃を受け止めた。"
+ ],
+ [
+  "{0~은} 전승이 정한 대로 쓰러지지 않았다. 다시 쓴 이야기에서는 여기서 끝나지 않는다.",
+  "{0} did not fall the way the legend says. In the rewritten story, it does not end here.",
+  "{0} não caiu como a lenda manda. Na história reescrita, não termina aqui.",
+  "{0}は伝承の通りには倒れなかった。書き換えた物語では、ここで終わらない。"
+ ],
+ [
+  "{0~이} 당신에게 묻지 않고 밤 순찰 경로를 바꿨다. 이제 싸움에서도 자기 판단대로 움직인다.",
+  "{0} changed the night patrol route without asking you. In fights, too, it now follows its own judgment.",
+  "{0} mudou a rota da patrulha noturna sem perguntar. Agora também luta do próprio jeito.",
+  "{0}はあなたに聞かずに夜の巡回路を変えた。もう戦いでも自分の判断で動く。"
+ ],
+ [
+  "{0~은} 아침 인사에 대답하지 않았다. 명령을 들을지는 그때그때 정하겠다는 얼굴이었다.",
+  "{0} did not answer your good morning. Its face said it would decide each time whether to obey.",
+  "{0} não respondeu ao seu bom-dia. A cara dizia que vai decidir na hora se obedece.",
+  "{0}は朝の挨拶に答えなかった。命令を聞くかはその都度決めるという顔だった。"
+ ],
+ [
+  "{0~이} 오랜만에 오늘 할 일을 먼저 물었다.",
+  "For the first time in a while, {0} asked what today's plan was.",
+  "Pela primeira vez em dias, {0} perguntou o que vocês fariam hoje.",
+  "{0}が久しぶりに、今日やることを先に尋ねた。"
+ ],
+ [
+  "{0}의 이야기는 이번 전쟁에서 전승과 다르게 끝났다. 당신만이 그 끝을 기억한다.",
+  "In this war, {0}'s story ended differently from the legend. Only you remember that ending.",
+  "Nesta guerra, a história de {0} terminou diferente da lenda. Só você se lembra desse fim.",
+  "この戦争で、{0}の物語は伝承と違う結末を迎えた。その結末を覚えているのはあなただけだ。"
  ]
 ]

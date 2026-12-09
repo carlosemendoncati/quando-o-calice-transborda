@@ -190,6 +190,8 @@ const V2=(()=>{
     let dv=null; try{ dv=Sim.deduce&&Sim.deduce.view(); }catch(e){}
     if(dv&&dv.pairs.length) out.push(`<h3>${E(T('추리판'))}</h3><div class="v2-dc">${dv.pairs.map(p=>`<div class="${p.alive?'':'dead'}"><b>${E(T(p.n))}</b>${p.ok||p.hero?`<em>${E(T(p.hero||''))}</em>`:`<small>${E(T('단서'))} ${p.clues.length}/${p.need}${p.hid?' · '+E(T('싸워야만 단서를 흘린다')):''}</small>`}
       <ul>${p.clues.map(c=>`<li>${E(T(c))}</li>`).join('')}${p.wrong.map(x=>`<li class="no">${E(T(x))} — ${E(T('아니었다'))}</li>`).join('')}</ul></div>`).join('')}</div>`);
+    let bv=null; try{ bv=Sim.bond&&Sim.bond.view(); }catch(e){}
+    if(bv&&(bv.n||bv.duo||bv.np||bv.neg||bv.wish||bv.leg)) out.push(`<h3>${E(T('유대의 길'))}</h3><div class="v2-chips">${bv.duo?`<span>${E(T(bv.duo))}</span>`:''}${bv.np?`<span>${E(T(bv.np))}</span>`:''}${bv.wish?`<span>${E(T('소원을 들었다'))}</span>`:''}${bv.leg?`<span>${E(T('다시 쓴 전설'))}</span>`:''}${bv.neg?`<span class="hurt">${E(T(bv.neg))}</span>`:''}${bv.n?`<span>${E(T('보구 사용'))} ${bv.n} · ${E(T('지키려고'))} ${bv.g} · ${E(T('끝내려고'))} ${bv.k}</span>`:''}</div>`);
     return out.join(''); }
   function sheetTab(S){ const L=lookOf(S), O=(()=>{ try{ return Sim.ORIGINS.find(x=>x.id===S.origin); }catch(e){ return null; } })();
     let arts=[]; try{ arts=Sim.artsView()||[]; }catch(e){}

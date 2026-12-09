@@ -8,6 +8,7 @@ const a = src.indexOf('<script id="sim">') + 17, b = src.indexOf('</script>', a)
 const ctx = { console, setTimeout, clearTimeout }; ctx.globalThis = ctx; ctx.window = ctx;
 vm.createContext(ctx); vm.runInContext(src.slice(a, b) + '\n;globalThis.Sim=Sim;', ctx, { filename: 'sim' });
 const Sim = ctx.Sim, H = Sim.H_BY, noop = () => {}, logs = [];
+let nightGap = 0;   // nenhuma escolha de submenu pode deixar a noite passar sem o menu da noite (bug achado na ideia 8)
 Sim.setHooks({ log: e => logs.push(String(e && typeof e === 'object' ? e.t : e)), decide: noop, change: noop, end: noop, save: noop, phase: noop, ach: noop, sfx: noop });
 assert(Sim.deduce && typeof Sim.deduce.view === 'function', 'API Sim.deduce');
 const has = (h, c) => c.k === 'from' ? h.from === c.v : c.k === 'trait' ? (h.traits || []).includes(c.v) : c.k === 'stat' ? h.s[c.i] === c.v : c.k === 'relic' ? h.relic === c.v : c.k === 'art' ? h.art && h.art.d === c.v : false;
@@ -57,6 +58,7 @@ for (let n = 0; n < N; n++) {
     for (const c of p.dc || []) { clues++; if (!has(H[p.hero], c)) badClue++; }
     if ((p.dcX || []).includes(p.hero)) cdBad++;          // o verdadeiro nunca é descartado
   }
+  { const D = logs.filter(l => /^제\d+일 · 밤$/.test(l)).map(l => +l.match(/\d+/)[0]); for (let i = 1; i < D.length; i++) if (D[i] > D[i - 1] + 1) { nightGap++; console.log("NOITE PULADA", n, D[i - 1], D[i]); } }
   for (const l of logs) { if (l.includes('대비책이 빗나갔다')) missLog++; if (l.includes('이름과 소원을 불렀다')) shake++; }
 }
 console.log(`vidas ${N} · pistas ${clues} (erradas ${badClue}) · quadros ${boards} · sem o verdadeiro ${noTrue} · antes da hora ${early} · automático fora do melhor ${autoBad}`);
@@ -70,4 +72,5 @@ assert(wrong > 0 && wrongBad === 0, 'errar descarta o candidato, fecha o quadro 
 assert(missLog > 0, 'lutar acreditando no nome errado custa o primeiro golpe');
 assert(shake > 0, 'o nome certo abala o desejo no primeiro golpe');
 assert.strictEqual(cdBad, 0);
+assert.strictEqual(nightGap, 0, 'nenhuma noite pulada');
 console.log('DEDUCE_TEST_OK');

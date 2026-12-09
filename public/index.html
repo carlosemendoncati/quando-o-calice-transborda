@@ -2215,7 +2215,7 @@ setInterval(()=>{if(document.hidden)return;try{if(D.tick)D.tick();}catch(e){}D.s
  if(L==='es') document.write('<script src="assets/i18n/es.js?v=4ebf33dc"><\/script>');
  if(window.__ESV) document.write('<script src="assets/i18n/esp.js?v=3db35245"><\/script>');
  if(L==='pt') document.write('<script src="assets/i18n/pt.js?v=09929fea"><\/script>');
- if(L!=='ko') document.write('<script src="assets/i18n/x1208.js?v=5d93e89e"><\/script>');   /* ALTW1208 */
+ if(L!=='ko') document.write('<script src="assets/i18n/x1208.js?v=348216d5"><\/script>');   /* ALTW1208 */
  document.querySelector('#ldTxt span').textContent={ko:'성배에 마력이 차오른다',en:'Mana is filling the Grail',ru:'Грааль наполняется маной',es:'El maná está llenando el Grial',pt:'A mana está enchendo o Graal',ja:'聖杯に魔力が満ちていく',zhs:'魔力正在注满圣杯',zht:'魔力正在注滿聖杯'}[L];})();
 /* ===== 로딩 화면 (11-13): 하늘에서 금빛 줄기가 졸졸 떨어져 성배를 채우고, 넘쳐 쏟아진 뒤 성배와 검은 배경이 픽셀로 흩어진다 =====
    게임 HTML 맨 앞(<body> 바로 뒤)에 들어가 가장 먼저 그려진다. 문서가 다 불러와지고 로비 배경까지 그려지면 끝난다. */
@@ -21251,14 +21251,14 @@ decide({title:'기억하는 서번트',body:'꿈에서 '+(h?h.name:'서번트')+
     decide({title:'정체를 추리한다',body,war:true,choices:[...L.map(h=>{ const a=!au&&sc(h)===best; if(a) au=true;
         return {t:h.name,d:h.title,auto:a,f:()=>dcPick(p,h)}; }),BACK]}); }
   function dcPick(p,h){ const w=W(), th=H_BY[p.hero];
-    w.queue.push(()=>nightDecision());
+    w.queue.unshift(()=>nightBack());   // volta ao menu da MESMA noite: tira os passos da noite enfileirados pela escolha (antes ia para o fim da fila e a noite passava)
     if(h.id===th.id){ p.dOk=1; revealPair(p,'추리가 맞았다. '); if((p.dc||[]).length>=3&&!p.artKnown) revealArt(p,'이름을 알자 보구도 보였다. ');
       return `${th.name}. 이름이 맞는 순간 흩어진 단서가 한 줄로 이어졌다. 약점과 소원이 보이기 시작했다.`; }
     p.dcX=(p.dcX||[]).concat(h.id); p.dcCd=w.day+2; p.dBad=h.id;
     return `${h.name}라고 결론지었다. 그 전승에 맞춰 대비책을 세웠다.`; }
   // ação da noite
   { const _dA0=classActs; classActs=function(ch_){ const r=_dA0.apply(this,arguments); try{ const w=W();
-      if(w.heroAlive&&!w.final&&!(w.halt>0)&&dcReady().length) ch_.push({t:'정체를 추리한다',d:'모은 단서로 상대 서번트의 진명을 맞춰 본다',chips:[{l:'맞히면 진명 · 약점',c:'up'},{l:'틀리면 첫 합 불리',c:'dn'}],f:()=>dcBoard()});
+      if(w.heroAlive&&!w.final&&!(w.halt>0)&&dcReady().length) ch_.push({t:'정체를 추리한다',d:'모은 단서로 상대 서번트의 진명을 맞춰 본다',chips:[{l:'맞히면 진명 · 약점',c:'up'},{l:'틀리면 첫 합 불리',c:'dn'}],f:()=>{ w.queue.unshift(()=>dcBoard()); }});   // submenu antes dos passos da noite (como master.js); nightBack os tira se o jogador volta
     }catch(e){} return r; }; }
   // na luta: o nome certo abala; o nome errado custa o primeiro golpe
   { const _dC0=clash; clash=function(bonus,kind){ try{ const b=W().battle, e=b&&b.e;
@@ -21273,6 +21273,73 @@ decide({title:'기억하는 서번트',body:'꿈에서 '+(h?h.name:'서번트')+
     return {pairs:w.pairs.filter(p=>!p.cx&&((p.dc&&p.dc.length)||p.dOk||(p.dcX&&p.dcX.length))).map(p=>({n:cn(p),alive:!!p.alive,ok:!!p.dOk,hero:p.revealed?H_BY[p.hero].name:null,
       clues:(p.dc||[]).map(dcLine),wrong:(p.dcX||[]).map(id=>H_BY[id]?H_BY[id].name:id),need:dcNeed(p),hid:mukan(H_BY[p.hero])&&!p.revealed}))}; }
 /* V2_1210:DEDUCE:END */
+/* V2_1210:BOND — ideia 8: vínculo que vira poder. A dupla cresce durante a guerra, e cada ganho troca alguma coisa.
+     w.bd guarda como o Fantasma Nobre foi usado (g = para proteger, k = para acabar com alguém) e os marcos abertos.
+     Marco 1 (confiança 60+): habilidade de dupla ou leitura do desejo. Marco 2 (confiança 80+, depois do 1): a lenda
+     pode ser reescrita. Depois de 3 usos, o Fantasma Nobre muda conforme o uso dominante (escudo ou execução).
+     Descaso também tem árvore: noites seguidas em desconfiança dão autonomia e depois recusa.
+     Regra contra inflação de poder: toda escolha com bônus tem um custo no mesmo combate. */
+  function bdOf(){ const w=W(); if(!w) return null; const d=w.bd&&typeof w.bd==='object'?w.bd:(w.bd={});
+    d.g=d.g|0; d.k=d.k|0; d.n=d.n|0; d.cold=d.cold|0; d.neg=Math.max(0,Math.min(2,d.neg|0)); return d; }
+  const BD_DUO={guard:'가로막기',combo:'연계'}, BD_NP={shield:'방벽의 보구',exec:'처형의 보구'};
+  function bdDue(){ const w=W(), d=bdOf(); if(!d||!w.heroAlive||w.ended||w.final||w.out||S.dead) return 0; if(w.fn&&!w.fn.done) return 0;
+    if(!d.np&&!d.npAsk&&d.n>=3&&d.g!==d.k) return 3;
+    if(!d.m1&&w.trust>=60&&d.neg===0) return 1;
+    if(d.m1&&!d.m2&&w.trust>=80&&w.day>=5&&d.neg===0) return 2;
+    return 0; }
+  function bdScene(st){ const w=W(), d=bdOf(), h=hero(), n=h.name, back=r=>{ w.queue.push(()=>nightDecision()); return r; };
+    if(st===1){ d.m1=w.day;
+      return decide({title:'등을 맡긴다',body:`${n}${J(n,이)} 오늘 밤 처음으로 당신 쪽을 돌아보지 않고 앞으로 나섰다. 뒤를 맡긴다는 뜻이었다. 둘이 맞춰 볼 것을 하나 정한다.`,war:true,choices:[
+        {t:'가로막기',d:'서번트가 위험할 때 크게 ↑ · 싸움의 첫 합은 조심스러워진다',auto:true,f:()=>{ d.duo='guard'; return back(`${n}${J(n,은)} 당신과 적 사이에 설 자리를 정했다. 그 자리에서는 먼저 치지 않는다.`); }},
+        {t:'연계',d:'마스터의 마술 · 총공세에 맞춰 ↑ · 보구는 마술에 맞추느라 느려진다',f:()=>{ d.duo='combo'; return back('신호 하나를 정했다. 당신이 손을 들면 그 순간에 맞춰 들어간다. 그 신호를 기다리느라 보구는 한 박자 늦다.'); }},
+        {t:'소원을 묻는다',d:'신뢰 ↑ · 싸움에는 변화 없음 · 서번트가 바라는 결말을 안다',f:()=>{ d.wish=1; w.trust=clamp(w.trust+6); if(S.flags) S.flags.bdWish=h.id; return back(`${n}${J(n,은)} 한참 말이 없다가 성배에 바라는 것을 이야기했다. 거창한 말은 아니었다. 당신은 그 말을 끝까지 들었다.`); }}]}); }
+    if(st===2){ d.m2=w.day;
+      return decide({title:'다시 쓰는 전설',body:`${n}의 전승에는 정해진 끝이 있다. ${n}${J(n,은)} 그 끝을 알고 있고, 이번에도 그렇게 될 거라고 말했다. 당신이 그 말에 대답할 차례다.`,war:true,choices:[
+        {t:'다른 끝을 고른다',d:'한 번 쓰러져도 일어선다 · 변한 보구는 원래대로 돌아간다',f:()=>{ d.leg=1; if(d.np){ d.npOld=d.np; d.np=null; } if(S.flags) S.flags.bdLegend=h.id; return back(`“이번에는 다르게 끝난다.” ${n}${J(n,은)} 웃지 않았다. 대신 오래 쥐고 있던 무언가를 내려놓는 손짓을 했다.`); }},
+        {t:'전승을 존중한다',d:'신뢰 ↑ · 변화 없음',auto:true,f:()=>{ w.trust=clamp(w.trust+4); return back(`당신은 ${n}의 끝을 바꾸자고 하지 않았다. ${n}${J(n,은)} 그게 고맙다고 했다.`); }}]}); }
+    if(st===3){ d.npAsk=w.day; const to=d.g>d.k?'shield':'exec', a=artOf(h).n;
+      const body=to==='shield'?`「${a}」${J(a,은)} 이번 전쟁에서 대부분 누군가를 지키려고 쓰였다. 마력의 결이 그쪽으로 굳어 가고 있다.`:`「${a}」${J(a,은)} 이번 전쟁에서 대부분 숨통을 끊으려고 쓰였다. 마력의 결이 그쪽으로 굳어 가고 있다.`;
+      return decide({title:'보구의 결',body,war:true,choices:[
+        to==='shield'?{t:'방벽으로 굳힌다',d:'보구의 위력 ↓ · 쓸 때마다 서번트 건강 회복',auto:true,f:()=>{ d.np='shield'; return back(`「${a}」의 빛이 둥글게 말렸다. 베는 힘은 줄었고, 감싸는 힘이 남았다.`); }}
+          :{t:'처형으로 굳힌다',d:'보구의 위력 크게 ↑ · 쓸 때마다 신뢰 ↓',auto:true,f:()=>{ d.np='exec'; return back(`「${a}」의 끝이 가늘어졌다. 한 번에 끝내는 데만 맞춰진 형태다. ${n}${J(n,은)} 그 형태를 오래 보지 않았다.`); }},
+        {t:'원래대로 둔다',d:'변화 없음',f:()=>back('결은 그대로 두었다. 보구는 처음 불렀을 때 모양 그대로다.')}]}); }
+  }
+  { const _bN0=nightDecision; nightDecision=function(){ try{ const st=bdDue(); if(st) return bdScene(st); }catch(e){ try{ console.warn('bond',e); }catch(_){} } return _bN0.apply(this,arguments); }; }
+  // na luta: conta o uso do Fantasma Nobre e aplica dupla, NP evoluído e descaso
+  { const _bC0=clash; clash=function(bonus,kind){ try{ const w=W(), b=w.battle, d=bdOf(), e=b&&b.e;
+      if(b&&d&&e){ let x=0;
+        if(!b._bdF){ b._bdF=1;
+          if(d.duo==='guard') x-=3;
+          if(d.neg>=2&&ch(.3)){ x-=8; log(`${hero().name}${J(hero().name,은)} 당신의 지시를 듣지 않고 제멋대로 움직였다.`,'loss'); } }
+        if(d.duo==='guard'&&w.hp<40&&!b._bdG){ b._bdG=1; x+=4; log(`${hero().name}${J(hero().name,이)} 정해 둔 자리로 물러나 공격을 받아 냈다.`,'war'); }
+        if(d.duo==='combo'&&(kind==='magic'||kind==='burst')) x+=3;
+        if(d.duo==='combo'&&kind==='art') x-=3;
+        if(d.neg>=1){ if(kind==='magic') x-=3; else if(kind!=='art') x+=2; }
+        if(kind==='art'&&b._bdR!==b.round){ b._bdR=b.round;
+          const c=b.ctx||{}, guard=!!(c.defend||c.ambush||c.ally!=null)||w.hp<45;
+          if(guard) d.g++; else if((e.hp??100)<=45) d.k++; d.n++;
+          if(d.np==='shield'){ x-=4; const hb=w.hp; w.hp=clamp(w.hp+8); if(w.hp>hb) log('방벽으로 굳은 보구가 서번트의 상처를 덮었다.','war'); }
+          if(d.np==='exec'){ x+=5; w.trust=clamp(w.trust-4); } }
+        bonus=(bonus||0)+x; }
+    }catch(_){} return _bC0.call(this,bonus,kind); }; }
+  // a lenda reescrita: a primeira queda não é o fim
+  { const _bH0=myHeroDown; myHeroDown=function(e){ try{ const w=W(), d=bdOf(), h=hero();
+      if(d&&d.leg&&!d.legUsed&&!(h.sp==='revive'&&!w.usedRevive)){ d.legUsed=w.day; w.hp=10; log(`${h.name}${J(h.name,은)} 전승이 정한 대로 쓰러지지 않았다. 다시 쓴 이야기에서는 여기서 끝나지 않는다.`,'war'); return; } }catch(_){} return _bH0.apply(this,arguments); }; }
+  // manhã: noites em desconfiança viram autonomia e depois recusa; a confiança de volta desfaz devagar
+  { const _bD0=dawnEvent; dawnEvent=function(){ try{ const w=W(), d=bdOf();
+      if(d&&w.heroAlive&&!w.ended){ const h=hero(), n=h.name;
+        if(w.trust<DIST) d.cold++; else d.cold=Math.max(0,d.cold-1);
+        const nn=d.cold>=4?2:d.cold>=2?1:0;
+        if(nn>d.neg){ d.neg=nn; log(nn===1?`${n}${J(n,이)} 당신에게 묻지 않고 밤 순찰 경로를 바꿨다. 이제 싸움에서도 자기 판단대로 움직인다.`:`${n}${J(n,은)} 아침 인사에 대답하지 않았다. 명령을 들을지는 그때그때 정하겠다는 얼굴이었다.`,'loss'); }
+        else if(nn<d.neg&&d.cold===0){ d.neg=Math.max(0,d.neg-1); log(`${n}${J(n,이)} 오랜만에 오늘 할 일을 먼저 물었다.`,'war'); } } }catch(_){} return _bD0.apply(this,arguments); }; }
+  // fim da guerra: o que a dupla virou fica na memória da vida
+  { const _bW0=warOver; warOver=function(){ try{ const w=W(), d=w&&w.bd;
+      if(d&&S.flags){ if(d.np) S.flags.bdNP=d.np; if(d.duo) S.flags.bdDuo=d.duo; if(d.neg>=2) S.flags.bdRefuse=1;
+        if(d.leg&&!w.bdEnd){ w.bdEnd=1; const h=hero(); log(`${h.name}의 이야기는 이번 전쟁에서 전승과 다르게 끝났다. 당신만이 그 끝을 기억한다.`,'war'); } } }catch(_){} return _bW0.apply(this,arguments); }; }
+  function bondView(){ const w=S&&S.war; if(!w||!w.pairs) return null; const d=bdOf();
+    return {g:d.g,k:d.k,n:d.n,duo:d.duo?BD_DUO[d.duo]:null,wish:!!d.wish,np:d.np?BD_NP[d.np]:null,leg:!!d.leg,legUsed:!!d.legUsed,
+      neg:d.neg===2?'명령 거부':d.neg===1?'자율 행동':null,m1:!!d.m1,m2:!!d.m2}; }
+/* V2_1210:BOND:END */
 /* V2_1210:SIM:END */
   function altSeraphHome(){ const A=S.alt; if(A&&A.on&&A.k==='seraph'&&A.home&&S.city&&S.city.n==='SE.RA.PH'){ S.city={n:A.home.n,loc:A.home.loc}; log('캡슐의 서리가 녹았다. 눈을 뜨자 지구의 하늘은 여전히 회색이었다.','notice'); return true; } return false; }
   const MP_API={
@@ -21403,6 +21470,7 @@ decide({title:'기억하는 서번트',body:'꿈에서 '+(h?h.name:'서번트')+
     foe:{view:()=>foeView()},
     veil:{view:()=>S?veilView():null},
     deduce:{view:()=>S?deduceView():null},
+    bond:{view:()=>S?bondView():null},
     duelStart:c=>duelStart(c||{}), duelView:()=>S?duelView():null,
     pw:{ensure:()=>pwEnsure(),weight:x=>pwWeight(x),record:id=>pwRecord(id),hist:()=>pwHist(),events:()=>PW_EVENTS,nextChance:()=>pwNextChance(),nextStep:()=>pwNextStep(),dialogue:(ctx,id)=>pwDialogueTry(ctx,id),dialogues:()=>PW_DIALOGUES,fame:()=>pwFame(),legacy:()=>pwLegacyStore(),legacyChance:()=>pwLegacyChance(),recordLegacy:f=>pwLegacyRecord(f),big:()=>pwBigEnsure(),bigSystems:()=>PW_BIG_SYSTEMS.slice(),debtOpen:()=>pwDebtOpen(),taboo:()=>pwTaboo(),tabooBreak:m=>pwTabooBreak(m),tabooRespect:()=>pwTabooRespect('door'),uniqueFinale:()=>pwUniqueFinale(null),wishTry:(ctx,id)=>pwWishTry(ctx,id),wishCoverage:()=>pwWishCoverage(),wishData:()=>PW_WISH_DATA,okitaSolo:(ctx,f)=>pwOkitaSolo(ctx,f),audit:()=>({orphans:PW_AUDIT_ORPHANS.slice(),connected:PW_AUDIT_CONNECTED.slice(),fame:pwAuditFame()}),ending:(h,k,sh)=>pwServantEnding(typeof h==='string'?H_BY[h]:h,k,sh),endingCoverage:()=>pwEndingCoverage(),endingData:()=>PW_END_BESPOKE}, _: {advanceYear, die} };
 })();
@@ -23534,6 +23602,8 @@ const V2=(()=>{
     let dv=null; try{ dv=Sim.deduce&&Sim.deduce.view(); }catch(e){}
     if(dv&&dv.pairs.length) out.push(`<h3>${E(T('추리판'))}</h3><div class="v2-dc">${dv.pairs.map(p=>`<div class="${p.alive?'':'dead'}"><b>${E(T(p.n))}</b>${p.ok||p.hero?`<em>${E(T(p.hero||''))}</em>`:`<small>${E(T('단서'))} ${p.clues.length}/${p.need}${p.hid?' · '+E(T('싸워야만 단서를 흘린다')):''}</small>`}
       <ul>${p.clues.map(c=>`<li>${E(T(c))}</li>`).join('')}${p.wrong.map(x=>`<li class="no">${E(T(x))} — ${E(T('아니었다'))}</li>`).join('')}</ul></div>`).join('')}</div>`);
+    let bv=null; try{ bv=Sim.bond&&Sim.bond.view(); }catch(e){}
+    if(bv&&(bv.n||bv.duo||bv.np||bv.neg||bv.wish||bv.leg)) out.push(`<h3>${E(T('유대의 길'))}</h3><div class="v2-chips">${bv.duo?`<span>${E(T(bv.duo))}</span>`:''}${bv.np?`<span>${E(T(bv.np))}</span>`:''}${bv.wish?`<span>${E(T('소원을 들었다'))}</span>`:''}${bv.leg?`<span>${E(T('다시 쓴 전설'))}</span>`:''}${bv.neg?`<span class="hurt">${E(T(bv.neg))}</span>`:''}${bv.n?`<span>${E(T('보구 사용'))} ${bv.n} · ${E(T('지키려고'))} ${bv.g} · ${E(T('끝내려고'))} ${bv.k}</span>`:''}</div>`);
     return out.join(''); }
   function sheetTab(S){ const L=lookOf(S), O=(()=>{ try{ return Sim.ORIGINS.find(x=>x.id===S.origin); }catch(e){ return null; } })();
     let arts=[]; try{ arts=Sim.artsView()||[]; }catch(e){}

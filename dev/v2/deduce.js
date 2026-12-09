@@ -47,14 +47,14 @@
     decide({title:'정체를 추리한다',body,war:true,choices:[...L.map(h=>{ const a=!au&&sc(h)===best; if(a) au=true;
         return {t:h.name,d:h.title,auto:a,f:()=>dcPick(p,h)}; }),BACK]}); }
   function dcPick(p,h){ const w=W(), th=H_BY[p.hero];
-    w.queue.push(()=>nightDecision());
+    w.queue.unshift(()=>nightBack());   // volta ao menu da MESMA noite: tira os passos da noite enfileirados pela escolha (antes ia para o fim da fila e a noite passava)
     if(h.id===th.id){ p.dOk=1; revealPair(p,'추리가 맞았다. '); if((p.dc||[]).length>=3&&!p.artKnown) revealArt(p,'이름을 알자 보구도 보였다. ');
       return `${th.name}. 이름이 맞는 순간 흩어진 단서가 한 줄로 이어졌다. 약점과 소원이 보이기 시작했다.`; }
     p.dcX=(p.dcX||[]).concat(h.id); p.dcCd=w.day+2; p.dBad=h.id;
     return `${h.name}라고 결론지었다. 그 전승에 맞춰 대비책을 세웠다.`; }
   // ação da noite
   { const _dA0=classActs; classActs=function(ch_){ const r=_dA0.apply(this,arguments); try{ const w=W();
-      if(w.heroAlive&&!w.final&&!(w.halt>0)&&dcReady().length) ch_.push({t:'정체를 추리한다',d:'모은 단서로 상대 서번트의 진명을 맞춰 본다',chips:[{l:'맞히면 진명 · 약점',c:'up'},{l:'틀리면 첫 합 불리',c:'dn'}],f:()=>dcBoard()});
+      if(w.heroAlive&&!w.final&&!(w.halt>0)&&dcReady().length) ch_.push({t:'정체를 추리한다',d:'모은 단서로 상대 서번트의 진명을 맞춰 본다',chips:[{l:'맞히면 진명 · 약점',c:'up'},{l:'틀리면 첫 합 불리',c:'dn'}],f:()=>{ w.queue.unshift(()=>dcBoard()); }});   // submenu antes dos passos da noite (como master.js); nightBack os tira se o jogador volta
     }catch(e){} return r; }; }
   // na luta: o nome certo abala; o nome errado custa o primeiro golpe
   { const _dC0=clash; clash=function(bonus,kind){ try{ const b=W().battle, e=b&&b.e;

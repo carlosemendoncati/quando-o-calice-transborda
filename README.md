@@ -288,3 +288,32 @@ Teste: `node dev/deduce_test.js 40`. As vidas pares acertam e as ímpares erram 
 - que o quadro não abre antes da hora;
 - que a opção automática é a que bate com mais pistas;
 - os efeitos de acertar e de errar.
+
+## Vínculo que vira poder
+
+Ideia 8 do `IDEIAS_20.md`, em `dev/v2/bond.js`. A dupla Mestre–Servo cresce durante a guerra. Cada ganho com bônus tem um custo no mesmo combate: a evolução troca, não só soma.
+
+- **Primeiro marco (confiança 60+):** cena "등을 맡긴다". Três escolhas:
+  - **Interceptação:** +4 quando o Servo está abaixo de 40 de saúde; −3 no primeiro golpe de cada luta.
+  - **Combo:** +3 junto da magia do Mestre e do ataque total; −3 no Fantasma Nobre.
+  - **Perguntar pelo desejo:** confiança +6, sem efeito no combate. Grava `S.flags.bdWish`.
+- **Fantasma Nobre que muda com o uso:** depois de 3 usos, conta se a maioria foi para proteger (defesa, emboscada, aliado junto ou Servo abaixo de 45) ou para acabar com alguém (inimigo abaixo de 45). A cena oferece o formato dominante ou deixar como está.
+  - **Muralha:** −4 no golpe; cura 8 a cada uso.
+  - **Execução:** +5 no golpe; confiança −4 a cada uso.
+- **Segundo marco (confiança 80+, dia 5+, depois do primeiro):** a lenda pode ser reescrita. O Servo se levanta uma vez com 10 de saúde em vez de cair. Em troca, o Fantasma Nobre que mudou volta ao original. Respeitar a lenda dá confiança +4.
+- **Descaso:** cada manhã em desconfiança (confiança abaixo de 35) soma uma marca.
+  - 2 marcas: **age sozinho** (+2 nos golpes comuns, −3 junto da magia).
+  - 4 marcas: **recusa ordens** (30% de chance de −8 no primeiro golpe de cada luta).
+  - A confiança de volta desfaz devagar. Enquanto durar o descaso, nenhum marco abre.
+- **Fim da guerra:** `S.flags.bdNP`, `bdDuo`, `bdLegend` e `bdRefuse` ficam na vida.
+- **Ficha:** seção "유대의 길" (Caminho do vínculo).
+- **Save antigo ou corrompido:** `w.bd` é refeito do zero.
+
+Teste: `node dev/bond_test.js 40`. As vidas se revezam em quatro perfis: confiança alta, descaso, Fantasma Nobre sempre que possível e automático. O teste confere:
+- os três marcos abrem, na ordem e nunca antes da hora;
+- o Fantasma Nobre oferecido segue o uso dominante;
+- toda cena tem escolha real e uma opção automática;
+- a lenda reescrita salva o Servo e avisa;
+- o descaso chega à autonomia e à recusa;
+- nenhum marco abre durante o descaso;
+- estado velho é refeito e as flags ficam gravadas.
