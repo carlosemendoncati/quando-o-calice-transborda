@@ -628,5 +628,17 @@
   "{0} looks completely different. The Saint Graph reached its final stage.",
   "{0} está completamente diferente. O Saint Graph chegou ao último estágio.",
   "{0}の姿がすっかり変わった。霊基が最終段階まで上がった。"
+ ],
+ [
+  "재산 +{0} · 성배는 당신과 닮은 누군가를 고른다",
+  "Wealth +{0} · the Grail picks someone like you",
+  "Fortuna +{0} · o cálice escolhe alguém parecido com você",
+  "財産 +{0} · 聖杯はあなたに似た誰かを選ぶ"
+ ],
+ [
+  "재산 +{0} · 이번 생에는 전쟁이 없다",
+  "Wealth +{0} · no war in this life",
+  "Fortuna +{0} · não haverá guerra nesta vida",
+  "財産 +{0} · この人生に戦争はない"
  ]
 ]

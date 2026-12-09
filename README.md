@@ -318,3 +318,33 @@ Teste: `node dev/bond_test.js 40`. As vidas se revezam em quatro perfis: confian
 - o descaso chega à autonomia e à recusa;
 - nenhum marco abre durante o descaso;
 - estado velho é refeito e as flags ficam gravadas.
+
+## Preparação longa: catalisador, ritual e guerra anunciada
+
+Ideia 9 do `IDEIAS_20.md`, em `dev/v2/prep.js`. A guerra passa a ser anunciada anos antes, e o caminho até ela tem decisões. Tudo é opcional: a escolha automática é sempre o atalho para lutar logo.
+
+- **Boatos (3, 2 e 1 ano antes):** registros curtos. Quem sabe da guerra ouve falar dela na Associação. Quem não sabe vê sinais soltos (uma revista, um jornal velho).
+  - Dois anos antes, quem sabe da guerra estuda os registros das anteriores. Na primeira noite da guerra, reconhece um rival: inteligência +5 sobre ele.
+  - Um ano antes, quem tem catalisador recebe uma carta que sabe o nome dele.
+- **A oferta pelo catalisador:** cena "촉매를 사겠다는 사람", logo antes do aparecimento dos Selos de Comando, para quem sabe da guerra e tem catalisador. Três escolhas:
+  - **Recusar e guardar (automático):** ele tenta roubar. Teste de mana e conhecimento: se passar, o catalisador fica, mas chama atenção; se falhar, um catalisador some.
+  - **Vender e lutar sem catalisador:** fortuna +14 +8 por catalisador. O cálice escolhe alguém parecido com você, e a confiança começa +6.
+  - **Vender e ficar fora:** fortuna maior e nenhuma guerra neste inverno (`S.flags.soldCat`). A "segunda guerra" do epílogo ainda pode chamar, como em qualquer recusa. Não aparece em Apocrypha.
+- **O ritual:** cena "의식", logo antes de invocar.
+  - **Invocar agora (automático):** sem efeito.
+  - **Sobre a veia de terra:** mana do Servo +14 e exposição +8.
+  - **Com mais sangue:** mana do Servo +22 e saúde −12; pode matar.
+  - **Esperar a lua cheia:** mana do Servo +8 e confiança +6.
+  - Não aparece na invocação por vínculo, no Moon Cell nem com o catalisador da Agência.
+- **Catalisador disputado:** se a carta ou a tentativa de roubo aconteceram e você invoca com catalisador, a exposição começa +6 por nível de calor.
+- **Save antigo ou corrompido:** `S.prep` é refeito. `Sim.prep.view()` mostra o estado.
+- **Balanço:** o bônus do estudo foi reduzido até as vitórias voltarem à faixa anterior (seeds 9000 e 20000, 400 vidas cada).
+
+Teste: `node dev/prep_test.js 40`. Toda vida sabe da guerra e recebe um catalisador um ano antes. Os perfis giram entre recusar, vender e lutar, vender e sair, e o automático. O teste confere:
+- os três estágios de boato e o rival reconhecido;
+- a oferta e o ritual aparecem uma vez só, com escolha real e opção automática;
+- recusar leva a guardar ou perder o catalisador;
+- vender e lutar invoca sem catalisador;
+- vender e sair pula a guerra daquele inverno;
+- o calor do catalisador aparece no primeiro dia;
+- o ritual guarda a escolha, o save velho é refeito e nenhuma noite é pulada.
