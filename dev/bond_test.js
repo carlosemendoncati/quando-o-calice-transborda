@@ -89,5 +89,11 @@ assert.strictEqual(nightGap, 0, 'nenhuma noite pulada');
   w.bd = { duo: 'combo' }; assert.strictEqual(Sim.bond.view().duo, '연계');
   w.bd = { np: 'exec', n: 3, g: 0, k: 3 }; assert.strictEqual(Sim.bond.view().np, '처형의 보구');
   w.bd = { neg: 9 }; assert.strictEqual(Sim.bond.view().neg, '명령 거부', 'neg limitado a 2');
+  // ascensão pela confiança: 60 → 2, 80 → 3, lenda reescrita → 3; nunca volta atrás
+  w.bd = {}; w.trust = 40; assert.strictEqual(Sim.bond.view().asc, 1);
+  w.trust = 65; assert.strictEqual(Sim.bond.view().asc, 2);
+  w.trust = 85; assert.strictEqual(Sim.bond.view().asc, 3);
+  w.bd = { asc: 3 }; w.trust = 10; assert.strictEqual(Sim.bond.view().asc, 3, 'a ascensão não regride');
+  w.bd = { leg: 1 }; w.trust = 50; assert.strictEqual(Sim.bond.view().asc, 3, 'lenda reescrita = último estágio');
 }
 console.log('BOND_TEST_OK');

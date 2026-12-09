@@ -6,6 +6,8 @@
      Regra contra inflação de poder: toda escolha com bônus tem um custo no mesmo combate. */
   function bdOf(){ const w=W(); if(!w) return null; const d=w.bd&&typeof w.bd==='object'?w.bd:(w.bd={});
     d.g=d.g|0; d.k=d.k|0; d.n=d.n|0; d.cold=d.cold|0; d.neg=Math.max(0,Math.min(2,d.neg|0)); return d; }
+  // ascensão: o retrato do seu Servo sobe de estágio com a confiança (60 → 2, 80 ou lenda reescrita → 3) e não volta atrás
+  function bdAsc(){ const w=W(), d=bdOf(); if(!d) return 1; const cur=(w.trust>=80||d.leg)?3:w.trust>=60?2:1; return Math.max(d.asc|0||1,cur); }
   const BD_DUO={guard:'가로막기',combo:'연계'}, BD_NP={shield:'방벽의 보구',exec:'처형의 보구'};
   function bdDue(){ const w=W(), d=bdOf(); if(!d||!w.heroAlive||w.ended||w.final||w.out||S.dead) return 0; if(w.fn&&!w.fn.done) return 0;
     if(!d.np&&!d.npAsk&&d.n>=3&&d.g!==d.k) return 3;
@@ -53,6 +55,7 @@
   // manhã: noites em desconfiança viram autonomia e depois recusa; a confiança de volta desfaz devagar
   { const _bD0=dawnEvent; dawnEvent=function(){ try{ const w=W(), d=bdOf();
       if(d&&w.heroAlive&&!w.ended){ const h=hero(), n=h.name;
+        const asc=bdAsc(); if(asc>(d.asc|0||1)){ d.asc=asc; log(asc===3?`${n}의 모습이 완전히 달라졌다. 영기가 마지막 단계까지 올라섰다.`:`${n}의 모습이 조금 달라졌다. 영기가 한 단계 올라섰다.`,'war'); } else if(!d.asc) d.asc=asc;
         if(w.trust<DIST) d.cold++; else d.cold=Math.max(0,d.cold-1);
         const nn=d.cold>=4?2:d.cold>=2?1:0;
         if(nn>d.neg){ d.neg=nn; log(nn===1?`${n}${J(n,이)} 당신에게 묻지 않고 밤 순찰 경로를 바꿨다. 이제 싸움에서도 자기 판단대로 움직인다.`:`${n}${J(n,은)} 아침 인사에 대답하지 않았다. 명령을 들을지는 그때그때 정하겠다는 얼굴이었다.`,'loss'); }
@@ -62,6 +65,6 @@
       if(d&&S.flags){ if(d.np) S.flags.bdNP=d.np; if(d.duo) S.flags.bdDuo=d.duo; if(d.neg>=2) S.flags.bdRefuse=1;
         if(d.leg&&!w.bdEnd){ w.bdEnd=1; const h=hero(); log(`${h.name}의 이야기는 이번 전쟁에서 전승과 다르게 끝났다. 당신만이 그 끝을 기억한다.`,'war'); } } }catch(_){} return _bW0.apply(this,arguments); }; }
   function bondView(){ const w=S&&S.war; if(!w||!w.pairs) return null; const d=bdOf();
-    return {g:d.g,k:d.k,n:d.n,duo:d.duo?BD_DUO[d.duo]:null,wish:!!d.wish,np:d.np?BD_NP[d.np]:null,leg:!!d.leg,legUsed:!!d.legUsed,
+    return {asc:bdAsc(),g:d.g,k:d.k,n:d.n,duo:d.duo?BD_DUO[d.duo]:null,wish:!!d.wish,np:d.np?BD_NP[d.np]:null,leg:!!d.leg,legUsed:!!d.legUsed,
       neg:d.neg===2?'명령 거부':d.neg===1?'자율 행동':null,m1:!!d.m1,m2:!!d.m2}; }
 /* V2_1210:BOND:END */

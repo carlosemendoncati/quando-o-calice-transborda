@@ -306,6 +306,7 @@ Ideia 8 do `IDEIAS_20.md`, em `dev/v2/bond.js`. A dupla Mestre–Servo cresce du
   - 4 marcas: **recusa ordens** (30% de chance de −8 no primeiro golpe de cada luta).
   - A confiança de volta desfaz devagar. Enquanto durar o descaso, nenhum marco abre.
 - **Fim da guerra:** `S.flags.bdNP`, `bdDuo`, `bdLegend` e `bdRefuse` ficam na vida.
+- **Ascensão no retrato:** o sprite de duelo do seu Servo sobe de estágio com a confiança: Stage 1 de início, Stage 2 com 60 e Stage 3 com 80 ou com a lenda reescrita. Não regride. O registro avisa quando o Saint Graph sobe, e o traje alternativo só aparece no último estágio. O Servo inimigo continua mudando pelo dia da guerra.
 - **Ficha:** seção "유대의 길" (Caminho do vínculo).
 - **Save antigo ou corrompido:** `w.bd` é refeito do zero.
 
