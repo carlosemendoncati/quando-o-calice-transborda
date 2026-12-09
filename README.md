@@ -56,6 +56,19 @@ Ficam desligados no modo compartilhado: a crise do Graal negro e o fantasma de o
 
 A sala abre em tela cheia. À esquerda, um planeta gira até a cidade da guerra e mostra cada par da mesa como um satélite (apagado quando cai). À direita fica a conversa da sala: até 80 mensagens, uma por segundo por jogador, guardadas no servidor. Com a tela fechada, o botão de baixo mostra quantas mensagens novas chegaram.
 
+## A cidade em distritos e a guerra que anda sozinha
+
+Ideias 1 e 2 do `IDEIAS_20.md`. Na guerra, a cidade vira um mapa de 8 distritos: o lugar do Graal no centro, os 5 lugares conhecidos da cidade e 2 distritos genéricos em volta.
+
+- Cada distrito tem leyline (1 a 3), população (1 a 3) e um dono: você, um par ou ninguém. Você começa dono de um distrito, que é a sua base. Cada par começa no seu.
+- **Patrulhar um distrito** é uma ação de noite. Num distrito livre, você crava o campo e ele passa a ser seu. No campo de um par conhecido, você ataca. No de um desconhecido, você descobre o dono. Quem mora nos distritos vizinhos fica mais conhecido.
+- Os distritos que são seus dão mana ao Servo toda manhã (1,2 por ponto de leyline, até 10). Segurar muitos distritos cheios aumenta a exposição.
+- Os pares da IA têm agenda: caçar, defender, se esconder ou perseguir o desejo. As lutas entre eles acontecem num distrito, e quem vence fica com ele. Pares caçadores tomam distritos vizinhos, inclusive os seus que não foram patrulhados. Perder a base expõe o esconderijo.
+- **Jornal da guerra:** toda manhã chega o resumo da noite (explosões, quedas, campos novos). O texto fica mais exato quanto mais você conhece os pares e quanto mais perto do seu território a coisa acontece. Às vezes vem um aviso: algo vai se mover num distrito esta noite. Patrulhar ali pega o par no caminho.
+- **Mapa dos distritos** (botão ao lado do Dossiê, ou tecla M): teia de distritos com leylines, donos, classes, base e aviso, mais o jornal dos últimos dias.
+
+Teste: `node dev/city_test.js 40`.
+
 ## Ficha, laços e duelo
 
 - **Criador de aparência:** depois da cena de origem, o jogador escolhe penteado, cores, roupa e um detalhe. O retrato é desenhado em SVG e não muda atributos. Dá para manter a aparência na vida seguinte.

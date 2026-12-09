@@ -1,0 +1,128 @@
+[
+ [
+  "{0}와 {1}가 맞붙었다고 한다.",
+  "{0} and {1} reportedly clashed.",
+  "Dizem que {0} e {1} se enfrentaram.",
+  "{0}と{1}がぶつかったという。"
+ ],
+ [
+  "{0}가 {1}에서 물러났다는 소문이다.",
+  "Rumor says {0} pulled back from {1}.",
+  "Dizem que {0} recuou de {1}.",
+  "{0}が{1}から退いたという噂だ。"
+ ],
+ [
+  "{0} 쪽 하늘이 한동안 하얗게 빛났다.",
+  "The sky over {0} glowed white for a while.",
+  "O céu sobre {0} brilhou branco por um tempo.",
+  "{0}の方角の空がしばらく白く光った。"
+ ],
+ [
+  "{0} 일대를 돌며 결계 말뚝을 박았다. 이제 이 구역은 당신의 영역이다.",
+  "You walked {0} and drove in bounded-field stakes. The district is now your territory.",
+  "Você percorreu {0} cravando estacas de campo delimitado. O distrito agora é seu território.",
+  "{0}一帯を回り、結界の杭を打った。この区域はもうあなたの領域だ。"
+ ],
+ [
+  "{0}에 쳐진 {1} 조의 결계를 찾아 들어갔다.",
+  "You found the bounded field of the {1} team in {0} and went in.",
+  "Você achou o campo delimitado da equipe {1} em {0} e entrou.",
+  "{0}に張られた{1}組の結界を見つけ、踏み込んだ。"
+ ],
+ [
+  "{0}에서 누군가의 결계를 찾았다. 말뚝의 배치에서 주인의 버릇이 보였다.",
+  "You found someone's bounded field in {0}. The stake layout showed its owner's habits.",
+  "Você achou o campo delimitado de alguém em {0}. A disposição das estacas mostrava os hábitos do dono.",
+  "{0}で誰かの結界を見つけた。杭の配置に主の癖が出ていた。"
+ ],
+ [
+  "{0}에서 서번트 하나가 쓰러졌다.",
+  "A Servant fell in {0}.",
+  "Um Servo caiu em {0}.",
+  "{0}でサーヴァントが一騎倒れた。"
+ ],
+ [
+  "{0}에서 원인 모를 폭발이 있었다.",
+  "An unexplained explosion hit {0}.",
+  "Houve uma explosão sem causa conhecida em {0}.",
+  "{0}で原因不明の爆発があった。"
+ ],
+ [
+  "{0}의 가로등이 한 줄로 꺼졌다.",
+  "A whole row of streetlights went dark in {0}.",
+  "Uma fileira inteira de postes apagou em {0}.",
+  "{0}の街灯が一列ごと消えた。"
+ ],
+ [
+  "{0}의 결계 말뚝을 다시 박았다. 영역은 그대로다.",
+  "You drove the stakes in {0} again. The territory holds.",
+  "Você cravou de novo as estacas em {0}. O território continua seu.",
+  "{0}の結界の杭を打ち直した。領域はそのままだ。"
+ ],
+ [
+  "{0}에 있던 {1}의 기척이 끊겼다.",
+  "The presence of {1} in {0} vanished.",
+  "A presença de {1} em {0} sumiu.",
+  "{0}にいた{1}の気配が途絶えた。"
+ ],
+ [
+  "{0} 조의 영역 · 결계를 친다",
+  "Territory of the {0} team · strike their field",
+  "Território da equipe {0} · atacar o campo",
+  "{0}組の領域・結界を討つ"
+ ],
+ [
+  "{0} · 레이라인 {1} · 인구 {2}",
+  "{0} · Leyline {1} · Population {2}",
+  "{0} · Leyline {1} · População {2}",
+  "{0}・霊脈 {1}・人口 {2}"
+ ],
+ [
+  "「전쟁 신문」 제{0}일 아침",
+  "“War Gazette” · Day {0}, morning",
+  "“Jornal da Guerra” · Dia {0}, manhã",
+  "「戦争新聞」 {0}日目の朝"
+ ],
+ [
+  "당신의 영역 {0}곳에서 레이라인의 마력이 흘러든다. 서번트 마력이 아침마다 오른다.",
+  "Leyline mana flows in from your {0} districts. Your Servant's mana rises every morning.",
+  "A mana das leylines flui dos seus {0} distritos. A mana do Servo sobe toda manhã.",
+  "あなたの領域{0}か所から霊脈の魔力が流れ込む。サーヴァントの魔力が毎朝上がる。"
+ ],
+ [
+  "당신의 영역인 {0}에 다른 조의 결계가 새로 쳐졌다.",
+  "Another team raised a bounded field in {0}, your territory.",
+  "Outra equipe ergueu um campo delimitado em {0}, seu território.",
+  "あなたの領域である{0}に、別の組の結界が新たに張られた。"
+ ],
+ [
+  "동맹 {0} 조의 영역",
+  "Territory of your ally, the {0} team",
+  "Território da aliada, equipe {0}",
+  "同盟{0}組の領域"
+ ],
+ [
+  "쓰러진 것은 {0}였다.",
+  "It was {0} that fell.",
+  "Quem caiu foi {0}.",
+  "倒れたのは{0}だった。"
+ ],
+ [
+  "오늘 밤 {0} 쪽에서 무언가 움직일 것 같다.",
+  "Something will move near {0} tonight.",
+  "Algo vai se mover perto de {0} esta noite.",
+  "今夜、{0}の方で何かが動きそうだ。"
+ ],
+ [
+  "징조대로였다. {0}가 {1} 쪽으로 들어오고 있었다.",
+  "Just as the omen said. {0} was coming into {1}.",
+  "Como o presságio dizia. {0} estava entrando em {1}.",
+  "兆しの通りだった。{0}が{1}の方へ入ってくるところだった。"
+ ],
+ [
+  "제{0}일",
+  "Day {0}",
+  "Dia {0}",
+  "{0}日目"
+ ]
+]

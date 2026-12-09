@@ -268,9 +268,59 @@ const V2=(()=>{
     o.addEventListener('click',end); cfxT=setTimeout(end,D); }
   try{ const f0=duelShow; duelShow=function(d){ try{ return duelShow2(d); }catch(e){ console.error('v2 duel',e); return f0(d); } }; }catch(e){}
 
+  /* ---------- mapa da cidade (ideias 1+2): distritos, donos, leylines e jornal da guerra ---------- */
+  let mapEl=null, mapSel=null, mapHold=false;
+  const CV=()=>{ try{ return Sim.city&&Sim.city.view(); }catch(e){ return null; } };
+  const mapShort=s=>{ s=String(s); const k=s.split(/[,，、·]/)[0].trim(); return k.length>22?k.slice(0,21)+'…':k; };
+  const dots=(n,m)=>'●'.repeat(n)+'○'.repeat(m-n);
+  function mapOwnCol(o){ if(!o) return 'rgba(255,255,255,.08)'; if(o.me) return 'rgba(217,181,106,.95)'; if(o.ally) return 'rgba(120,200,150,.9)'; return o.known?`rgba(${CLS_COL[o.cls]||'200,200,220'},.9)`:'rgba(140,134,160,.7)'; }
+  function mapSvg(v){
+    const E2=[]; v.d.forEach((d,i)=>d.adj.forEach(j=>{ if(j>i) E2.push([i,j]); }));
+    const ln=E2.map(([i,j])=>{ const a=v.d[i], b=v.d[j], c=i===0||j===0, ley=c?(i===0?b.ley:a.ley):0;
+      return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="${c?'ley':'rd'}" style="${c?`stroke-width:${.35+ley*.35}`:''}"/>`; }).join('');
+    const nd=v.d.map((d,i)=>{ const o=d.own, r=5.2+d.ley*1.1, col=mapOwnCol(o), g=o&&o.me?'★':o?(o.known?(CLS_GLYPH[o.cls]||'?'):'?'):d.grail?'杯':'';
+      return `<g class="v2-mn${mapSel===i?' sel':''}${o&&o.me?' me':''}" data-i="${i}" tabindex="0" role="button" aria-label="${E(T(d.n))}">
+        ${v.omen&&v.omen.d===i?`<circle r="${r+4.5}" cx="${d.x}" cy="${d.y}" class="omen"/>`:''}
+        <circle r="${r+2.2}" cx="${d.x}" cy="${d.y}" class="halo" style="opacity:${.15+d.ley*.18}"/>
+        <circle r="${r}" cx="${d.x}" cy="${d.y}" class="core" style="fill:${col}"/>
+        <text x="${d.x}" y="${d.y+1.5}" class="gl">${E(g)}</text>
+        ${d.base?`<text x="${d.x+r-.5}" y="${d.y-r+1}" class="bs">⌂</text>`:''}
+        <text x="${d.x}" y="${d.y+r+4.4}" class="nm">${E(mapShort(T(d.n)))}</text></g>`; }).join('');
+    return `<svg viewBox="-6 -4 112 112" class="v2-msvg" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="v2mg"><stop offset="0" stop-color="rgba(120,140,255,.18)"/><stop offset="1" stop-color="rgba(120,140,255,0)"/></radialGradient></defs><circle cx="50" cy="50" r="52" fill="url(#v2mg)"/><circle cx="50" cy="50" r="44" class="ring"/>${ln}${nd}</svg>`; }
+  function mapCard(v,i){ const d=v.d[i]; if(!d) return ''; const o=d.own;
+    const who=o?(o.me?T('당신의 영역'):o.ally?T('동맹의 영역')+' · '+(o.name||''):o.known?(o.name||clsLabel(o.cls)):T('누군가의 결계')):T('주인 없음');
+    return `<div class="v2-mc"><small>${d.grail?E(T('성배의 자리')):d.base?E(T('본거지')):E(T('구역'))}</small><h3>${E(T(d.n))}</h3>
+      <dl><dt>${E(T('레이라인'))}</dt><dd class="ley">${dots(d.ley,3)}</dd><dt>${E(T('인구'))}</dt><dd>${dots(d.pop,3)}</dd><dt>${E(T('영역의 주인'))}</dt><dd style="color:${mapOwnCol(o)}">${E(who)}</dd>
+      ${o&&o.ag?`<dt>${E(T('움직임'))}</dt><dd>${E(T(o.ag))}</dd>`:''}${o&&o.hp!=null&&!o.me?`<dt>${E(T('상태'))}</dt><dd>${o.hp}%</dd>`:''}</dl>
+      ${v.omen&&v.omen.d===i?`<p class="warn">${E(T('오늘 밤 무언가 움직일 것 같다.'))}</p>`:''}
+      <p class="hint">${E(T(o&&o.me?'밤에 「구역을 순찰한다」로 결계를 다시 다질 수 있다.':o&&!o.ally?'밤에 「구역을 순찰한다」로 이 결계를 캐거나 칠 수 있다.':'밤에 「구역을 순찰한다」로 이곳을 영역으로 삼을 수 있다.'))}</p></div>`; }
+  function mapRender(){ const v=CV(); if(!mapEl) return; const body=mapEl.querySelector('.v2-map-body');
+    if(!v){ body.innerHTML=`<p class="v2-empty">${E(T('전쟁이 시작되면 도시의 구역도가 열린다.'))}</p>`; return; }
+    if(mapSel==null) mapSel=v.base;
+    const mine=v.d.filter(d=>d.own&&d.own.me).length, foes=v.d.filter(d=>d.own&&!d.own.me&&!d.own.ally).length;
+    mapEl.querySelector('.v2-map-t').innerHTML=`<small>${E(T('도시 구역도'))}</small><b>${E(T(v.city))}</b><span>${E(T('제'+v.day+'일'))}</span>`;
+    body.innerHTML=`<div class="v2-mwrap">${mapSvg(v)}<div class="v2-mleg"><span><i style="background:rgba(217,181,106,.95)"></i>${E(T('당신'))}</span><span><i style="background:rgba(120,200,150,.9)"></i>${E(T('동맹'))}</span><span><i style="background:rgba(140,134,160,.7)"></i>${E(T('정체 불명'))}</span><span><i class="o"></i>${E(T('징조'))}</span><span>⌂ ${E(T('본거지'))}</span></div></div>
+      <aside class="v2-mside"><div class="v2-mstat"><div><b>${mine}</b><small>${E(T('내 영역'))}</small></div><div><b>+${Math.round(v.inc)}</b><small>${E(T('아침 마력'))}</small></div><div><b>${foes}</b><small>${E(T('남의 영역'))}</small></div><div><b>${v.exp}</b><small>${E(T('노출'))}</small></div></div>
+      <div class="v2-msel">${mapCard(v,mapSel)}</div>
+      <h4>${E(T('전쟁 신문'))}</h4><div class="v2-news">${v.news.length?v.news.slice().reverse().map(n=>`<article><b>${E(T('제'+n.d+'일'))}</b>${n.l.map(x=>`<p>${E(T(x))}</p>`).join('')}</article>`).join(''):`<p class="v2-empty">${E(T('아직 신문이 없다. 첫 밤이 지나면 온다.'))}</p>`}</div></aside>`; }
+  function mapOpen(){ if(!CV()) return;
+    if(!mapEl){ mapEl=document.createElement('div'); mapEl.className='v2-map'; mapEl.setAttribute('role','dialog'); mapEl.setAttribute('aria-modal','true'); mapEl.setAttribute('aria-label',T('도시 구역도'));
+      mapEl.innerHTML=`<div class="v2-map-in"><header><div class="v2-map-t"></div><button type="button" class="v2-x" data-a="close" aria-label="${E(T('닫기'))}">✕</button></header><div class="v2-map-body"></div></div>`;
+      document.body.appendChild(mapEl);
+      mapEl.addEventListener('click',ev=>{ const a=ev.target.closest('[data-a]'); if(a&&a.dataset.a==='close'){ mapClose(); return; }
+        const n=ev.target.closest('.v2-mn'); if(n){ mapSel=+n.dataset.i; mapRender(); const f=mapEl.querySelector(`.v2-mn[data-i="${mapSel}"]`); if(f) f.focus(); } });
+      mapEl.addEventListener('keydown',ev=>{ if(ev.key==='Escape'){ ev.stopPropagation(); mapClose(); } if((ev.key==='Enter'||ev.key===' ')&&ev.target.closest('.v2-mn')){ ev.preventDefault(); ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true})); } }); }
+    try{ mapHold=Sim.getHold(); Sim.setHold(true); }catch(e){}
+    mapSel=null; mapEl.hidden=false; requestAnimationFrame(()=>mapEl.classList.add('on')); mapRender(); setTimeout(()=>{ const f=mapEl.querySelector('.v2-mn.sel'); if(f) f.focus(); },60); }
+  function mapClose(){ if(!mapEl) return; mapEl.classList.remove('on'); setTimeout(()=>{ if(mapEl&&!mapEl.classList.contains('on')) mapEl.hidden=true; },300); try{ Sim.setHold(!!mapHold); }catch(e){} const b=document.getElementById('v2MapBtn'); if(b&&!b.hidden) b.focus(); }
+  function mapBtnSync(){ const d=document.getElementById('v2DosBtn'); if(!d) return; let b=document.getElementById('v2MapBtn'); const v=CV();
+    if(!b){ b=document.createElement('button'); b.type='button'; b.id='v2MapBtn'; b.className='v2-dosbtn v2-mapbtn'; b.title=T('도시 구역도')+' (M)'; b.onclick=mapOpen; d.parentNode.insertBefore(b,d.nextSibling); }
+    b.hidden=!v; if(v){ const mine=v.d.filter(x=>x.own&&x.own.me).length, sig=mine+'|'+v.day+'|'+(v.omen?1:0); if(b.dataset.sig!==sig){ b.dataset.sig=sig; b.innerHTML=`<span class="v2-mi">⌖</span><span class="v2-dl">${E(T('구역도'))} · ${mine}/8</span>${v.omen?'<i class="v2-mo"></i>':''}`; } } }
+  setInterval(()=>{ try{ if(document.getElementById('game')&&!document.getElementById('game').classList.contains('hidden')) mapBtnSync(); }catch(e){} },1500);
+  document.addEventListener('keydown',ev=>{ if((ev.key==='m'||ev.key==='M')&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){ const t=ev.target; if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)) return; const g=document.getElementById('game'); if(!g||g.classList.contains('hidden')) return; if(mapEl&&!mapEl.hidden) mapClose(); else mapOpen(); } });
   const geo=n=>{ try{ const c=((typeof BCX!=='undefined'&&BCX.CITIES)||[]).find(x=>x.n===n); return c?{lat:c.lat,lon:c.lon}:null; }catch(e){ return null; } };
   let LAND=null; const land=()=>{ if(LAND) return LAND; try{ LAND=((BCX&&BCX.LAND)||[]).map(r=>r.map(v=>v/10)); }catch(e){ LAND=[]; } return LAND; };
-  return {portrait,lookRand,lookOf,people,open:dosOpen,close:dosClose,creator,duel:duelShow2,geo,land,tr:T};
+  return {portrait,lookRand,lookOf,people,open:dosOpen,close:dosClose,creator,duel:duelShow2,geo,land,tr:T,map:mapOpen};
 })();
 window.__v2=V2;   // depuração e testes
 /* V2_1210:UI:END */

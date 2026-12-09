@@ -162,3 +162,50 @@
 .v2-duel .skip{position:absolute;right:16px;bottom:12px;font-size:11px;opacity:.45}
 @media (max-width:720px){.v2d-side{width:100%}.v2d-side.me .v2d-art{left:-14%}.v2d-side.en .v2d-art{right:-14%}.v2d-art{width:80%;height:62%}.v2d-name{top:12%;max-width:60%}.v2d-side.en .v2d-name{top:auto;bottom:16%}.v2d-seal{display:none}}
 @media (prefers-reduced-motion:reduce){.v2-duel *{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* ---- mapa da cidade */
+.v2-mapbtn{position:relative}.v2-mapbtn .v2-mi{font-size:16px;line-height:1;color:#d9b56a}
+.v2-mapbtn .v2-mo{position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#ff5a64;box-shadow:0 0 8px #ff5a64}
+.v2-map{position:fixed;inset:0;z-index:9300;opacity:0;transition:opacity .3s ease;color:#e9e3d3;background:radial-gradient(ellipse at 40% 45%,#16193a,#06070e 72%)}
+.v2-map.on{opacity:1}.v2-map[hidden]{display:none}
+.v2-map-in{position:absolute;inset:0;display:flex;flex-direction:column;max-width:1320px;margin:0 auto;padding:18px 26px}
+.v2-map header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(217,181,106,.2);padding-bottom:12px}
+.v2-map-t{display:flex;align-items:baseline;gap:12px}.v2-map-t small{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#d9b56a}
+.v2-map-t b{font:600 26px/1.1 'Noto Serif KR','Noto Serif',Georgia,serif}.v2-map-t span{color:#a59fb8;font-size:13px}
+.v2-map-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;padding-top:14px}
+.v2-mwrap{position:relative;min-height:0;display:flex;flex-direction:column}
+.v2-msvg{flex:1;min-height:0;width:100%;height:100%}
+.v2-msvg .ring{fill:none;stroke:rgba(217,181,106,.12);stroke-dasharray:1 2;stroke-width:.3}
+.v2-msvg .rd{stroke:rgba(255,255,255,.14);stroke-width:.35}
+.v2-msvg .ley{stroke:rgba(120,150,255,.55);stroke-linecap:round;filter:drop-shadow(0 0 1.2px rgba(120,150,255,.9));stroke-dasharray:2 1.4;animation:v2ley 3s linear infinite}
+@keyframes v2ley{to{stroke-dashoffset:-6.8}}
+.v2-mn{cursor:pointer;outline:none}.v2-mn .halo{fill:rgba(120,150,255,.5)}
+.v2-mn .core{stroke:rgba(255,255,255,.35);stroke-width:.4;transition:transform .2s ease;transform-box:fill-box;transform-origin:center}
+.v2-mn:hover .core,.v2-mn:focus .core{transform:scale(1.08)}
+.v2-mn.sel .core{stroke:#fff;stroke-width:.8}
+.v2-mn.me .core{filter:drop-shadow(0 0 2px rgba(217,181,106,.9))}
+.v2-mn .gl{font-size:4px;font-weight:700;font-family:'Song Myung','Noto Serif JP',serif;text-anchor:middle;dominant-baseline:middle;fill:#120f18;pointer-events:none}
+.v2-mn .bs{font-size:3.6px;fill:#f6e7bf;pointer-events:none}
+.v2-mn .nm{font-size:2.9px;font-weight:600;line-height:1;text-anchor:middle;fill:#e9e3d3;paint-order:stroke;stroke:#07080f;stroke-width:.8px;pointer-events:none}
+.v2-mn .omen{fill:none;stroke:#ff5a64;stroke-width:.5;stroke-dasharray:1.4 1;animation:v2om 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes v2om{50%{transform:scale(1.12);opacity:.5}}
+.v2-mleg{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:12px;color:#a59fb8;padding:6px 0}
+.v2-mleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.v2-mleg i.o{background:none;border:1.5px dashed #ff5a64}
+.v2-mside{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:14px;padding-right:4px}
+.v2-mstat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.v2-mstat div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:9px 6px;text-align:center}
+.v2-mstat b{display:block;font:600 20px/1.1 'Noto Serif KR',Georgia,serif;color:#f1ead8}.v2-mstat small{font-size:10.5px;color:#8d88a6}
+.v2-mc{background:linear-gradient(160deg,rgba(217,181,106,.1),rgba(255,255,255,.02));border:1px solid rgba(217,181,106,.28);border-radius:12px;padding:14px 16px}
+.v2-mc small{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.28em;color:#d9b56a}
+.v2-mc h3{margin:6px 0 10px;font:600 21px/1.2 'Noto Serif KR',Georgia,serif}
+.v2-mc dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:13px}.v2-mc dt{color:#8d88a6}.v2-mc dd{margin:0}
+.v2-mc .ley{color:#8ea4ff;letter-spacing:.15em}
+.v2-mc .warn{margin:10px 0 0;color:#ff8a92;font-size:13px}.v2-mc .hint{margin:10px 0 0;color:#8d88a6;font-size:12px;line-height:1.5}
+.v2-mside h4{margin:4px 0 0;font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#d9b56a}
+.v2-news{display:flex;flex-direction:column;gap:10px}
+.v2-news article{background:#efe6d2;color:#2a2418;border-radius:4px;padding:10px 12px;font:14px/1.5 'Noto Serif KR','Noto Serif',Georgia,serif;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.v2-news article b{display:block;font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.24em;color:#7a2a24;border-bottom:1px solid rgba(0,0,0,.2);padding-bottom:5px;margin-bottom:6px}
+.v2-news p{margin:0 0 4px}
+@media (max-width:900px){.v2-map-in{padding:12px}.v2-map-body{grid-template-columns:1fr;overflow:auto}.v2-mwrap{min-height:62vw}.v2-mside{overflow:visible}}
+@media (prefers-reduced-motion:reduce){.v2-msvg .ley,.v2-mn .omen{animation:none}.v2-map{transition:none}}
