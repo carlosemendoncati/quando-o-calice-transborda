@@ -128,11 +128,13 @@
 .v2d-art{position:absolute;bottom:0;height:92%;width:70%;left:6%}
 .v2d-side.en .v2d-art{left:auto;right:6%}
 .v2d-art img{position:absolute;bottom:0;left:50%;height:100%;max-width:none;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 0 22px rgba(var(--c),.35))}
-.v2d-side.en .v2d-art img{transform:translateX(-50%) scaleX(-1)}
+/* sprites de batalha olham para a esquerda: espelha o lado do jogador para ele encarar o inimigo (como .dfx .side.me no motor) */
+.v2d-side.me .v2d-art img{transform:translateX(-50%) scaleX(-1)}
+.v2d-side.me .v2d-art.cls img{transform:translateX(-50%)}.v2d-side.en .v2d-art.cls img{transform:translateX(-50%) scaleX(-1)}  /* as silhuetas de classe olham para a direita */
 .v2d-art i{position:absolute;left:50%;top:22%;width:44vmin;height:44vmin;transform:translateX(-50%);background:var(--img) center/cover;border-radius:50%;box-shadow:0 0 0 2px rgba(var(--c),.6),0 0 60px rgba(var(--c),.35);-webkit-mask:radial-gradient(circle,#000 62%,transparent 71%);mask:radial-gradient(circle,#000 62%,transparent 71%)}
 .v2d-art img+i,.v2d-art.noimg i{display:none}
 .v2d-art.sil img{filter:brightness(0) drop-shadow(0 0 18px rgba(var(--c),.8))}
-.v2d-art.cls img{filter:brightness(.25) sepia(1) hue-rotate(180deg) saturate(2) drop-shadow(0 0 24px rgba(var(--c),.9));opacity:.9}
+.v2d-art.cls img{filter:saturate(.3) brightness(.7) drop-shadow(0 0 24px rgba(var(--c),.9));opacity:.85}
 .v2d-art.sil i{filter:brightness(0);box-shadow:0 0 0 2px rgba(var(--c),.8),0 0 60px rgba(var(--c),.6)}
 .v2d-name{position:absolute;top:16%;left:7%;display:flex;flex-direction:column;gap:6px;max-width:44%;text-shadow:0 2px 12px rgba(0,0,0,.9)}
 .v2d-side.en .v2d-name{left:auto;right:7%;text-align:right;align-items:flex-end}

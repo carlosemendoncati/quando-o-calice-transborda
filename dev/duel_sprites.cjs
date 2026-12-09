@@ -15,7 +15,7 @@ for(const [c,key] of Object.entries(CLS)){ const u=I[key]; const f=(u.actions&&O
 (async()=>{ const b=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--allow-file-access-from-files']});
   const p=await b.newPage(); fs.writeFileSync(ROOT+'/_c.html','<canvas id=c></canvas>'); await p.goto('file:///'+ROOT+'/_c.html');
   let bytes=0, fail=0;
-  for(const j of jobs){ const rel=path.relative(ROOT,j.src).split(path.sep).join('/');
+  for(const j of jobs){ if(process.env.KEEP&&fs.existsSync(j.dst)) continue; const rel=path.relative(ROOT,j.src).split(path.sep).join('/');
     const data=await p.evaluate(async(src)=>{ const im=new Image(); im.src=src; try{ await im.decode(); }catch(e){ return null; }
       const W=im.naturalWidth,H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); g.drawImage(im,0,0);
       const d=g.getImageData(0,0,W,H).data; let x0=W,y0=H,x1=-1,y1=-1; for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(d[(y*W+x)*4+3]>8){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
