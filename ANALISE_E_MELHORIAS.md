@@ -962,3 +962,28 @@ Scripts alterados ganharam `?v=<hash>` no `index.html` para furar cache.
   - As bandeiras `wishEv` e `wishEnd` registram o desfecho.
   - Quando há um rival da lenda, o efeito `wishduel` abre a cena com o palco de duelo e o título da cena. Títulos longos usam uma fonte menor.
   - `dev/wish_test.js` testa os 148 eventos: 0 falhas.
+
+## Cinemáticas 3D das rotas raras (2026-12-09)
+
+- **`ALTCX1208`:** substitui os banners de 3 s das rotas raras por 13 cenas em canvas. Elas usam uma câmera 3D própria (yaw/pitch, parallax, ordem por profundidade) e a moldura `xfxOpen`/`kgTxt` da Silver Valley.
+- **SE.RA.PH:**
+  - mar de dados e lua em malha de arame;
+  - elevador com parede de vidro e os sprites dos dois Servos;
+  - deleção do perdedor em voxels tirados do próprio sprite;
+  - torre que fica dourada no final.
+- **Lua Crescente:**
+  - telhados de Edo com lanternas e reflexos;
+  - lua com fases reais, que se enche quando a chama do Servo caído chega até ela;
+  - katanas cruzadas e fio vermelho no pacto;
+  - lua de sangue no final.
+- **Apocrypha:**
+  - Trifas ao pôr do sol, com 14 pilares de luz e estandartes de pano simulados;
+  - cena nova para a escolha de facção;
+  - Jardim Suspenso subindo com tremor e cascatas;
+  - estandartes rasgados na ruptura;
+  - Graal transbordando no final.
+- **Peças do Blender (62 KB):** `garden`, `castle` e `grail`.
+- **Motor:**
+  - a vitória do SE.RA.PH envia o Servo derrotado;
+  - a ruptura envia o motivo (`why`);
+  - a escolha de facção dispara `altapo:side`.

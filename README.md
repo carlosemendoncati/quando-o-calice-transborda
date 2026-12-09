@@ -78,3 +78,18 @@ Quando o Graal limpo realiza o desejo do Servo, cada um tem uma cena própria, l
 
 - Textos: `dev/wish_ev/b1.json` a `b5.json`, no formato `{id:{r?, ko:[título, cena, junto, sozinho], en, pt, ja}}`.
 - `node dev/wish_ev/build.cjs` valida (Servo existe, rival existe, 4 idiomas completos, todo Servo coberto), grava `WISH_EV` em coreano no motor e as traduções em `x1208.js`. Depois, troque o `?v=` do `x1208.js` no `index.html`.
+
+### Cinemáticas das rotas raras
+As três rotas raras têm cinemáticas em canvas com câmera 3D, no mesmo formato das cenas da Silver Valley. São 13 cenas:
+
+| Rota | Cenas |
+|---|---|
+| SE.RA.PH | chegada, rodada, vitória e final |
+| Lua Crescente | chegada, lua enchendo, pacto e final |
+| Apocrypha | chegada, escolha de facção, Jardim Suspenso, ruptura e final |
+
+- Código: `dev/altcx/altcx.js`, injetado no motor entre os marcadores `ALTCX1208`.
+- Peças 3D: Jardim Suspenso, Castelo Millennia e Grande Graal, modelados no Blender e renderizados com fundo transparente em `public/assets/fx/alt/`. Para gerar de novo:
+  `"C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python dev/altcx/blender_assets.py -- <pasta>`
+  Depois, converta para WebP com ffmpeg.
+- Com "sem animações" ligado não aparece nada. No modo leve toca só o som.
