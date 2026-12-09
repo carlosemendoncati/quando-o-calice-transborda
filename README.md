@@ -80,11 +80,11 @@ Quando o Graal limpo realiza o desejo do Servo, cada um tem uma cena própria, l
 - `node dev/wish_ev/build.cjs` valida (Servo existe, rival existe, 4 idiomas completos, todo Servo coberto), grava `WISH_EV` em coreano no motor e as traduções em `x1208.js`. Depois, troque o `?v=` do `x1208.js` no `index.html`.
 
 ### Cinemáticas das rotas raras
-As três rotas raras têm cinemáticas em canvas com câmera 3D, no mesmo formato das cenas da Silver Valley. São 13 cenas:
+As três rotas raras têm cinemáticas em canvas com câmera 3D, no mesmo formato das cenas da Silver Valley. São 14 cenas:
 
 | Rota | Cenas |
 |---|---|
-| SE.RA.PH | chegada, rodada, vitória e final |
+| SE.RA.PH | Terra arruinada e cápsula criogênica, chegada, rodada, vitória e final |
 | Lua Crescente | chegada, lua enchendo, pacto e final |
 | Apocrypha | chegada, escolha de facção, Jardim Suspenso, ruptura e final |
 
@@ -93,3 +93,17 @@ As três rotas raras têm cinemáticas em canvas com câmera 3D, no mesmo format
   `"C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python dev/altcx/blender_assets.py -- <pasta>`
   Depois, converta para WebP com ffmpeg.
 - Com "sem animações" ligado não aparece nada. No modo leve toca só o som.
+
+### Enredo do SE.RA.PH
+- **Antes da guerra:** a Terra está sem mana. O mar engoliu as cidades costeiras e o que sobrou vive de apagões. Para entrar na Moon Cell, o mestre deita o corpo numa cápsula de sono criogênico. Quem perde não acorda mais. Ao fim da guerra, a cápsula descongela e o céu continua cinza.
+- **Fase de preparação de cada rodada:** antes de explorar a arena, o mestre tem um encontro no colégio, sorteado entre sete e sem repetir. Os encontros são:
+  - o adversário no corredor;
+  - uma troca de informações;
+  - um derrotado se apagando no terraço;
+  - uma trégua no almoço;
+  - reparos na igreja;
+  - notícias da Terra;
+  - um acordo até a final.
+
+  Cada encontro tem três escolhas. Elas dão informação sobre o adversário, enfraquecem o adversário no duelo, mudam a confiança ou recuperam o Servo.
+- **Código:** os encontros ficam em `dev/altcx/srmeet.js` e as traduções em `dev/altcx/srplot_i18n.json`. Os dois são injetados com os marcadores `SRPLOT1209`.
