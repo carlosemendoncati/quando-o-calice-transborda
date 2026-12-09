@@ -900,7 +900,7 @@ const roomCode = v => String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice
 const ROOM_KINDS = {
   pvp: { core: () => PVP, mode: 'pvp', max: 4000, ops: ['close', 'act'] },
   mp: { core: () => MP, mode: 'mp', max: 8000, ops: ['close', 'act', 'force'], tick: true },
-  mpw: { core: () => MPW, mode: 'mpw', max: 120000, ops: ['close', 'report', 'feed', 'leave', 'force'], tick: true },
+  mpw: { core: () => MPW, mode: 'mpw', max: 120000, ops: ['close', 'report', 'feed', 'leave', 'force', 'chat'], tick: true },
 };
 const roomMode = room => room.mode || 'pvp'; // salas PvP antigas não gravavam mode
 async function roomApi(request, env, url, kind){
@@ -950,6 +950,7 @@ async function roomApi(request, env, url, kind){
     if(op==='report') return C.report(room,id,b.rep||{});
     if(op==='feed') return C.feed(room,id,b);
     if(op==='leave') return C.leave(room,id);
+    if(op==='chat') return C.chat(room,id,b);
     return kind==='mp'?MP.act(room,id,b.action,b.target):PVP.act(room,id,b.action);
   });
   if(u.res.error) return json({ok:false,error:u.res.error},u.status);

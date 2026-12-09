@@ -5,7 +5,7 @@
 //   final  — quem morre ou termina a guerra sai da barreira e passa a assistir.
 (function (root) {
   'use strict';
-  const MAX = 7, SEATS = 7, FEED = 60, WAIT_MS = 60e3, STALE_MS = 5 * 60e3, FIN_DAY = 14;
+  const MAX = 7, SEATS = 7, FEED = 60, CHAT = 80, WAIT_MS = 60e3, STALE_MS = 5 * 60e3, FIN_DAY = 14;
   // ninguém é deixado para trás enquanto joga: só cai da barreira quem passou STALE_MS sem dar sinal (aba fechada, sem rede)
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
@@ -40,7 +40,7 @@
       mode: 'mpw', code, status: 'open', hostId, seed: s,
       city: str(opt.city, 40) || null, warYear: clamp(num(opt.warYear, 0) | 0, 0, 2100) || (1998 + Math.floor(r() * 27)),
       len: [20, 40, 60].includes(opt.len) ? opt.len : 20,
-      players: [mkPlayer(hostId, token, p)], seats: [], gate: null, world: null, pend: [], wk: 0,
+      players: [mkPlayer(hostId, token, p)], seats: [], gate: null, world: null, pend: [], wk: 0, chat: [], ck: 0,
       log: ['Sala criada. Cada Mestre vive a própria vida; a guerra é uma só.'], created: Date.now(), ver: 1,
     };
   }
@@ -205,6 +205,15 @@
     if (p.state !== 'out') { p.state = 'out'; p.out = { day: p.me ? p.me.day : 0, res: 'left', why: 'saiu da sala' }; room.log.push(p.name + ' saiu da sala.'); advance(room); room.ver++; }
     return { ok: true };
   }
+  // conversa da sala: só quem está na sala fala; uma mensagem por segundo por jogador; guarda as últimas CHAT
+  function chat(room, id, b) {
+    const p = room.players.find(x => x.id === id); if (!p) return { error: 'not_in_room' };
+    const t = str(b && b.text, 240).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+    if (!t) return { error: 'empty' };
+    const now = Date.now(); if (p.chatAt && now - p.chatAt < 900) return { error: 'slow_down' };
+    p.chatAt = now; p.seen = now; room.chat = (room.chat || []).concat([{ i: ++room.ck, by: p.id, n: p.name, t, at: now }]).slice(-CHAT);
+    room.ver++; return { ok: true };
+  }
   function forceAdvance(room, id) {
     if (id !== room.hostId) return { error: 'not_host' };
     if (!room.gate) return { error: 'nothing_to_force' };
@@ -229,11 +238,11 @@
         me: p.me ? { hero: p.me.hero, cls: p.me.cls, mname: p.me.mname, phase: p.me.phase, age: p.me.age, hp: p.me.hp, alive: p.me.alive, day: p.me.day, res: p.me.res } : null })),
       seats: room.seats.map(s => ({ id: s.id, kind: s.kind, owner: s.owner, name: s.name, hero: s.hero, cls: s.cls, mname: s.mname, hp: s.hp, alive: s.alive, master: s.master, by: s.by, why: s.why })),
       gate: g ? { at: g.at, day: g.day, since: g.since, done: Object.keys(g.reports), waiting: required(room).filter(p => !g.reports[p.id]).map(p => p.id) } : null,
-      world: room.world, log: room.log.slice(-40),
+      world: room.world, log: room.log.slice(-40), chat: (room.chat || []).slice(-60),
       watch: w ? { id: w.id, feed: w.feed } : null,
     };
   }
-  const api = { MAX, STALE_MS, createRoom, joinRoom, closeRoom, report, feed, leave, forceAdvance, maybeTimeout, view, rng };
+  const api = { MAX, STALE_MS, createRoom, joinRoom, closeRoom, report, feed, leave, forceAdvance, chat, maybeTimeout, view, rng };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.MpwCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

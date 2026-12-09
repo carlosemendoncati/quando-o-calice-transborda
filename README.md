@@ -52,7 +52,18 @@ Sem a API (por exemplo, abrindo `public/` num servidor estático), as salas func
 6. **Noite final:** se mais de um humano chegar vivo, o servidor decide entre eles pela força real de cada um. Só um sai vivo; nunca há dois vencedores.
 7. Quem morre, perde a guerra ou a termina passa a assistir ao registro de qualquer outro Mestre até o fim.
 
-Ficam desligados no modo compartilhado: a crise do Graal negro e o fantasma de outra guerra. Os pares da IA são movidos pelo anfitrião; se ele cair, o primeiro Mestre ainda na guerra assume. Se alguém demorar, o anfitrião pode seguir sem ele depois de 30 s; após 4 min a noite segue sozinha.
+Ficam desligados no modo compartilhado: a crise do Graal negro e o fantasma de outra guerra. Os pares da IA são movidos pelo anfitrião; se ele cair, o primeiro Mestre ainda na guerra assume. Ninguém fica para trás enquanto estiver jogando: a barreira só segue sem um Mestre que passou 5 minutos sem sinal. O anfitrião pode seguir antes, depois de 30 s de espera.
+
+A sala abre em tela cheia. À esquerda, um planeta gira até a cidade da guerra e mostra cada par da mesa como um satélite (apagado quando cai). À direita fica a conversa da sala: até 80 mensagens, uma por segundo por jogador, guardadas no servidor. Com a tela fechada, o botão de baixo mostra quantas mensagens novas chegaram.
+
+## Ficha, laços e duelo
+
+- **Criador de aparência:** depois da cena de origem, o jogador escolhe penteado, cores, roupa e um detalhe. O retrato é desenhado em SVG e não muda atributos. Dá para manter a aparência na vida seguinte.
+- **Dossiê** (botão com o retrato no topo, ou tecla D): ficha com radar de parâmetros, magia aprendida e Servo; mapa de laços com família, amigos, rival, mentor, amores, colegas, Servo e Mestres conhecidos; cartas de relação com afinidade, traços e uma lembrança de cada pessoa.
+- **Duelo:** antes de cada batalha, uma apresentação de 5,6 s com sol vermelho, pincelada, kanji (決闘, 決戦 ou 夜襲), os dois lados e o selo de classe. Clicar pula.
+- **Miyamoto Iori** (Saber, versão de fã de Samurai Remnant) entrou na rota da Lua Crescente, com falas, desejo e cenas com Musashi e Yamato Takeru.
+
+O código desta camada fica em `dev/v2/` e entra no `index.html` com `node dev/v2/build.cjs`, que confere as traduções antes de gravar.
 
 ## Rotas raras de guerra
 
