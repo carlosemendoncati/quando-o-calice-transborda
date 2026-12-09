@@ -5,7 +5,8 @@
 //   final  — quem morre ou termina a guerra sai da barreira e passa a assistir.
 (function (root) {
   'use strict';
-  const MAX = 7, SEATS = 7, FEED = 60, WAIT_MS = 4 * 60e3, FIN_DAY = 14;
+  const MAX = 7, SEATS = 7, FEED = 60, WAIT_MS = 60e3, STALE_MS = 5 * 60e3, FIN_DAY = 14;
+  // ninguém é deixado para trás enquanto joga: só cai da barreira quem passou STALE_MS sem dar sinal (aba fechada, sem rede)
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
   const str = (v, n) => String(v == null ? '' : v).slice(0, n);
@@ -213,7 +214,9 @@
   function maybeTimeout(room, now) {
     const g = room.gate; if (room.status !== 'playing' || !g) return false;
     if (!Object.keys(g.reports).length || now - g.since < WAIT_MS) return false; // ninguém chegou ainda: não há o que forçar
-    room.log.push('Tempo esgotado: a noite seguiu sem quem não respondeu.');
+    const miss = required(room).filter(p => !g.reports[p.id]);
+    if (miss.some(p => now - (p.seen || 0) < STALE_MS)) return false; // alguém ainda está vivendo a própria vida: espera
+    room.log.push(g.at === 'roster' ? 'Sem sinal de ' + miss.map(p => p.name).join(', ') + ' há 5 minutos: a guerra começou sem eles.' : 'Sem sinal de ' + miss.map(p => p.name).join(', ') + ' há 5 minutos: a noite seguiu sem eles.');
     advance(room, true); room.ver++; return true;
   }
   function view(room, id, watch) {
@@ -230,7 +233,7 @@
       watch: w ? { id: w.id, feed: w.feed } : null,
     };
   }
-  const api = { MAX, createRoom, joinRoom, closeRoom, report, feed, leave, forceAdvance, maybeTimeout, view, rng };
+  const api = { MAX, STALE_MS, createRoom, joinRoom, closeRoom, report, feed, leave, forceAdvance, maybeTimeout, view, rng };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.MpwCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

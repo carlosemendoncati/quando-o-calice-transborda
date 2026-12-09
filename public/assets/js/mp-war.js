@@ -89,8 +89,16 @@
     return '';
   }
   function chosenCity() {
+    const sel = $('#mpwCity'); if (sel && sel.value) return sel.value;
+    if (sel && !sel.value) { const L = hasSim() && Sim.mp.cities ? Sim.mp.cities() : []; return L.length ? L[Math.floor(Math.random() * L.length)] : null; }
     try { const c = typeof store !== 'undefined' && typeof K_CITY !== 'undefined' ? store.get(K_CITY) : null; if (c) return c; } catch (e) {}
     const L = hasSim() && Sim.mp.cities ? Sim.mp.cities() : []; return L.length ? L[Math.floor(Math.random() * L.length)] : null;
+  }
+  function cityOpts() {
+    const L = hasSim() && Sim.mp.cities ? Sim.mp.cities() : [];
+    let cur = ''; try { cur = typeof store !== 'undefined' && typeof K_CITY !== 'undefined' ? store.get(K_CITY) || '' : ''; } catch (e) {}
+    const items = L.map(c => ({ c, n: T(c) })).sort((a, b) => a.n.localeCompare(b.n));
+    return '<option value="">Aleatória</option>' + items.map(x => `<option value="${esc(x.c)}"${x.c === cur ? ' selected' : ''}>${esc(x.n)}</option>`).join('');
   }
   const lifeLen = () => { try { return typeof len !== 'undefined' && [20, 40, 60].includes(+len) ? +len : 20; } catch (e) { return 20; } };
 
@@ -190,7 +198,7 @@
     el.innerHTML = `<div class="card"><div class="eyebrow">Guerra Fiel · ${esc(room.code)}</div>
       <h3>${w.at === 'roster' ? 'A mesa da guerra está sendo montada' : 'Dia ' + w.day + ' · noite'}</h3>
       <p class="sub">${w.at === 'roster' ? 'Esperando todos os Mestres chegarem à guerra' : 'Esperando os outros Mestres chegarem à noite'}</p>
-      <ul>${items}</ul><div class="row"><button type="button" class="btn" data-a="open">Abrir sala</button>
+      <ul>${items}</ul><p class="vs-note" style="margin:-6px 0 12px;font-size:12px;opacity:.7">Ninguém fica para trás enquanto estiver jogando. Só sai da guerra quem ficar 5 minutos sem sinal.</p><div class="row"><button type="button" class="btn" data-a="open">Abrir sala</button>
       ${host ? `<button type="button" class="btn" data-a="force"${late ? '' : ' disabled title="Disponível depois de 30 s de espera"'}>Não esperar mais</button>` : ''}</div></div>`;
     el.querySelector('[data-a="open"]').onclick = open;
     const f = el.querySelector('[data-a="force"]'); if (f) f.onclick = () => send('force', {});
@@ -289,7 +297,8 @@
       content.dataset.ready = '1';
       content.innerHTML = `<div class="vs-form">
         <div class="vs-field"><label for="mpwName">Seu nome de Mestre</label><input id="mpwName" value="${esc(UI.savedName())}" placeholder="Mestre" maxlength="24" autocomplete="off"></div>
-        <p class="vs-note">O Servo não se escolhe: ele responde ao chamado no fim da sua vida, como numa partida normal.</p>
+        <div class="vs-field"><label for="mpwCity">Cidade da guerra (vale para a sala inteira)</label><select id="mpwCity">${cityOpts()}</select></div>
+        <p class="vs-note">Quem cria a sala escolhe a cidade. Todos nascem nela, porque a guerra acontece num lugar só. O Servo não se escolhe: ele responde ao chamado no fim da sua vida, como numa partida normal.</p>
         <button type="button" class="btn primary" id="mpwCreate">Criar sala</button>
         <div class="vs-or">ou entre com o código do anfitrião</div>
         <div class="vs-join"><input id="mpwCode" placeholder="CÓDIGO" maxlength="6" autocomplete="off" autocapitalize="characters">
@@ -299,6 +308,8 @@
       $('#mpwCreate').onclick = () => { setBorn(null); send('create', { player: name(), opt: { len: lifeLen(), city: chosenCity() } }); };
       $('#mpwJoin').onclick = () => { setBorn(null); send('join', { code: $('#mpwCode').value.trim().toUpperCase(), player: name() }); };
       $('#mpwCode').onkeydown = e => { if (e.key === 'Enter') $('#mpwJoin').click(); };
+      // os nomes das cidades são traduzidos na tela depois de inseridos: reordena pelo texto visível
+      setTimeout(() => { const sel = $('#mpwCity'); if (!sel) return; const v = sel.value, o = [...sel.options].slice(1).sort((x, y) => x.textContent.localeCompare(y.textContent)); o.forEach(x => sel.appendChild(x)); sel.value = v; }, 400);
     }
     net.start();
     render(net.room, null, true);
