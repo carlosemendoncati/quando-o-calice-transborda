@@ -262,3 +262,30 @@
 .v2-anim .v2-fring{transform-box:view-box;transform-origin:100px 434px;animation:v2Fring 4s ease-in-out infinite}
 @keyframes v2Fring{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.v2-anim .v2-fring{animation:none}}
+
+/* DUEL3D: câmera, palco inclinável, chão em perspectiva, entrada girando em Y */
+.v2-duel{perspective:1100px;overflow:hidden}
+.v2d-cam{position:absolute;inset:0;perspective:1100px;animation:v2dCam 5.6s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes v2dCam{0%{transform:scale(1.12) translateZ(0)}18%{transform:scale(1.02)}100%{transform:scale(1.05) translateY(-1%)}}
+.v2-duel.b3 .v2d-cam{animation:v2dCam 5.6s cubic-bezier(.2,.6,.3,1) forwards,v2dQuake .42s ease}
+@keyframes v2dQuake{20%{translate:-10px 6px;rotate:-.6deg}45%{translate:9px -5px;rotate:.5deg}70%{translate:-5px 3px;rotate:-.2deg}100%{translate:0 0;rotate:0deg}}
+.v2d-stage{--tx:0;--ty:0;position:absolute;inset:0;perspective:1100px;transform:rotateY(calc(var(--tx)*3deg)) rotateX(calc(var(--ty)*-2deg));transition:transform .3s ease-out}
+.v2d-floor{position:absolute;left:50%;bottom:-30vmin;width:84vmin;height:84vmin;margin-left:-42vmin;transform:rotateX(74deg);opacity:0;transition:opacity .8s ease}
+.v2-duel.b1 .v2d-floor{opacity:.55}
+.v2d-floor svg{width:100%;height:100%;animation:v2spin 40s linear infinite;overflow:visible}
+.v2d-floor circle,.v2d-floor path{fill:none;stroke:rgba(239,230,210,.5);stroke-width:.6}.v2d-floor .d{stroke-dasharray:2 4}
+.v2-duel.k-final .v2d-floor circle,.v2-duel.k-final .v2d-floor path{stroke:rgba(232,194,106,.7)}
+.v2-duel.b3 .v2d-floor{opacity:1;filter:drop-shadow(0 0 12px rgba(255,255,255,.6))}
+.v2d-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.v2d-side.me{transform:translateX(-60%) rotateY(55deg)}.v2d-side.en{transform:translateX(60%) rotateY(-55deg)}
+.v2-duel.b1 .v2d-side.me{transform:rotateY(-7deg)}.v2-duel.b2 .v2d-side.en{transform:rotateY(7deg)}
+.v2d-side.me{transform-origin:0 50%}.v2d-side.en{transform-origin:100% 50%}
+.v2d-art{animation:v2dIdle 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.v2d-side.en .v2d-art{animation-delay:-1.6s}
+@keyframes v2dIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.012)}}
+.v2-duel.b3 .v2d-side.me .v2d-art{animation:v2dLungeL .45s ease,v2dIdle 3.2s ease-in-out .45s infinite}
+.v2-duel.b3 .v2d-side.en .v2d-art{animation:v2dLungeR .45s ease,v2dIdle 3.2s ease-in-out .45s infinite}
+@keyframes v2dLungeL{40%{transform:translateX(5vw) translateZ(60px) scale(1.05)}}
+@keyframes v2dLungeR{40%{transform:translateX(-5vw) translateZ(60px) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.v2d-cam,.v2d-floor svg,.v2d-art{animation:none!important}.v2d-stage{transform:none}}
+

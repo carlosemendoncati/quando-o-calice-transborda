@@ -344,6 +344,24 @@ const V2=(()=>{
 
   // ------------------------------------------------------------ duelo em atos (título a pincel · apresentação de cada lado · corte · local e hora)
   function duelCss(){}
+  // DUEL3D: brasas subindo de cada lado, estouro no choque (b3) e inclinação do palco pelo ponteiro
+  function duelFx3d(o,cA,cB){ const red=(()=>{ try{ return matchMedia('(prefers-reduced-motion:reduce)').matches; }catch(e){ return false; } })();
+    const st=o.querySelector('.v2d-stage'); let raf=0, alive=true;
+    const mv=e=>{ const w=innerWidth,h=innerHeight; st.style.setProperty('--tx',((e.clientX/w-.5)*2).toFixed(3)); st.style.setProperty('--ty',((e.clientY/h-.5)*2).toFixed(3)); };
+    if(!red) o.addEventListener('pointermove',mv);
+    const cv=o.querySelector('.v2d-fx'); if(red||!cv||!cv.getContext) return ()=>{};
+    const g=cv.getContext('2d'), dpr=Math.min(2,devicePixelRatio||1), W=innerWidth, H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; g.setTransform(dpr,0,0,dpr,0,0);
+    const P=[], t0=performance.now(); let boom=false;
+    const add=(x,y,vx,vy,c,s,l)=>P.push({x,y,vx,vy,c,s,l:l||1});
+    const frame=now=>{ if(!alive) return; const t=now-t0; g.clearRect(0,0,W,H);
+      if(t>900&&P.length<140&&Math.random()<.7){ const L=Math.random()<.5; add(L?Math.random()*W*.45:W-Math.random()*W*.45,H+6,(Math.random()-.5)*.4,-(.6+Math.random()*1.6),L?cA:cB,.6+Math.random()*1.8); }
+      if(!boom&&o.classList.contains('b3')){ boom=true; for(let k=0;k<110;k++){ const a=Math.random()*6.2832, v=2+Math.random()*9; add(W/2,H/2,Math.cos(a)*v,Math.sin(a)*v*.7,k%2?cA:cB,.8+Math.random()*2.4); } }
+      g.globalCompositeOperation='lighter';
+      for(let i=P.length-1;i>=0;i--){ const p=P[i]; p.x+=p.vx; p.y+=p.vy; p.vx*=.985; p.vy*=.985; p.vx+=Math.sin((p.y+t*.05)*.02)*.03; p.l-=.006; if(p.l<=0||p.y<-10){ P.splice(i,1); continue; }
+        g.fillStyle=`rgba(${p.c},${(.85*p.l).toFixed(3)})`; g.beginPath(); g.arc(p.x,p.y,p.s,0,6.2832); g.fill(); }
+      g.globalCompositeOperation='source-over'; raf=requestAnimationFrame(frame); };
+    raf=requestAnimationFrame(frame);
+    return ()=>{ alive=false; cancelAnimationFrame(raf); o.removeEventListener('pointermove',mv); }; }
   function duelShow2(d){ duelCss(); dsprCss(); const D=5600;
     const o=document.createElement('div'); o.id='cfx'; o.className='v2-duel k-'+(d.k||'atk'); try{ if(['ko','ja','zhs','zht'].includes(LANG)) o.classList.add('vert'); }catch(e){} o.setAttribute('role','status');
     const sp={me:dsprPick(d.me.id), en:d.known?dsprPick(d.eh.id):dsprCls(d.e.cls)}, noArt={me:!sp.me&&!(typeof FACE_I!=='undefined'&&d.me.id in FACE_I), en:d.known&&!sp.en&&!(typeof FACE_I!=='undefined'&&d.eh.id in FACE_I)}; if(noArt.me) sp.me=dsprCls(d.me.cls); if(noArt.en) sp.en=dsprCls(d.e.cls);
@@ -356,18 +374,19 @@ const V2=(()=>{
       <div class="v2d-name"><span class="v2d-seal"><b>${E(CLS_GLYPH[cls]||'?')}</b></span><span class="v2d-cls">${E(cls?clsLabel(cls):'')}</span><strong>${E(name)}</strong>${epi?`<em>${E(epi)}</em>`:''}${master?`<small>${E(T('마스터'))} · ${E(master)}</small>`:''}</div>
       </div>`;
     o.setAttribute('aria-label',tr(d.me.name)+' × '+enName);
-    o.innerHTML=`<div class="v2d-paper"></div><div class="v2d-sun"></div>
+    o.innerHTML=`<div class="v2d-cam"><div class="v2d-stage"><div class="v2d-paper"></div><div class="v2d-floor" aria-hidden="true"><svg viewBox="-100 -100 200 200"><circle r="96"/><circle r="84" class="d"/><circle r="58"/><path d="M0 -96 L83 48 L-83 48Z M0 96 L-83 -48 L83 -48Z"/></svg></div><div class="v2d-sun"></div>
       <svg class="v2d-brush" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 210 C 180 120, 420 260, 620 150 S 900 90, 1030 120" /></svg>
       <div class="v2d-kan" aria-hidden="true">${kan}</div><div class="v2d-title"><b>${E(title)}</b></div>
       ${side('me',d.me,d.me.id,tr(d.me.name),d.me.cls,d.me.title?tr(d.me.title):'',myM,false)}
       ${side('en',d.eh,d.known?d.eh.id:'_',enName,d.e.cls,d.known&&d.eh.title?tr(d.eh.title):T('진명 불명'),enM,!d.known)}
       <div class="v2d-vs" aria-hidden="true">対</div><div class="v2d-cut"></div><div class="v2d-flash"></div>
-      <div class="v2d-foot"><span>${E(at&&at.s?at.s+' · ':'')}${E(tr(`제${d.day}일 ${d.tod||'밤'}`))}</span></div><span class="skip">${E(tr('누르면 넘어감'))}</span>`;
+      <canvas class="v2d-fx" aria-hidden="true"></canvas><div class="v2d-foot"><span>${E(at&&at.s?at.s+' · ':'')}${E(tr(`제${d.day}일 ${d.tod||'밤'}`))}</span></div></div></div><span class="skip">${E(tr('누르면 넘어감'))}</span>`;
     o.querySelectorAll('.v2d-art:not(.sil) i').forEach(i=>{ const im=new Image(); im.onerror=()=>i.parentNode.classList.add('noimg'); im.src=i.style.getPropertyValue('--img').replace(/^url\(|\)$/g,''); });
     document.body.appendChild(o); try{ Sim.setHold(true); }catch(e){}
     try{ Snd.sfx('u_popup',{group:'pop'}); }catch(e){}
     const beats=[[1050,'b1'],[2050,'b2'],[3150,'b3'],[3350,'b4']]; const tm=beats.map(([t,c])=>setTimeout(()=>{ o.classList.add(c); if(c==='b3'){ try{ Snd.sfx('u_popup',{group:'pop'}); }catch(e){} } },t));
-    const end=()=>{ if(o._done) return; o._done=1; tm.forEach(clearTimeout); o.classList.add('out'); setTimeout(()=>cfxEnd(),380); };
+    const fx=duelFx3d(o,col(d.me.cls),col(d.e.cls));
+    const end=()=>{ if(o._done) return; o._done=1; tm.forEach(clearTimeout); fx(); o.classList.add('out'); setTimeout(()=>cfxEnd(),380); };
     o.addEventListener('click',end); cfxT=setTimeout(end,D); }
   try{ const f0=duelShow; duelShow=function(d){ try{ return duelShow2(d); }catch(e){ console.error('v2 duel',e); return f0(d); } }; }catch(e){}
 
