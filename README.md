@@ -348,3 +348,22 @@ Teste: `node dev/prep_test.js 40`. Toda vida sabe da guerra e recebe um catalisa
 - vender e sair pula a guerra daquele inverno;
 - o calor do catalisador aparece no primeiro dia;
 - o ritual guarda a escolha, o save velho é refeito e nenhuma noite é pulada.
+
+## Correções a partir de relatórios de vida (12-09)
+
+Dois relatórios de uma mesma Guerra Fiel (dois jogadores) mostraram falhas no multiplayer e texto coreano vazando na versão em português.
+
+**Guerra Fiel (`MPFIX1209`)**
+- A guerra falsa (Silver Valley) não é mais sorteada no multiplayer. Antes, um jogador podia ir parar em outra cidade.
+- Quem perde a noite decisiva para outro jogador sai da guerra ali. Antes, o jogo seguia sozinho até o dia 21.
+- Quem vence a noite decisiva vê a vitória narrada. A baixa de outro jogador diz de quem era a equipe ("a equipe Berserker do jogador X"), mesmo quando as duas equipes têm a mesma classe.
+- Golpes que chegam na barreira da noite ficam registrados como noite (antes apareciam como "De dia").
+- Os nomes dos outros jogadores aparecem romanizados nas frases traduzidas, sem quebrar a frase.
+
+**Tradução (`TRPW1209`)**
+- O módulo pós-guerra (epílogo, finais de desejo de cada Servo, diálogos, cartas, relíquias, herança) foi coberto em pt, en e ja: cerca de 900 frases e 80 moldes com nome novos em `dev/v2/tr.json` e `dev/v2/tpl.json`.
+- As partículas coreanas escritas como `이(가)` / `은(는)` viraram as funções `이()` / `은()`, que os moldes `{0~이}` reconhecem.
+- A linha "Motivo" do Servo espelho mostrava o código interno (`curiosity`). Agora mostra a palavra.
+- Os chips de veredito (`✓ ✗ ◆ =`) são traduzidos um a um.
+
+Testes: `node dev/mpfix_test.js` (Guerra Fiel) e `node dev/pwtr_test.js` (cobertura do pós-guerra, sem navegador).

@@ -640,5 +640,623 @@
   "Wealth +{0} · no war in this life",
   "Fortuna +{0} · não haverá guerra nesta vida",
   "財産 +{0} · この人生に戦争はない"
+ ],
+ [
+  "{0}에게서 편지가 왔다. 전쟁 이야기는 한 줄도 없었지만, 봉투를 여는 손이 조금 떨렸다.",
+  "A letter arrived from {0}. It said nothing about the war, but your hand trembled a little as you opened it.",
+  "Chegou uma carta de {0}. Não falava nada da guerra, mas sua mão tremeu um pouco ao abrir o envelope.",
+  "{0}から手紙が来た。戦争の話は一行もなかったが、封を切る手が少し震えた。"
+ ],
+ [
+  "{0~이} 위험한 물건을 잠시 맡아 달라고 찾아왔다. 그 겨울의 빚이 아직 끝나지 않은 모양이다.",
+  "{0} came asking you to hold on to something dangerous for a while. The debt from that winter wasn't settled yet.",
+  "{0} veio pedir que você guardasse por um tempo um objeto perigoso. A dívida daquele inverno ainda não tinha acabado.",
+  "{0}が危険な品をしばらく預かってほしいと訪ねてきた。あの冬の借りは、まだ終わっていないらしい。"
+ ],
+ [
+  "{0~과} 걷는 길에서 문득 깨달았다. 이 사람과는 전쟁이 없어도 곁에 있고 싶었다.",
+  "Walking with {0}, it suddenly struck you: you wanted to stay by this person's side even without a war.",
+  "Andando com {0}, você percebeu de repente: queria ficar ao lado dessa pessoa mesmo sem guerra.",
+  "{0}と歩く道で、ふと気づいた。この人とは、戦争がなくてもそばにいたかった。"
+ ],
+ [
+  "{0~과} 앞으로의 생활을 이야기했다. 전쟁의 밤보다 평범한 아침이 더 어려웠다.",
+  "You talked with {0} about the life ahead. Ordinary mornings were harder than nights of war.",
+  "Você conversou com {0} sobre a vida dali para a frente. As manhãs comuns eram mais difíceis que as noites de guerra.",
+  "{0}とこれからの暮らしを話した。戦争の夜より、平凡な朝のほうが難しかった。"
+ ],
+ [
+  "{0~이} 가끔 꿈에서 부르는 이름을 물었다. 전쟁의 진실을 어디까지 말해야 할까.",
+  "{0} asked about the name you sometimes call out in your sleep. How much of the war's truth should you tell?",
+  "{0} perguntou pelo nome que você às vezes chama dormindo. Quanto da verdade da guerra contar?",
+  "{0}が、あなたがときどき寝言で呼ぶ名前のことを訊いた。戦争の真実を、どこまで話すべきだろう。"
+ ],
+ [
+  "{0~과}의 싸움을 떠올리게 하는 물건이 서랍에서 나왔다. 미움만 남은 싸움은 아니었다.",
+  "An object recalling your battle with {0} turned up in a drawer. That fight left more than hatred.",
+  "Na gaveta apareceu um objeto que lembrava a luta contra {0}. Aquela luta não deixou só ódio.",
+  "{0}との戦いを思い出させる品が引き出しから出てきた。憎しみだけが残った戦いではなかった。"
+ ],
+ [
+  "집안 어른들은 가끔 {0}의 이름을 낮춰 말했다. 그 겨울의 마스터, 그리고 그 아이의 피가 당신에게도 흐른다고.",
+  "The family elders sometimes lowered their voices to say {0}'s name. A Master from that winter, and that child's blood flows in you too.",
+  "Os mais velhos da família às vezes baixavam a voz para dizer o nome de {0}. Um Mestre daquele inverno, e o sangue dessa criança corre em você também.",
+  "家の年寄りたちは、ときどき{0}の名を声をひそめて口にした。あの冬のマスター、そしてその子の血があなたにも流れていると。"
+ ],
+ [
+  "어릴 때 들은 이야기 속에는 {0}라는 이름이 있었다. {1}의 겨울을 지나온 마스터라고 했다. 자세한 이야기는 사람마다 달랐다.",
+  "The stories you heard as a child had a name in them: {0}. A Master who lived through the winter in {1}, they said. Everyone told it differently.",
+  "Nas histórias que você ouviu quando criança havia um nome: {0}. Diziam que era um Mestre que atravessou o inverno de {1}. Cada um contava de um jeito.",
+  "幼いころに聞いた話の中に、{0}という名があった。{1}の冬をくぐり抜けたマスターだという。詳しい話は人によって違った。"
+ ],
+ [
+  "{0~이} 조용히 물었다. “네 소원은, 정말 네 거야?” 그 서번트의 소원은 “{1}”.",
+  "{0} asked quietly, “Is your wish really yours?” That Servant's wish was “{1}”.",
+  "{0} perguntou baixinho: “O seu desejo é mesmo seu?” O desejo daquele Servo era “{1}”.",
+  "{0}が静かに訊いた。「おまえの願いは、本当におまえのもの?」そのサーヴァントの願いは「{1}」。"
+ ],
+ [
+  "밤이 깊었다. {0~이} 물었다. “무섭지 않아?” 전쟁의 소리는 멀리서도 가까웠다.",
+  "The night grew deep. {0} asked, “Aren't you scared?” The sounds of war felt close even from far away.",
+  "A noite avançou. {0} perguntou: “Você não está com medo?” Os sons da guerra pareciam perto mesmo de longe.",
+  "夜が更けた。{0}が訊いた。「怖くないの?」戦争の音は、遠くても近かった。"
+ ],
+ [
+  "{0~이} 식탁 위 음식을 오래 보았다. “살아 있을 때는 이런 평범한 맛이 제일 멀었어.”",
+  "{0} stared at the food on the table for a long time. “When I was alive, ordinary flavors like this were the farthest thing from me.”",
+  "{0} ficou muito tempo olhando a comida na mesa. “Quando eu era vivo, um gosto comum assim era o que estava mais longe.”",
+  "{0}は食卓の料理を長いこと見つめた。「生きていたころは、こういう平凡な味がいちばん遠かった」"
+ ],
+ [
+  "{0~이} 말했다. “진명은 무기야. 하지만 이름은, 부르는 사람에 따라 달라져.”",
+  "{0} said, “A True Name is a weapon. But a name changes depending on who calls it.”",
+  "{0} disse: “O Nome Verdadeiro é uma arma. Mas um nome muda conforme quem o chama.”",
+  "{0}が言った。「真名は武器だ。でも名前は、呼ぶ人によって変わる」"
+ ],
+ [
+  "{0~이} 손등의 령주를 보았다. “명령 말고, 약속을 하나 하자.”",
+  "{0} looked at the Command Seals on the back of your hand. “Not an order. Let's make a promise.”",
+  "{0} olhou os Selos de Comando nas costas da sua mão. “Nada de ordem. Vamos fazer uma promessa.”",
+  "{0}が手の甲の令呪を見た。「命令じゃなくて、約束をひとつしよう」"
+ ],
+ [
+  "싸움이 끝난 뒤 {0~이} 무기 손질을 하며 말했다. “아까 네 판단, 나쁘지 않았어.”",
+  "After the fight, {0} said while tending their weapon, “Your call back there wasn't bad.”",
+  "Depois da luta, {0} disse enquanto cuidava da arma: “Aquela sua decisão não foi ruim.”",
+  "戦いのあと、{0}が武器の手入れをしながら言った。「さっきの判断、悪くなかった」"
+ ],
+ [
+  "{0~이} {1}의 불빛을 보았다. “이 도시는 전쟁이 끝나도 계속 살아가겠지.”",
+  "{0} looked at the lights of {1}. “This city will keep on living even after the war.”",
+  "{0} olhou as luzes de {1}. “Esta cidade vai continuar vivendo mesmo depois da guerra.”",
+  "{0}は{1}の灯りを見た。「この街は、戦争が終わっても生き続けるんだろうな」"
+ ],
+ [
+  "{0~이} 낮게 말했다. “서번트는 언젠가 흩어져. 그걸 알고도 곁에 둘 거야?”",
+  "{0} said in a low voice, “A Servant fades someday. Knowing that, will you still keep me by your side?”",
+  "{0} disse em voz baixa: “Um Servo se desfaz um dia. Sabendo disso, vai me manter ao seu lado?”",
+  "{0}が低く言った。「サーヴァントはいつか消える。それを知っても、そばに置く?」"
+ ],
+ [
+  "아침 식탁에서 {0~이} 말했다. “전쟁이 없는 아침은, 생각보다 시끄럽네.” 새소리와 주전자 소리가 겹쳤다.",
+  "At the breakfast table, {0} said, “Mornings without war are noisier than I thought.” Birdsong overlapped with the kettle.",
+  "Na mesa do café, {0} disse: “Manhã sem guerra é mais barulhenta do que eu pensava.” O canto dos pássaros se misturava com a chaleira.",
+  "朝の食卓で{0}が言った。「戦争のない朝って、思ったよりうるさいね」鳥の声とやかんの音が重なった。"
+ ],
+ [
+  "{0~이} 창밖을 보며 물었다. “네 뒤에 오는 사람에게는 무엇을 남길 거야?”",
+  "Looking out the window, {0} asked, “What will you leave for the people who come after you?”",
+  "Olhando pela janela, {0} perguntou: “O que você vai deixar para quem vier depois?”",
+  "{0}が窓の外を見ながら訊いた。「おまえのあとに来る人には、何を残す?」"
+ ],
+ [
+  "({0}의 기질이 말끝에 묻어 있었다.)",
+  "(A trace of {0} colored the end of their words.)",
+  "(Um traço de {0} tingia o fim das palavras.)",
+  "({0}の気質が言葉の端ににじんでいた。)"
+ ],
+ [
+  "일주일마다 한 조가 지워지는 결투장의 기록이 열렸다. 상대는 {0}의 데이터였다.",
+  "The records of the arena, where one team is erased each week, opened. Your opponent was the data of {0}.",
+  "Abriram-se os registros da arena onde uma equipe é apagada a cada semana. O adversário era os dados de {0}.",
+  "一週ごとに一組が消える決闘場の記録が開いた。相手は{0}のデータだった。"
+ ],
+ [
+  "{0}에 한여름 눈이 내렸다. 그 겨울을 겪은 사람들만 그 눈이 차갑지 않다는 것을 알았다.",
+  "Snow fell on {0} in midsummer. Only those who lived through that winter knew the snow wasn't cold.",
+  "Nevou em {0} em pleno verão. Só quem viveu aquele inverno sabia que a neve não era fria.",
+  "{0}に真夏の雪が降った。あの冬を経験した者だけが、その雪が冷たくないと知っていた。"
+ ],
+ [
+  "{0} 사람들 사이에서 “그 겨울의 마스터” 이야기가 돌기 시작했다. 사실과 다른 부분이 많았지만, 이름은 남았다.",
+  "Stories of “the Master from that winter” began going around among the people of {0}. Much of it was wrong, but the name remained.",
+  "Entre o povo de {0}, começou a circular a história do “Mestre daquele inverno”. Muita coisa estava errada, mas o nome ficou.",
+  "{0}の人々のあいだで「あの冬のマスター」の話が広まりはじめた。事実と違う部分も多かったが、名は残った。"
+ ],
+ [
+  "{0~과} 함께 아이를 맞이할 준비를 했다. 전쟁 뒤의 삶에도 미래가 있었다.",
+  "You got ready to welcome a child together with {0}. Life after the war had a future too.",
+  "Você se preparou com {0} para receber uma criança. A vida depois da guerra também tinha futuro.",
+  "{0}と一緒に子どもを迎える準備をした。戦争のあとの人生にも、未来があった。"
+ ],
+ [
+  "{0~이} 태어났다. 작은 손이 당신 손가락을 잡았다.",
+  "{0} was born. A tiny hand gripped your finger.",
+  "{0} nasceu. Uma mãozinha agarrou o seu dedo.",
+  "{0}が生まれた。小さな手が、あなたの指を握った。"
+ ],
+ [
+  "{0~은} 처음에는 낯을 가렸지만, 곧 집의 소리에 익숙해졌다.",
+  "{0} was shy at first, but soon got used to the sounds of the house.",
+  "{0} estranhou no começo, mas logo se acostumou com os sons da casa.",
+  "{0}は最初は人見知りしたが、すぐに家の音に慣れた。"
+ ],
+ [
+  "{0}의 손등에 붉은 흔적이 떠올랐다. 당신의 겨울이 아이에게까지 닿은 것이다.",
+  "A red mark surfaced on the back of {0}'s hand. Your winter had reached your child.",
+  "Uma marca vermelha surgiu nas costas da mão de {0}. O seu inverno tinha chegado até a criança.",
+  "{0}の手の甲に赤い痕が浮かんだ。あなたの冬が、子どもにまで届いたのだ。"
+ ],
+ [
+  "{0~이} 다음 전쟁에 불려 갈지도 모른다는 소식이 왔다. 부모의 겨울이 아이의 겨울이 되려 했다.",
+  "Word came that {0} might be summoned to the next war. The parent's winter was about to become the child's.",
+  "Chegou a notícia de que {0} talvez fosse chamado para a próxima guerra. O inverno dos pais ia virar o inverno do filho.",
+  "{0}が次の戦争に呼ばれるかもしれないという知らせが来た。親の冬が、子の冬になろうとしていた。"
+ ],
+ [
+  "기록자들은 말했다. 당신의 이름이 영좌의 가장자리에 닿았다고. 언젠가 누군가 {0~과} 함께 싸운 마스터를 부를지도 모른다고.",
+  "The chroniclers said your name had reached the edge of the Throne of Heroes. Someday, someone might summon the Master who fought alongside {0}.",
+  "Os cronistas disseram que o seu nome tinha chegado à beira do Trono dos Heróis. Um dia, alguém talvez invoque o Mestre que lutou ao lado de {0}.",
+  "記録者たちは言った。あなたの名が英霊の座の縁に届いたと。いつか誰かが、{0}と共に戦ったマスターを呼ぶかもしれないと。"
+ ],
+ [
+  "{0}의 흔적을 좇던 자들이 거점의 위치를 알아냈다. 결계가 울렸다.",
+  "Those tracking {0}'s trail found your base. The bounded field rang.",
+  "Quem seguia o rastro de {0} descobriu onde fica a sua base. A barreira soou.",
+  "{0}の痕跡を追っていた者たちが、拠点の位置を突き止めた。結界が鳴った。"
+ ],
+ [
+  "{0} {1}의 소원 “{2}”은(는) {3}에서 조용히 이루어졌다.",
+  "{0} {1}'s wish, “{2}”, came true quietly in {3}.",
+  "{0} O desejo de {1}, “{2}”, se realizou em silêncio em {3}.",
+  "{0} {1}の願い「{2}」は、{3}で静かに叶った。"
+ ],
+ [
+  "{0} {1~은} 검게 물들었고, {2}의 빛도 탁해졌다.",
+  "{0} {1} was stained black, and the light of {2} grew murky.",
+  "{0} {1} se tingiu de preto, e a luz de {2} turvou.",
+  "{0} {1}は黒く染まり、{2}の光も濁った。"
+ ],
+ [
+  "{0~은} 이 세계에 남았다. {1~은} 이제 먼 이야기가 아니라 아침 식탁의 화제였다.",
+  "{0} stayed in this world. “{1}” was no longer a distant story, but breakfast-table talk.",
+  "{0} ficou neste mundo. “{1}” não era mais uma história distante, e sim assunto do café da manhã.",
+  "{0}はこの世界に残った。{1}は、もう遠い話ではなく朝の食卓の話題だった。"
+ ],
+ [
+  "{0~은} {1~을} 해방하고 빛이 됐다. {2}의 마지막 모습은 오래 남았다.",
+  "{0} released {1} and became light. That last sight, marked by {2}, stayed for a long time.",
+  "{0} liberou {1} e virou luz. A última imagem, marcada por {2}, ficou por muito tempo.",
+  "{0}は{1}を解放し、光になった。{2}の最後の姿は、長く残った。"
+ ],
+ [
+  "{0~은} {1~을} 해방하고 빛이 됐다. 마지막 모습은 오래 남았다.",
+  "{0} released {1} and became light. That last image stayed for a long time.",
+  "{0} liberou {1} e virou luz. A última imagem ficou por muito tempo.",
+  "{0}は{1}を解放し、光になった。最後の姿は、長く残った。"
+ ],
+ [
+  "{0~은} 쓰러졌다. {1~은} 이루어지지 못했지만, 그 이름은 기록에 남았다.",
+  "{0} fell. “{1}” never came true, but the name remained in the records.",
+  "{0} caiu. “{1}” não se realizou, mas o nome ficou nos registros.",
+  "{0}は倒れた。{1}は叶わなかったが、その名は記録に残った。"
+ ],
+ [
+  "{0~은} 새벽빛 속으로 흩어졌다. {1}의 이야기는 당신만 아는 채로 남았다.",
+  "{0} scattered into the light of dawn. The story of “{1}” remained known only to you.",
+  "{0} se desfez na luz da madrugada. A história de “{1}” ficou conhecida só por você.",
+  "{0}は夜明けの光の中へ散った。{1}の物語は、あなただけが知るまま残った。"
+ ],
+ [
+  "{0}의 소원은 성배를 기다리지 않았다. 당신은 지금, 할 수 있는 만큼 그 소원에 손을 댔다.",
+  "{0}'s wish didn't wait for the Grail. You reached for it now, as far as you could.",
+  "O desejo de {0} não esperou pelo Graal. Você pôs a mão nele agora, até onde deu.",
+  "{0}の願いは聖杯を待たなかった。あなたは今、できる分だけその願いに手を伸ばした。"
+ ],
+ [
+  "{0}. {1~은} 조용히 말했다. “내 소원은, {2}.” 성배가 아니라 당신에게 먼저 말한 것이었다.",
+  "{0}. {1} said quietly, “My wish is {2}.” They told you before telling the Grail.",
+  "{0}. {1} disse baixinho: “O meu desejo é {2}.” Contou primeiro para você, não para o Graal.",
+  "{0}。{1}は静かに言った。「私の願いは、{2}」聖杯より先に、あなたに告げたのだった。"
+ ],
+ [
+  "{0}. {1~은} 조용히 말했다.",
+  "{0}. {1} said quietly.",
+  "{0}. {1} disse baixinho.",
+  "{0}。{1}は静かに言った。"
+ ],
+ [
+  "내 소원은, {0}.",
+  "My wish is {0}.",
+  "O meu desejo é {0}.",
+  "私の願いは、{0}。"
+ ],
+ [
+  "{0}의 소원 — {1}",
+  "{0}'s Wish — {1}",
+  "O desejo de {0} — {1}",
+  "{0}の願い — {1}"
+ ],
+ [
+  "{0}의 성유물이 서랍에서 빛났다. 다음 전쟁의 촉매가 될 수도, 가족의 유산이 될 수도 있었다.",
+  "{0}'s relic glowed in the drawer. It could become the catalyst for the next war, or a family heirloom.",
+  "A relíquia de {0} brilhou na gaveta. Podia virar o catalisador da próxima guerra, ou uma herança de família.",
+  "{0}の聖遺物が引き出しの中で光った。次の戦争の触媒にも、家族の遺産にもなりえた。"
+ ],
+ [
+  "{0}의 결말 「{1}」을(를) 어떻게 기록할 것인가. 기록은 다음 세대가 읽는다.",
+  "How will you record {0}'s ending, “{1}”? The next generation will read it.",
+  "Como registrar o fim de {0}, “{1}”? A próxima geração vai ler.",
+  "{0}の結末「{1}」を、どう記録するか。記録は次の世代が読む。"
+ ],
+ [
+  "꿈에서 {0~이} 말했다. 다음 전쟁에서도 당신을 기억하겠다고. 계약보다 오래가는 인연이었다.",
+  "In a dream, {0} said they would remember you in the next war too. A bond that outlasts a contract.",
+  "Num sonho, {0} disse que vai se lembrar de você na próxima guerra também. Um laço que dura mais que um contrato.",
+  "夢の中で{0}が言った。次の戦争でも、あなたを覚えていると。契約より長く続く縁だった。"
+ ],
+ [
+  "{0}의 글씨로 된 편지가 서랍에서 나왔다. 전쟁 중에 쓴 것인지, 떠나기 전에 쓴 것인지 알 수 없었다.",
+  "A letter in {0}'s handwriting turned up in the drawer. There was no telling whether it was written during the war or just before leaving.",
+  "Uma carta com a letra de {0} apareceu na gaveta. Não dava para saber se foi escrita durante a guerra ou pouco antes de partir.",
+  "{0}の筆跡の手紙が引き出しから出てきた。戦争中に書いたのか、去る前に書いたのかはわからなかった。"
+ ],
+ [
+  "{0}의 소원은 전쟁이 끝나도 남아 있었다. 약속한 사람은 당신이었다.",
+  "{0}'s wish remained even after the war. You were the one who had promised.",
+  "O desejo de {0} continuou depois da guerra. Quem prometeu foi você.",
+  "{0}の願いは、戦争が終わっても残っていた。約束したのはあなただった。"
+ ],
+ [
+  "서랍을 정리하다 발견했다: {0}. 사소해 보였지만, 전부 당신 삶을 만든 것들이었다.",
+  "While tidying a drawer, you found: {0}. They seemed trivial, but every one of them had shaped your life.",
+  "Arrumando a gaveta, você encontrou: {0}. Pareciam coisas pequenas, mas todas fizeram a sua vida.",
+  "引き出しを片づけていて見つけた。{0}。ささいに見えたが、どれもあなたの人生をつくったものだった。"
+ ],
+ [
+  "{0~이} {1} 조와 결판을 내고 싶어 한다.",
+  "{0} wants to settle things with Team {1}.",
+  "{0} quer acertar as contas com a equipe {1}.",
+  "{0}は{1}陣営と決着をつけたがっている。"
+ ],
+ [
+  "{0~은} 아무것도 묻지 않았다. 대신 눈빛이 한층 차가워졌다.",
+  "{0} asked nothing. Instead, their gaze grew colder.",
+  "{0} não perguntou nada. Em vez disso, o olhar esfriou.",
+  "{0}は何も訊かなかった。代わりに、まなざしが一段と冷たくなった。"
+ ],
+ [
+  "{0~은} 잠시 당신 입가를 보다가 어깨를 으쓱했다. “사람이든 아니든, 계약은 계약이다.”",
+  "{0} glanced at your mouth for a moment, then shrugged. “Human or not, a contract is a contract.”",
+  "{0} olhou um instante para a sua boca e deu de ombros. “Humano ou não, contrato é contrato.”",
+  "{0}は少しあなたの口元を見てから、肩をすくめた。「人であろうとなかろうと、契約は契約だ」"
+ ],
+ [
+  "{0~은} 별일 아니라는 듯 웃었다. “영웅의 곁에도 별의별 것들이 다 있었지.”",
+  "{0} laughed as if it were nothing. “Heroes had all sorts of strange things at their side too.”",
+  "{0} riu como se não fosse nada. “Ao lado dos heróis também tinha de tudo.”",
+  "{0}はなんでもないことのように笑った。「英雄のそばにも、いろんなものがいたさ」"
+ ],
+ [
+  "{0~은} 한 걸음 물러섰다. “등은 보이지 않겠다. 그걸로 됐나.”",
+  "{0} stepped back. “I won't turn my back on you. Is that enough?”",
+  "{0} deu um passo para trás. “Não vou te dar as costas. Basta?”",
+  "{0}は一歩下がった。「背は見せない。それでいいか」"
+ ],
+ [
+  "{0~은} 오래 당신을 보았다. “계약은 지킨다. 그 이상은 아직 모르겠다.”",
+  "{0} looked at you for a long time. “I'll honor the contract. Beyond that, I don't know yet.”",
+  "{0} olhou para você por muito tempo. “Vou cumprir o contrato. Além disso, ainda não sei.”",
+  "{0}は長いことあなたを見た。「契約は守る。それ以上は、まだわからない」"
+ ],
+ [
+  "{0~이} 표정을 굳혔다. “그 입으로 내 이름을 부르지 마라.”",
+  "{0}'s face hardened. “Don't call my name with that mouth.”",
+  "O rosto de {0} endureceu. “Não diga o meu nome com essa boca.”",
+  "{0}は表情をこわばらせた。「その口で私の名を呼ぶな」"
+ ],
+ [
+  "{0~은} 무기에서 손을 떼지 않았다. “령주가 아니었다면 이 자리에서 끝냈을 것이다.”",
+  "{0} didn't take their hand off their weapon. “If not for the Command Seals, I'd have ended it right here.”",
+  "{0} não tirou a mão da arma. “Se não fossem os Selos de Comando, eu teria acabado com isso aqui mesmo.”",
+  "{0}は武器から手を離さなかった。「令呪がなければ、この場で終わらせていた」"
+ ],
+ [
+  "밤늦은 성당, 고해소 칸막이 너머에서 {0}의 목소리가 들렸다. “고해하러 오셨나요? 무엇이든 들어 드릴게요.”",
+  "Late at night in the church, {0}'s voice came from behind the confessional screen. “Have you come to confess? I'll listen to anything.”",
+  "Tarde da noite na igreja, a voz de {0} veio de trás da divisória do confessionário. “Veio se confessar? Eu escuto qualquer coisa.”",
+  "夜更けの聖堂、告解室の仕切りの向こうから{0}の声がした。「告解にいらしたのですか?何でもお聞きしますよ」"
+ ],
+ [
+  "제8비적회의 회수관 {0~이} 찾아왔다. “쓰지 않은 성유물 ‘{1}’{~을} 교회에 넘겨 주시죠. 대가로 정보를 드리겠습니다.”",
+  "{0}, a retrieval agent of the Eighth Sacrament, came to visit. “Please hand the unused relic, ‘{1}’, over to the Church. In return, I'll give you information.”",
+  "{0}, agente de recolhimento do Oitavo Sacramento, veio visitar. “Entregue à Igreja a relíquia que não usou, ‘{1}’. Em troca, eu dou informações.”",
+  "第八秘蹟会の回収官{0}が訪ねてきた。「使わない聖遺物『{1}』を教会にお渡しください。見返りに情報を差し上げます」"
+ ],
+ [
+  "제8비적회의 회수관 {0~이} 박물관과 경매장을 돌며 성유물 목록을 대조하고 있었다.",
+  "{0}, a retrieval agent of the Eighth Sacrament, was making the rounds of museums and auction houses, checking relic inventories.",
+  "{0}, agente de recolhimento do Oitavo Sacramento, rodava museus e leilões conferindo listas de relíquias.",
+  "第八秘蹟会の回収官{0}が、博物館や競売場を回って聖遺物の目録を照合していた。"
+ ],
+ [
+  "{0} 조의 마스터, {1~이} 찾아왔다. “기록판 밖의 일곱은 기관이 불렀다. 나도 그중 하나였다. 그들이 이 도시로 무엇을 하려는지 안다.” 손을 잡자는 제안이었다.",
+  "{1}, Master of Team {0}, came to see you. “The seven outside the board were summoned by the Agency. I was one of them. I know what they plan to do with this city.” It was an offer to join hands.",
+  "{1}, Mestre da equipe {0}, veio falar com você. “Os sete de fora do quadro foram chamados pela Agência. Eu era um deles. Sei o que eles querem fazer com esta cidade.” Era uma proposta de aliança.",
+  "{0}陣営のマスター、{1}が訪ねてきた。「記録板の外の七騎は機関が呼んだ。私もそのひとりだった。彼らがこの街で何をするつもりか知っている」手を組もうという申し出だった。"
+ ],
+ [
+  "{0} 조의 마스터, {1~이} 찾아왔다. “기록판 밖의 일곱은 기관이 불렀다. 나도 그중 하나였다. 그들이 이 도시로 무엇을 하려는지 안다.” 싸우지 말자는 제안이었다.",
+  "{1}, Master of Team {0}, came to see you. “The seven outside the board were summoned by the Agency. I was one of them. I know what they plan to do with this city.” It was an offer not to fight.",
+  "{1}, Mestre da equipe {0}, veio falar com você. “Os sete de fora do quadro foram chamados pela Agência. Eu era um deles. Sei o que eles querem fazer com esta cidade.” Era uma proposta de trégua.",
+  "{0}陣営のマスター、{1}が訪ねてきた。「記録板の外の七騎は機関が呼んだ。私もそのひとりだった。彼らがこの街で何をするつもりか知っている」戦うのはやめようという申し出だった。"
+ ],
+ [
+  "남은 것은 당신과 동맹 {0}뿐이다. {0}의 소원은 ‘{1}’. 약속은 여기까지였다.",
+  "Only you and your ally {0} remain. {0}'s wish is ‘{1}’. The promise ended here.",
+  "Só restam você e o aliado {0}. O desejo de {0} é ‘{1}’. A promessa acabava aqui.",
+  "残ったのは、あなたと同盟者{0}だけだ。{0}の願いは『{1}』。約束はここまでだった。"
+ ],
+ [
+  "「{0}」{~은} 이번 전쟁에서 대부분 누군가를 지키려고 쓰였다. 마력의 결이 그쪽으로 굳어 가고 있다.",
+  "“{0}” was mostly used to protect someone in this war. The grain of its mana is setting in that direction.",
+  "“{0}” foi usado nesta guerra quase sempre para proteger alguém. O veio de mana está se firmando nessa direção.",
+  "「{0}」は今回の戦争で、ほとんど誰かを守るために使われた。魔力の流れがそちらへ固まりつつある。"
+ ],
+ [
+  "「{0}」{~은} 이번 전쟁에서 대부분 숨통을 끊으려고 쓰였다. 마력의 결이 그쪽으로 굳어 가고 있다.",
+  "“{0}” was mostly used to finish someone off in this war. The grain of its mana is setting in that direction.",
+  "“{0}” foi usado nesta guerra quase sempre para dar o golpe final. O veio de mana está se firmando nessa direção.",
+  "「{0}」は今回の戦争で、ほとんど息の根を止めるために使われた。魔力の流れがそちらへ固まりつつある。"
+ ],
+ [
+  "{0}의 소원 “{1}”은(는) {2}에서 조용히 이루어졌다.",
+  "{0}'s wish, “{1}”, came true quietly in {2}.",
+  "O desejo de {0}, “{1}”, se realizou em silêncio em {2}.",
+  "{0}の願い「{1}」は、{2}で静かに叶った。"
+ ],
+ [
+  "{0~은} 검게 물들었고, {1}의 빛도 탁해졌다.",
+  "{0} was stained black, and the light of {1} grew murky.",
+  "{0} se tingiu de preto, e a luz de {1} turvou.",
+  "{0}は黒く染まり、{1}の光も濁った。"
+ ],
+ [
+  "{0~은} 오래 당신을 보았다.",
+  "{0} looked at you for a long time.",
+  "{0} olhou para você por muito tempo.",
+  "{0}は長いことあなたを見た。"
+ ],
+ [
+  "{0~이} 낮게 말했다.",
+  "{0} said in a low voice.",
+  "{0} disse em voz baixa.",
+  "{0}が低く言った。"
+ ],
+ [
+  "{0~이} 창밖을 보며 물었다.",
+  "Looking out the window, {0} asked.",
+  "Olhando pela janela, {0} perguntou.",
+  "{0}が窓の外を見ながら訊いた。"
+ ],
+ [
+  "{0~이} 말했다.",
+  "{0} said.",
+  "{0} disse.",
+  "{0}が言った。"
+ ],
+ [
+  "{0~이} 식탁 위 음식을 오래 보았다.",
+  "{0} stared at the food on the table for a long time.",
+  "{0} ficou muito tempo olhando a comida na mesa.",
+  "{0}は食卓の料理を長いこと見つめた。"
+ ],
+ [
+  "제8비적회의 회수관 {0~이} 찾아왔다.",
+  "{0}, a retrieval agent of the Eighth Sacrament, came to visit.",
+  "{0}, agente de recolhimento do Oitavo Sacramento, veio visitar.",
+  "第八秘蹟会の回収官{0}が訪ねてきた。"
+ ],
+ [
+  "쓰지 않은 성유물 ‘{0}’{~을} 교회에 넘겨 주시죠. 대가로 정보를 드리겠습니다.",
+  "Please hand the unused relic, ‘{0}’, over to the Church. In return, I'll give you information.",
+  "Entregue à Igreja a relíquia que não usou, ‘{0}’. Em troca, eu dou informações.",
+  "使わない聖遺物『{0}』を教会にお渡しください。見返りに情報を差し上げます。"
+ ],
+ [
+  "{0} 조의 마스터, {1~이} 찾아왔다.",
+  "{1}, Master of Team {0}, came to see you.",
+  "{1}, Mestre da equipe {0}, veio falar com você.",
+  "{0}陣営のマスター、{1}が訪ねてきた。"
+ ],
+ [
+  "{0~은} 별일 아니라는 듯 웃었다.",
+  "{0} laughed as if it were nothing.",
+  "{0} riu como se não fosse nada.",
+  "{0}はなんでもないことのように笑った。"
+ ],
+ [
+  "{0~은} 무기에서 손을 떼지 않았다.",
+  "{0} didn't take their hand off their weapon.",
+  "{0} não tirou a mão da arma.",
+  "{0}は武器から手を離さなかった。"
+ ],
+ [
+  "{0~은} 한 걸음 물러섰다.",
+  "{0} stepped back.",
+  "{0} deu um passo para trás.",
+  "{0}は一歩下がった。"
+ ],
+ [
+  "{0~은} 잠시 당신 입가를 보다가 어깨를 으쓱했다.",
+  "{0} glanced at your mouth for a moment, then shrugged.",
+  "{0} olhou um instante para a sua boca e deu de ombros.",
+  "{0}は少しあなたの口元を見てから、肩をすくめた。"
+ ],
+ [
+  "{0~이} 표정을 굳혔다.",
+  "{0}'s face hardened.",
+  "O rosto de {0} endureceu.",
+  "{0}は表情をこわばらせた。"
+ ],
+ [
+  "{0~이} {1}의 불빛을 보았다.",
+  "{0} looked at the lights of {1}.",
+  "{0} olhou as luzes de {1}.",
+  "{0}は{1}の灯りを見た。"
+ ],
+ [
+  "밤이 깊었다. {0~이} 물었다.",
+  "The night grew deep. {0} asked.",
+  "A noite avançou. {0} perguntou.",
+  "夜が更けた。{0}が訊いた。"
+ ],
+ [
+  "{0~이} 손등의 령주를 보았다.",
+  "{0} looked at the Command Seals on the back of your hand.",
+  "{0} olhou os Selos de Comando nas costas da sua mão.",
+  "{0}が手の甲の令呪を見た。"
+ ],
+ [
+  "{0~이} 조용히 물었다.",
+  "{0} asked quietly.",
+  "{0} perguntou baixinho.",
+  "{0}が静かに訊いた。"
+ ],
+ [
+  "싸움이 끝난 뒤 {0~이} 무기 손질을 하며 말했다.",
+  "After the fight, {0} said while tending their weapon.",
+  "Depois da luta, {0} disse enquanto cuidava da arma.",
+  "戦いのあと、{0}が武器の手入れをしながら言った。"
+ ],
+ [
+  "아침 식탁에서 {0~이} 말했다.",
+  "At the breakfast table, {0} said.",
+  "Na mesa do café, {0} disse.",
+  "朝の食卓で{0}が言った。"
+ ],
+ [
+  "밤늦은 성당, 고해소 칸막이 너머에서 {0}의 목소리가 들렸다.",
+  "Late at night in the church, {0}'s voice came from behind the confessional screen.",
+  "Tarde da noite na igreja, a voz de {0} veio de trás da divisória do confessionário.",
+  "夜更けの聖堂、告解室の仕切りの向こうから{0}の声がした。"
+ ],
+ [
+  "그 서번트의 소원은 “{0}”.",
+  "That Servant's wish was “{0}”.",
+  "O desejo daquele Servo era “{0}”.",
+  "そのサーヴァントの願いは「{0}」。"
+ ],
+ [
+  "{0}의 싸움을 연구했다는 젊은 마술사가 찾아왔다. 당신에게 배우고 싶다고 했다.",
+  "A young mage who had studied {0}'s battles came to see you. They wanted to learn from you.",
+  "Um jovem mago que estudou as lutas de {0} veio te procurar. Queria aprender com você.",
+  "{0}の戦いを研究したという若い魔術師が訪ねてきた。あなたに学びたいという。"
+ ],
+ [
+  "{0}의 이름이 꿈에 나왔다. 그 적의는 전쟁이 끝나도 사라지지 않은 것 같다.",
+  "{0}'s name came up in a dream. That hostility doesn't seem to have ended with the war.",
+  "O nome de {0} apareceu num sonho. Aquela hostilidade não parece ter acabado com a guerra.",
+  "{0}の名が夢に出てきた。その敵意は、戦争が終わっても消えていないようだ。"
+ ],
+ [
+  "성당교회 신부가 보관함 하나를 맡겼다. “교회가 갖고 있으면 안 되는 물건이라서요. 당분간만.” 안에는 ‘{0}’{~이} 들어 있었다.",
+  "A priest of the Holy Church left a storage box with you. “It's something the Church shouldn't be holding. Just for a while.” Inside was ‘{0}’.",
+  "Um padre da Igreja Sagrada deixou uma caixa com você. “É algo que a Igreja não deveria guardar. Só por um tempo.” Dentro havia ‘{0}’.",
+  "聖堂教会の神父が保管箱をひとつ預けていった。「教会が持っていてはいけない品でして。しばらくの間だけ」中には『{0}』が入っていた。"
+ ],
+ [
+  "안에는 ‘{0}’{~이} 들어 있었다.",
+  "Inside was ‘{0}’.",
+  "Dentro havia ‘{0}’.",
+  "中には『{0}』が入っていた。"
+ ],
+ [
+  "추리가 맞았다. {0}",
+  "Your deduction was right. {0}",
+  "A dedução estava certa. {0}",
+  "推理は当たっていた。{0}"
+ ],
+ [
+  "{0}의 거울",
+  "{0}'s Mirror",
+  "O espelho de {0}",
+  "{0}の鏡"
+ ],
+ [
+  "금기의 전쟁 — {0}",
+  "The Forbidden War — {0}",
+  "A guerra proibida — {0}",
+  "禁忌の戦争 — {0}"
+ ],
+ [
+  "{0}만이 당신을 기억한다. 세상은 잊었지만, 그 한 사람의 기억 속에서 당신은 아직 살아 있다.",
+  "Only {0} remembers you. The world has forgotten, but in that one memory you are still alive.",
+  "Só {0} se lembra de você. O mundo esqueceu, mas na memória dessa única pessoa você ainda está vivo.",
+  "{0}だけがあなたを覚えている。世界は忘れたが、そのひとりの記憶の中で、あなたはまだ生きている。"
+ ],
+ [
+  "거울 서번트가 흩어지자 근원의 문이 다시 열렸다. 이번에는 소원을 비는 자리가 아니다. 당신이 누구인지를 고르는 자리다. 동기: {0}.",
+  "When the mirror Servant scattered, the door to the Root opened again. This time it is not a place to make a wish. It is a place to choose who you are. Motive: {0}.",
+  "Quando o Servo espelho se desfez, a porta da Raiz se abriu de novo. Desta vez não é lugar de fazer desejo. É lugar de escolher quem você é. Motivo: {0}.",
+  "鏡のサーヴァントが散ると、根源の扉がふたたび開いた。今度は願いを告げる場所ではない。あなたが誰なのかを選ぶ場所だ。動機:{0}。"
+ ],
+ [
+  "검은 것은 끝내 따라오지 않았다. {0~은} 사람으로 늙어, 사람으로 떠났다.",
+  "The black thing never followed. {0} grew old as a person, and left as a person.",
+  "A coisa negra nunca veio atrás. {0} envelheceu como gente e partiu como gente.",
+  "黒いものは、ついに追ってこなかった。{0}は人として老い、人として去った。"
+ ],
+ [
+  "{0~이} 무기를 들었다. 오래 들고 있었다. 그 손이 떨렸다. 그리고 내려놓았다.",
+  "{0} raised a weapon. Held it a long time. The hand shook. Then it was lowered.",
+  "{0} ergueu a arma. Segurou por muito tempo. A mão tremeu. Depois baixou.",
+  "{0}は武器を手にした。長いこと持っていた。その手が震えた。そして、下ろした。"
+ ],
+ [
+  "{0~은} 그 약속을 종이에 적게 했다. 당신의 필체로. 그리고 그 종이를 품에 넣었다.",
+  "{0} had you write that promise on paper. In your handwriting. Then tucked the paper close.",
+  "{0} pediu que você escrevesse aquela promessa num papel. Com a sua letra. Depois guardou o papel junto ao peito.",
+  "{0}はその約束を紙に書かせた。あなたの筆跡で。そして、その紙を懐にしまった。"
+ ],
+ [
+  "{0~이} 매장기관 담당자에게 긴 편지를 썼다. 당신에 대해, 이 집의 규칙에 대해. 마지막 줄은 보여 주지 않았다.",
+  "{0} wrote a long letter to the Burial Agency's handler. About you, and about the rules of this house. The last line was never shown to you.",
+  "{0} escreveu uma longa carta ao responsável da Agência de Sepultamento. Sobre você, e sobre as regras desta casa. A última linha não te mostrou.",
+  "{0}は埋葬機関の担当者に長い手紙を書いた。あなたのこと、この家の決まりのこと。最後の一行は見せてくれなかった。"
+ ],
+ [
+  "{0~은} 냉장고의 규칙 종이를 떼어 당신 손에 쥐여 주었다. 이제 이건 당신 혼자 지키는 거라고.",
+  "{0} took the rules sheet off the fridge and pressed it into your hand. From now on, you keep these alone.",
+  "{0} tirou a folha de regras da geladeira e pôs na sua mão. Daqui em diante, quem cumpre é só você.",
+  "{0}は冷蔵庫の決まりの紙をはがし、あなたの手に握らせた。これからは、あなたひとりで守るのだと。"
+ ],
+ [
+  "{0~이} 웃었다. 그 겨울 처음 웃던 얼굴과 같았다. 그거면 됐다는 얼굴이었다.",
+  "{0} smiled. The same face as that first smile, that winter. A face that said it was enough.",
+  "{0} sorriu. O mesmo rosto do primeiro sorriso daquele inverno. Um rosto que dizia que bastava.",
+  "{0}は笑った。あの冬、はじめて笑った顔と同じだった。それでいい、という顔だった。"
+ ],
+ [
+  "{0}의 손은 늙었고, 당신의 손은 그 겨울 그대로였다. 둘은 오래 그렇게 있었다.",
+  "{0}'s hands had grown old; yours were just as they were that winter. The two of you stayed like that for a long time.",
+  "As mãos de {0} envelheceram; as suas continuavam como naquele inverno. Vocês ficaram assim por muito tempo.",
+  "{0}の手は老い、あなたの手はあの冬のままだった。二人は長いこと、そうしていた。"
+ ],
+ [
+  "{0~이} 이제 계단을 오르기 힘들어했다. 어느 밤, {0~이} 당신을 불러 앉혔다. 자기가 없으면 누가 당신을 막느냐고.",
+  "{0} now struggled with the stairs. One night, {0} called you over to sit. Without them, who would stop you?",
+  "{0} agora tinha dificuldade para subir a escada. Uma noite, {0} te chamou para sentar. Sem ele, quem ia te deter?",
+  "{0}はもう階段を上るのがつらそうだった。ある夜、{0}はあなたを呼んで座らせた。自分がいなければ、誰があなたを止めるのかと。"
  ]
 ]

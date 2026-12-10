@@ -2215,7 +2215,7 @@ setInterval(()=>{if(document.hidden)return;try{if(D.tick)D.tick();}catch(e){}D.s
  if(L==='es') document.write('<script src="assets/i18n/es.js?v=4ebf33dc"><\/script>');
  if(window.__ESV) document.write('<script src="assets/i18n/esp.js?v=3db35245"><\/script>');
  if(L==='pt') document.write('<script src="assets/i18n/pt.js?v=09929fea"><\/script>');
- if(L!=='ko') document.write('<script src="assets/i18n/x1208.js?v=82ce3120"><\/script>');   /* ALTW1208 */
+ if(L!=='ko') document.write('<script src="assets/i18n/x1208.js?v=46678a8c"><\/script>');   /* ALTW1208 */
  document.querySelector('#ldTxt span').textContent={ko:'성배에 마력이 차오른다',en:'Mana is filling the Grail',ru:'Грааль наполняется маной',es:'El maná está llenando el Grial',pt:'A mana está enchendo o Graal',ja:'聖杯に魔力が満ちていく',zhs:'魔力正在注满圣杯',zht:'魔力正在注滿聖杯'}[L];})();
 /* ===== 로딩 화면 (11-13): 하늘에서 금빛 줄기가 졸졸 떨어져 성배를 채우고, 넘쳐 쏟아진 뒤 성배와 검은 배경이 픽셀로 흩어진다 =====
    게임 HTML 맨 앞(<body> 바로 뒤)에 들어가 가장 먼저 그려진다. 문서가 다 불러와지고 로비 배경까지 그려지면 끝난다. */
@@ -7840,7 +7840,8 @@ const Sim = (() => {
   const FK_CITY='실버 밸리';
   const fkOn=()=>!!(S&&S.fake&&S.fake.on);
   const fkSV=()=>!!(S&&S.city&&S.city.n===FK_CITY);
-  function fkRoll(){ if(S.fake) return; const sc=S.scn||{}, f=typeof globalThis!=='undefined'?globalThis.__FORCE_FAKE:undefined, sv=fkSV(); let on;
+  function fkRoll(){ if(S.fake) return; if(MPX.on||S.mpw){ S.fake={on:0,home:S.city.n}; return; }   /* MPFIX1209: nada de Silver Valley na Guerra Fiel */
+    const sc=S.scn||{}, f=typeof globalThis!=='undefined'?globalThis.__FORCE_FAKE:undefined, sv=fkSV(); let on;
     if(f!==undefined) on=!!f;
     else if(sv){ const m=sc.fake||'nat', al=['black','beast'].filter(k=>sc[k]==='always').length, r=hrand('fakeRoll');
       on=m==='off'?false:m==='always'?r<1/(al+1):al?false:r<.5; }
@@ -16424,19 +16425,19 @@ const Sim = (() => {
       {t:'답장을 쓴다',auto:true,f:()=>{a.bond=clamp(a.bond+8);P.mem.allyLetter=1;add({bond:3});return '답장은 길어졌다. 지운 문장이 보낸 문장보다 많았다.';}},
       {t:'직접 찾아간다',f:()=>{a.bond=clamp(a.bond+14);a.stage=Math.max(a.stage||0,1);P.mem.allyLetter=1;add({bond:5,wealth:-4});return '두 사람은 전쟁 이야기를 하지 않고도 오래 앉아 있을 수 있었다.';}},
       {t:'읽지 않고 둔다',f:()=>{a.bond=clamp(a.bond-10);return '편지는 서랍 속에서 계절을 두 번 넘겼다.';}}]});}},
-    {id:'pw_ally_debt',w:2.6,c:()=>{const a=pwAlly();return a&&a.bond>=55&&pwEnsure().mem.allyLetter;},f:()=>{const a=pwAlly(),P=pwEnsure();decide({title:'동맹의 부탁',body:`${a.name}이(가) 위험한 물건을 잠시 맡아 달라고 찾아왔다. 그 겨울의 빚이 아직 끝나지 않은 모양이다.`,choices:[
+    {id:'pw_ally_debt',w:2.6,c:()=>{const a=pwAlly();return a&&a.bond>=55&&pwEnsure().mem.allyLetter;},f:()=>{const a=pwAlly(),P=pwEnsure();decide({title:'동맹의 부탁',body:`${이(a.name)} 위험한 물건을 잠시 맡아 달라고 찾아왔다. 그 겨울의 빚이 아직 끝나지 않은 모양이다.`,choices:[
       {t:'맡아 준다',auto:true,f:()=>{a.bond=clamp(a.bond+12);a.stage=Math.max(a.stage||0,2);P.mem.allyDebt=1;pwBoostNext(.05);add({will:3});return '물건은 조용히 서랍 깊숙이 들어갔다. 신뢰도 함께 깊어졌다.';}},
       {t:'함께 처리한다',f:()=>{a.bond=clamp(a.bond+16);a.stage=Math.max(a.stage||0,2);P.mem.allyDebt=1;add({lore:4,health:-3});return '둘은 오래된 결계를 함께 풀었다. 손발은 아직 맞았다.';}},
       {t:'거절한다',f:()=>{a.bond=clamp(a.bond-16);return '상대는 고개를 끄덕였지만, 문을 닫는 소리가 평소보다 컸다.';}}]});}},
-    {id:'pw_ally_confess',w:2.4,c:()=>{const a=pwAlly();return a&&S.age>=18&&a.bond>=72&&(a.stage||0)>=1&&a.arche!=='형제 마스터'&&!(S.fam&&S.fam.spouse&&S.fam.spouse.alive);},f:()=>{const a=pwAlly();decide({title:'전쟁 뒤의 마음',body:`${a.name}과(와) 걷는 길에서 문득 깨달았다. 이 사람과는 전쟁이 없어도 곁에 있고 싶었다.`,choices:[
+    {id:'pw_ally_confess',w:2.4,c:()=>{const a=pwAlly();return a&&S.age>=18&&a.bond>=72&&(a.stage||0)>=1&&a.arche!=='형제 마스터'&&!(S.fam&&S.fam.spouse&&S.fam.spouse.alive);},f:()=>{const a=pwAlly();decide({title:'전쟁 뒤의 마음',body:`${과(a.name)} 걷는 길에서 문득 깨달았다. 이 사람과는 전쟁이 없어도 곁에 있고 싶었다.`,choices:[
       {t:'마음을 전한다',auto:true,f:()=>{a.stage=3;a.bond=clamp(a.bond+10);add({bond:8});return '대답은 오래 걸리지 않았다. 두 사람은 같은 방향으로 걸었다.';}},
       {t:'깊은 우정으로 남는다',f:()=>{a.stage=2;a.bond=clamp(a.bond+6);add({bond:5});return '이름 붙이지 않은 관계도 오래갈 수 있었다.';}},
       {t:'거리를 둔다',f:()=>{a.bond=clamp(a.bond-12);add({will:3});return '말하지 않은 마음은 계절과 함께 조금씩 가라앉았다.';}}]});}},
-    {id:'pw_partner_home',w:2.8,c:()=>!!pwPartner(),f:()=>{const a=pwPartner(),P=pwEnsure();decide({title:'함께 사는 법',body:`${a.name}과(와) 앞으로의 생활을 이야기했다. 전쟁의 밤보다 평범한 아침이 더 어려웠다.`,choices:[
+    {id:'pw_partner_home',w:2.8,c:()=>!!pwPartner(),f:()=>{const a=pwPartner(),P=pwEnsure();decide({title:'함께 사는 법',body:`${과(a.name)} 앞으로의 생활을 이야기했다. 전쟁의 밤보다 평범한 아침이 더 어려웠다.`,choices:[
       {t:'같은 집에서 산다',auto:true,f:()=>{P.mem.partnerHome=1;add({bond:7,health:2});return '현관에 신발이 두 켤레 놓였다. 그 광경이 조금씩 익숙해졌다.';}},
       {t:'각자의 집을 지킨다',f:()=>{P.mem.partnerHome=1;add({bond:4,will:3});return '거리는 있었지만, 문을 두드리는 소리는 늘 반가웠다.';}},
       {t:'함께 여행을 떠난다',f:()=>{P.mem.partnerHome=1;add({bond:6,wealth:-8,health:2});return '낯선 도시에서는 그 겨울의 이름도 조금 가벼웠다.';}}]});}},
-    {id:'pw_partner_secret',w:2.4,c:()=>{const a=pwPartner();return a&&pwEnsure().mem.partnerHome;},f:()=>{const a=pwPartner();decide({title:'말하지 않은 겨울',body:`${a.name}이(가) 가끔 꿈에서 부르는 이름을 물었다. 전쟁의 진실을 어디까지 말해야 할까.`,choices:[
+    {id:'pw_partner_secret',w:2.4,c:()=>{const a=pwPartner();return a&&pwEnsure().mem.partnerHome;},f:()=>{const a=pwPartner();decide({title:'말하지 않은 겨울',body:`${이(a.name)} 가끔 꿈에서 부르는 이름을 물었다. 전쟁의 진실을 어디까지 말해야 할까.`,choices:[
       {t:'전부 말한다',auto:true,f:()=>{a.bond=clamp(a.bond+10);add({bond:5,will:3});return '긴 이야기가 끝났을 때, 상대는 당신의 손을 놓지 않았다.';}},
       {t:'일부만 말한다',f:()=>{a.bond=clamp(a.bond+3);add({bond:2});return '말하지 않은 부분은 침묵 속에 남았지만, 침묵도 함께 견딜 수 있었다.';}},
       {t:'끝까지 숨긴다',f:()=>{a.bond=clamp(a.bond-10);add({will:-3});return '비밀은 지켜졌지만, 식탁 위의 공기가 조금 차가워졌다.';}}]});}},
@@ -16444,7 +16445,7 @@ const Sim = (() => {
       {t:'대비한다',auto:true,f:()=>{P.mem.foeSeen=1;pwBoostNext(.04);add({lore:3,will:2});return '결계를 새로 그렸다. 이번에는 놀라지 않을 것이다.';}},
       {t:'용서를 구할 길을 찾는다',f:()=>{f.att=clamp(f.att+18,-100,100);P.mem.foeSeen=1;add({bond:3,will:-2});return '답은 오지 않았지만, 적의의 모양은 조금 달라졌다.';}},
       {t:'잊으려 한다',f:()=>{add({health:-2,will:-3});return '잊으려 할수록 꿈은 선명해졌다.';}}]});}},
-    {id:'pw_foe_respect',w:2.8,c:()=>!!pwFoe(['respect','gratitude','affection']),f:()=>{const f=pwFoe(['respect','gratitude','affection']);decide({title:'적에게서 온 흔적',body:`${f.name}와(과)의 싸움을 떠올리게 하는 물건이 서랍에서 나왔다. 미움만 남은 싸움은 아니었다.`,choices:[
+    {id:'pw_foe_respect',w:2.8,c:()=>!!pwFoe(['respect','gratitude','affection']),f:()=>{const f=pwFoe(['respect','gratitude','affection']);decide({title:'적에게서 온 흔적',body:`${과(f.name)}의 싸움을 떠올리게 하는 물건이 서랍에서 나왔다. 미움만 남은 싸움은 아니었다.`,choices:[
       {t:'간직한다',auto:true,f:()=>{f.att=clamp(f.att+8,-100,100);add({will:4,bond:2});return '물건을 제자리에 두었다. 존중도 함께 남았다.';}},
       {t:'기록에 남긴다',f:()=>{S.flags.wrote=1;add({lore:5});return '적의 이름을 적었다. 다음 전쟁의 누군가가 읽을지도 모른다.';}},
       {t:'버린다',f:()=>{add({will:2});return '버리고 돌아오는 길은 생각보다 가벼웠다.';}}]});}},
@@ -16521,43 +16522,43 @@ const Sim = (() => {
     if(S.war&&S.phase==='war')add({trust:d}); else add({bond:Math.max(0,Math.round(d/2)),will:d>0?1:0});
     if(stats)add(stats); }
   const PW_DIALOGUES=[
-    {id:'dlg_wish',ctx:['war','epi'],title:'소원에 대해',body:h=>`${h.name}이(가) 조용히 물었다. “네 소원은, 정말 네 거야?” 그 서번트의 소원은 “${h.wish}”.`,choices:[
+    {id:'dlg_wish',ctx:['war','epi'],title:'소원에 대해',body:h=>`${이(h.name)} 조용히 물었다. “네 소원은, 정말 네 거야?” 그 서번트의 소원은 “${h.wish}”.`,choices:[
       {t:'내 소원이라고 답한다',auto:true,f:()=>{pwTalkFx(5,{will:2},'dlgWish');return '서번트는 오래 당신을 보았다. “그럼 끝까지 네 것으로 지켜.”';}},
       {t:'아직 모르겠다고 한다',f:()=>{pwTalkFx(3,{lore:1},'dlgWish');return '“모른다는 대답도 나쁘지 않아. 거짓 소원보다 가벼우니까.”';}},
       {t:'네 소원을 먼저 이루자고 한다',f:()=>{pwTalkFx(7,{bond:2},'dlgWish');return '서번트가 웃었다. “마스터가 그런 말을 하면, 영웅은 조금 곤란해져.”';}}]},
-    {id:'dlg_fear',ctx:['war','epi'],title:'두려움',body:h=>`밤이 깊었다. ${h.name}이(가) 물었다. “무섭지 않아?” 전쟁의 소리는 멀리서도 가까웠다.`,choices:[
+    {id:'dlg_fear',ctx:['war','epi'],title:'두려움',body:h=>`밤이 깊었다. ${이(h.name)} 물었다. “무섭지 않아?” 전쟁의 소리는 멀리서도 가까웠다.`,choices:[
       {t:'무섭다고 솔직히 말한다',auto:true,f:()=>{pwTalkFx(6,{will:2},'dlgFear');return '“좋아. 무서움을 아는 사람은 함부로 죽지 않아.”';}},
       {t:'괜찮은 척한다',f:()=>{pwTalkFx(-2,{will:1},'dlgFear');return '서번트는 거짓말을 알아챈 얼굴로 고개를 돌렸다.';}},
       {t:'네가 있으니 괜찮다고 한다',f:()=>{pwTalkFx(5,{bond:2},'dlgFear');return '“그 말, 책임져야 해.” 목소리는 부드러웠다.';}}]},
-    {id:'dlg_food',ctx:['war','epi'],title:'따뜻한 음식',body:h=>`${h.name}이(가) 식탁 위 음식을 오래 보았다. “살아 있을 때는 이런 평범한 맛이 제일 멀었어.”`,choices:[
+    {id:'dlg_food',ctx:['war','epi'],title:'따뜻한 음식',body:h=>`${이(h.name)} 식탁 위 음식을 오래 보았다. “살아 있을 때는 이런 평범한 맛이 제일 멀었어.”`,choices:[
       {t:'함께 먹는다',auto:true,f:()=>{pwTalkFx(5,{health:2,bond:2},'dlgFood');return '둘은 말없이 먹었다. 전쟁 중에도 식탁은 식탁이었다.';}},
       {t:'좋아하는 음식을 묻는다',f:()=>{pwTalkFx(4,{bond:2},'dlgFood');return '서번트는 의외로 구체적인 메뉴를 말했다. 다음에는 만들어 보기로 했다.';}},
       {t:'전투 식량으로 충분하다고 한다',f:()=>{pwTalkFx(-3,{},'dlgFood');return '“마스터는 낭만이 부족해.” 서번트가 투덜거렸다.';}}]},
-    {id:'dlg_name',ctx:['war','epi'],title:'진명과 이름',body:h=>`${h.name}이(가) 말했다. “진명은 무기야. 하지만 이름은, 부르는 사람에 따라 달라져.”`,choices:[
+    {id:'dlg_name',ctx:['war','epi'],title:'진명과 이름',body:h=>`${이(h.name)} 말했다. “진명은 무기야. 하지만 이름은, 부르는 사람에 따라 달라져.”`,choices:[
       {t:'이름으로 불러도 되는지 묻는다',auto:true,f:()=>{pwTalkFx(pwTrust()>=55?7:2,{bond:2},'dlgName');return pwTrust()>=55?'“너라면 괜찮아. 단, 사람들 앞에서는 조심해.”':'“아직은 클래스명으로 충분해.”';}},
       {t:'비밀은 지키겠다고 한다',f:()=>{pwTalkFx(5,{will:2},'dlgName');return '서번트가 고개를 끄덕였다. “그 약속이 내 방패야.”';}},
       {t:'이름보다 실력이 중요하다고 한다',f:()=>{pwTalkFx(-2,{lore:1},'dlgName');return '“틀린 말은 아니야. 그래도 조금 섭섭하네.”';}}]},
-    {id:'dlg_promise',ctx:['war','epi'],title:'약속',body:h=>`${h.name}이(가) 손등의 령주를 보았다. “명령 말고, 약속을 하나 하자.”`,choices:[
+    {id:'dlg_promise',ctx:['war','epi'],title:'약속',body:h=>`${이(h.name)} 손등의 령주를 보았다. “명령 말고, 약속을 하나 하자.”`,choices:[
       {t:'살아서 돌아가자고 약속한다',auto:true,f:()=>{pwTalkFx(7,{will:3},'dlgPromise');return '“좋아. 그 약속은 령주보다 무겁게 지킬게.”';}},
       {t:'시민을 지키자고 약속한다',f:()=>{pwTalkFx(5,{bond:3},'dlgPromise');return '서번트의 눈이 부드러워졌다. “그게 네 전쟁이구나.”';}},
       {t:'약속은 부담스럽다고 한다',f:()=>{pwTalkFx(-3,{will:1},'dlgPromise');return '“솔직하네. 그래도 조금은 기대했어.”';}}]},
-    {id:'dlg_battle',ctx:['war'],title:'싸움 뒤',body:h=>`싸움이 끝난 뒤 ${h.name}이(가) 무기 손질을 하며 말했다. “아까 네 판단, 나쁘지 않았어.”`,choices:[
+    {id:'dlg_battle',ctx:['war'],title:'싸움 뒤',body:h=>`싸움이 끝난 뒤 ${이(h.name)} 무기 손질을 하며 말했다. “아까 네 판단, 나쁘지 않았어.”`,choices:[
       {t:'네 덕분이라고 한다',auto:true,f:()=>{pwTalkFx(6,{bond:2},'dlgBattle');return '“겸손은 됐어. 다음에도 그렇게 해.”';}},
       {t:'다음 작전을 함께 짜자고 한다',f:()=>{pwTalkFx(5,{lore:3},'dlgBattle');return '둘은 지도를 펼쳤다. 의견이 처음으로 거의 일치했다.';}},
       {t:'더 강하게 싸우라고 한다',f:()=>{pwTalkFx(-4,{will:2},'dlgBattle');return '서번트의 손이 멈췄다. “명령이면 따르겠지만, 마음은 아니야.”';}}]},
-    {id:'dlg_city',ctx:['war','epi'],title:'도시의 밤',body:h=>`${h.name}이(가) ${cityN()}의 불빛을 보았다. “이 도시는 전쟁이 끝나도 계속 살아가겠지.”`,choices:[
+    {id:'dlg_city',ctx:['war','epi'],title:'도시의 밤',body:h=>`${이(h.name)} ${cityN()}의 불빛을 보았다. “이 도시는 전쟁이 끝나도 계속 살아가겠지.”`,choices:[
       {t:'그 삶을 지키자고 한다',auto:true,f:()=>{pwTalkFx(5,{bond:3},'dlgCity');return '“그래. 그게 이긴다는 뜻일지도 몰라.”';}},
       {t:'도시보다 소원이 먼저라고 한다',f:()=>{pwTalkFx(-3,{will:2},'dlgCity');return '서번트는 불빛 쪽으로 고개를 돌렸다.';}},
       {t:'전쟁 뒤에 함께 걷자고 한다',f:()=>{pwTalkFx(6,{bond:3},'dlgCity');return '“약속해. 그때는 무기를 내려놓고.”';}}]},
-    {id:'dlg_death',ctx:['war','epi'],title:'사라짐에 대해',body:h=>`${h.name}이(가) 낮게 말했다. “서번트는 언젠가 흩어져. 그걸 알고도 곁에 둘 거야?”`,choices:[
+    {id:'dlg_death',ctx:['war','epi'],title:'사라짐에 대해',body:h=>`${이(h.name)} 낮게 말했다. “서번트는 언젠가 흩어져. 그걸 알고도 곁에 둘 거야?”`,choices:[
       {t:'그래도 곁에 있겠다고 한다',auto:true,f:()=>{pwTalkFx(8,{will:3,bond:2},'dlgDeath');return '서번트는 오래 침묵했다. “그 대답이면 충분해.”';}},
       {t:'방법을 찾겠다고 한다',f:()=>{pwTalkFx(4,{lore:3},'dlgDeath');return '“무모하네. 그래도 네다운 대답이야.”';}},
       {t:'생각하지 않겠다고 한다',f:()=>{pwTalkFx(-2,{will:1},'dlgDeath');return '“피하는 것도 답이긴 하지.”';}}]},
-    {id:'dlg_everyday',ctx:['epi'],title:'평범한 아침',body:h=>`아침 식탁에서 ${h.name}이(가) 말했다. “전쟁이 없는 아침은, 생각보다 시끄럽네.” 새소리와 주전자 소리가 겹쳤다.`,choices:[
+    {id:'dlg_everyday',ctx:['epi'],title:'평범한 아침',body:h=>`아침 식탁에서 ${이(h.name)} 말했다. “전쟁이 없는 아침은, 생각보다 시끄럽네.” 새소리와 주전자 소리가 겹쳤다.`,choices:[
       {t:'이 평범함을 지키자고 한다',auto:true,f:()=>{pwTalkFx(6,{health:2,bond:3},'dlgEveryday');return '서번트가 잔을 들었다. “평범함에 건배.”';}},
       {t:'심심하냐고 묻는다',f:()=>{pwTalkFx(4,{bond:2},'dlgEveryday');return '“심심한 게 아니라, 익숙해지는 중이야.”';}},
       {t:'일을 나눠 맡자고 한다',f:()=>{pwTalkFx(5,{wealth:2,bond:2},'dlgEveryday');return '집안일 목록이 생겼다. 영웅의 글씨는 의외로 단정했다.';}}]},
-    {id:'dlg_future',ctx:['epi'],title:'다음 세대',body:h=>`${h.name}이(가) 창밖을 보며 물었다. “네 뒤에 오는 사람에게는 무엇을 남길 거야?”`,choices:[
+    {id:'dlg_future',ctx:['epi'],title:'다음 세대',body:h=>`${이(h.name)} 창밖을 보며 물었다. “네 뒤에 오는 사람에게는 무엇을 남길 거야?”`,choices:[
       {t:'경고와 기록을 남긴다고 한다',auto:true,f:()=>{pwTalkFx(5,{lore:3},'dlgFuture');S.flags.wrote=1;return '“그럼 네 이야기는 끝나지 않겠네.”';}},
       {t:'평범한 삶을 남긴다고 한다',f:()=>{pwTalkFx(5,{bond:3},'dlgFuture');return '서번트가 미소 지었다. “가장 어려운 유산이야.”';}},
       {t:'아무것도 남기지 않겠다고 한다',f:()=>{pwTalkFx(-2,{will:2},'dlgFuture');return '“침묵도 남는 법이야, 마스터.”';}}]},
@@ -16595,7 +16596,7 @@ const Sim = (() => {
       {t:'기록을 보존한다',f:()=>{pwMem('extra',4);pwMem('extraDone',1);add({will:4,lore:3});return '당신의 겨울은 삭제되지 않았다. 그것만으로 충분했다.';}},
       {t:'기록을 지운다',f:()=>{pwMem('extra',4);add({will:3,bond:-3});return '화면이 꺼졌다. 그래도 기억은 당신 안에 남았다.';}}]});}},
     /* Grand Order-inspired: 특이점과 인리 */
-    {id:'pw_fgo_observatory',w:2.1,c:()=>!pwMem('fgo')&&(S.st.lore>=25||S.flags.war==='victor'||S.flags.war==='shared'||S.flags.student),f:()=>{decide({title:'천문대의 초대',body:'이름 없는 천문대에서 편지가 왔다. 인리의 흔들림을 관측하는 조직이, 전쟁을 겪은 당신을조언자으로 부르고 있었다.',choices:[
+    {id:'pw_fgo_observatory',w:2.1,c:()=>!pwMem('fgo')&&(S.st.lore>=25||S.flags.war==='victor'||S.flags.war==='shared'||S.flags.student),f:()=>{decide({title:'천문대의 초대',body:'이름 없는 천문대에서 편지가 왔다. 인리의 흔들림을 관측하는 조직이, 전쟁을 겪은 당신을 조언자로 부르고 있었다.',choices:[
       {t:'초대에 응한다',auto:true,f:()=>{pwMem('fgo',1);add({lore:6,wealth:4});return '천문대의 지구본은 가끔 붉게 빛났다. 그 빛은 거짓말을 하지 않았다.';}},
       {t:'자료만 받는다',f:()=>{pwMem('fgo',1);add({lore:4});return '자료 속 도시는 당신이 아는 도시와 조금 달랐다.';}},
       {t:'거절한다',f:()=>{pwMem('fgo',1);add({will:3,bond:2});return '편지는 서랍에 들어갔다. 그래도 밤하늘은 가끔 붉었다.';}}]});}},
@@ -16666,19 +16667,19 @@ const Sim = (() => {
       {t:'기록을 남긴다',auto:true,f:()=>{pwMem('legacyRecordEv',1);pwLegacyRecord(true);S.flags.wrote=1;add({lore:6,bond:3});return '다음 세대는 당신 이름을 찾을 수 있게 됐다.';}},
       {t:'이름을 지워 달라고 한다',f:()=>{pwMem('legacyRecordEv',1);add({will:4,bond:2});return '이름은 지워졌지만, 이야기는 남았다.';}},
       {t:'전시를 돕는다',f:()=>{pwMem('legacyRecordEv',1);pwLegacyRecord(true);add({wealth:6,bond:5});return '아이들이 전시를 보고 물었다. 당신은 대답할 수 있는 만큼만 말했다.';}}]});}},
-    {id:'pw_legacy_child_birth',w:3,c:()=>S.age>=20&&S.age<=48&&(!S.fam.kids||S.fam.kids.length<3)&&((pwPartner()&&pwMem('partnerHome'))||(S.fam.spouse&&S.fam.spouse.alive)),f:()=>{const partner=pwPartner();decide({title:'새 생명',body:`${partner?partner.name:S.fam.spouse.name}과(와) 함께 아이를 맞이할 준비를 했다. 전쟁 뒤의 삶에도 미래가 있었다.`,choices:[
-      {t:'아이를 맞이한다',auto:true,f:()=>{const sx=ch(.5)?'m':'f',nm=kidName(sx),circ=Math.max(0,Math.min(5,(S.circuit||0)+ri(-1,2)));S.fam.kids.push({name:nm,sex:sx,age:0,circ,pwChild:1,parent:partner?partner.name:S.fam.spouse.name});pwMem('childBorn',1);add({bond:8,wealth:-5,health:2});return `${nm}이(가) 태어났다. 작은 손이 당신 손가락을 잡았다.`;}},
-      {t:'입양을 생각한다',f:()=>{const sx=ch(.5)?'m':'f',nm=kidName(sx);S.fam.kids.push({name:nm,sex:sx,age:ri(1,5),circ:ri(0,3),pwChild:1,adopted:1});pwMem('childBorn',1);add({bond:8,wealth:-4});return `${nm}은(는) 처음에는 낯을 가렸지만, 곧 집의 소리에 익숙해졌다.`;}},
+    {id:'pw_legacy_child_birth',w:3,c:()=>S.age>=20&&S.age<=48&&(!S.fam.kids||S.fam.kids.length<3)&&((pwPartner()&&pwMem('partnerHome'))||(S.fam.spouse&&S.fam.spouse.alive)),f:()=>{const partner=pwPartner();decide({title:'새 생명',body:`${과(partner?partner.name:S.fam.spouse.name)} 함께 아이를 맞이할 준비를 했다. 전쟁 뒤의 삶에도 미래가 있었다.`,choices:[
+      {t:'아이를 맞이한다',auto:true,f:()=>{const sx=ch(.5)?'m':'f',nm=kidName(sx),circ=Math.max(0,Math.min(5,(S.circuit||0)+ri(-1,2)));S.fam.kids.push({name:nm,sex:sx,age:0,circ,pwChild:1,parent:partner?partner.name:S.fam.spouse.name});pwMem('childBorn',1);add({bond:8,wealth:-5,health:2});return `${이(nm)} 태어났다. 작은 손이 당신 손가락을 잡았다.`;}},
+      {t:'입양을 생각한다',f:()=>{const sx=ch(.5)?'m':'f',nm=kidName(sx);S.fam.kids.push({name:nm,sex:sx,age:ri(1,5),circ:ri(0,3),pwChild:1,adopted:1});pwMem('childBorn',1);add({bond:8,wealth:-4});return `${은(nm)} 처음에는 낯을 가렸지만, 곧 집의 소리에 익숙해졌다.`;}},
       {t:'아직은 미룬다',f:()=>{add({bond:2,will:2});return '두 사람은 서로를 보며 웃었다. 시간은 아직 있었다.';}}]});}},
     {id:'pw_legacy_child_seals',w:3,c:()=>{const k=pwKid();return k&&k.age>=14&&!pwMem('childSeals');},f:()=>{const k=pwKid();decide({title:'아이의 손등',body:`${k.name}의 손등에 붉은 흔적이 떠올랐다. 당신의 겨울이 아이에게까지 닿은 것이다.`,choices:[
       {t:'살아남는 법을 가르친다',auto:true,f:()=>{pwMem('childSeals',1);S.flags.student=1;add({bond:6,lore:4,will:2});return '첫 수업은 도망치는 법, 두 번째는 사람을 지키는 법이었다.';}},
       {t:'성유물을 물려준다',off:!(S.relic||(S.relics||[]).length),f:()=>{pwMem('childSeals',1);pwMem('childRelic',1);add({bond:7,lore:3});return '성유물은 아이 손에서 따뜻해졌다.';}},
       {t:'전쟁에서 숨긴다',f:()=>{pwMem('childSeals',1);add({wealth:-8,bond:3,will:-2});return '먼 도시로 보냈다. 편지는 자주 오지 않았다.';}}]});}},
-    {id:'pw_legacy_child_war',w:3,c:()=>{const k=pwKid();return k&&k.age>=16&&pwMem('childSeals')&&!pwMem('childWar');},f:()=>{const k=pwKid();decide({title:'아이의 전쟁',body:`${k.name}이(가) 다음 전쟁에 불려 갈지도 모른다는 소식이 왔다. 부모의 겨울이 아이의 겨울이 되려 했다.`,choices:[
+    {id:'pw_legacy_child_war',w:3,c:()=>{const k=pwKid();return k&&k.age>=16&&pwMem('childSeals')&&!pwMem('childWar');},f:()=>{const k=pwKid();decide({title:'아이의 전쟁',body:`${이(k.name)} 다음 전쟁에 불려 갈지도 모른다는 소식이 왔다. 부모의 겨울이 아이의 겨울이 되려 했다.`,choices:[
       {t:'멘토로 곁에 선다',auto:true,f:()=>{pwMem('childWar',1);pwLegacyRecord(true);add({bond:7,will:4,health:-2});return '당신은 아이 뒤가 아니라 옆에 섰다.';}},
       {t:'대신 싸우려 한다',f:()=>{pwMem('childWar',1);pwBoostNext(.12);add({will:5,health:-4});return '성배는 대리인을 쉽게 허락하지 않았다. 그래도 손등이 뜨거워졌다.';}},
       {t:'아이의 선택을 존중한다',f:()=>{pwMem('childWar',1);add({bond:6,will:3});return '아이는 당신을 닮은 얼굴로 고개를 끄덕였다.';}}]});}},
-    {id:'pw_legacy_echo',w:2.8,c:()=>pwFame()>=70&&!pwMem('legacyEchoEv'),f:()=>{const h=pwHero();decide({title:'영웅의 메아리',body:`기록자들은 말했다. 당신의 이름이 영좌의 가장자리에 닿았다고. 언젠가 누군가 ${h?h.name+'와 함께 싸운 마스터':'그 겨울의 마스터'}를 부를지도 모른다고.`,choices:[
+    {id:'pw_legacy_echo',w:2.8,c:()=>pwFame()>=70&&!pwMem('legacyEchoEv'),f:()=>{const h=pwHero();decide({title:'영웅의 메아리',body:`기록자들은 말했다. 당신의 이름이 영좌의 가장자리에 닿았다고. 언젠가 누군가 ${h?과(h.name)+' 함께 싸운 마스터를':'그 겨울의 마스터를'} 부를지도 모른다고.`,choices:[
       {t:'메아리를 받아들인다',auto:true,f:()=>{pwMem('legacyEchoEv',1);pwLegacyRecord(true);add({will:5,lore:5});return '이름은 이야기 속으로 걸어 들어갔다.';}},
       {t:'평범한 사람으로 남는다',f:()=>{pwMem('legacyEchoEv',1);add({bond:5,health:2});return '전설보다 저녁 식탁이 좋았다.';}},
       {t:'다음 소환자에게 말을 남긴다',f:()=>{pwMem('legacyEchoEv',1);pwLegacyRecord(true);S.flags.wrote=1;add({lore:6,bond:3});return '짧은 문장이 기록에 남았다. “살아서 돌아가라.”';}}]});}},
@@ -16869,7 +16870,7 @@ const Sim = (() => {
     warOver(); return ''; }
   function pwUniqueFinale(shared){ const T=pwTaboo(),h=pwHero(),w=S.war||{};
     decide({hold:true,title:'금기의 전쟁, 마지막 문',war:true,
-      body:'거울 서번트가 흩어지자 근원의 문이 다시 열렸다. 이번에는 소원을 비는 자리가 아니다. 당신이 누구인지를 고르는 자리다. 동기: '+(T.motive||'curiosity')+'.',
+      body:'거울 서번트가 흩어지자 근원의 문이 다시 열렸다. 이번에는 소원을 비는 자리가 아니다. 당신이 누구인지를 고르는 자리다. 동기: '+({curiosity:'호기심',save:'누군가를 구하는 것',wish:'소원'}[T.motive]||'호기심')+'.'   /* TRFIX1209: 코드값(curiosity)이 그대로 보이던 것 */,
       choices:[
         {t:'검의 길을 택한다',auto:true,d:'소원이 아니라 길 자체를 산다',f:()=>pwUniqueEnding('sword')},
         {t:'평범한 삶으로 돌아간다',d:'검과 문을 모두 내려놓는다',f:()=>pwUniqueEnding('ordinary')},
@@ -16967,7 +16968,7 @@ const Sim = (() => {
     const data=PW_WISH_DATA[h.id]||['none',h.wish]; const kind=data[0],scene=data[1];
     const cfg=PW_WISH_KIND[kind]; pwRecord('pw_wish_'+h.id);
     decide({title:h.name+'의 소원 — '+cfg.suf,war:ctx==='war',
-      body:scene+'. '+h.name+'은(는) 조용히 말했다. “내 소원은, '+h.wish+'.” 성배가 아니라 당신에게 먼저 말한 것이었다.',
+      body:scene+'. '+은(h.name)+' 조용히 말했다. “내 소원은, '+h.wish+'.” 성배가 아니라 당신에게 먼저 말한 것이었다.',
       choices:[
         {t:'지금 할 수 있는 만큼 돕는다',auto:true,f:()=>pwWishResolve(h,kind,'embraced')},
         {t:'전쟁 뒤에 이루자고 약속한다',f:()=>pwWishResolve(h,kind,'promised')},
@@ -17101,11 +17102,11 @@ text=mode==='fulfilled'?bespoke[1]:mode==='twisted'?bespoke[2]:mode==='remains'?
 else { const A=PW_END_ARCH[arch]||PW_END_ARCH.none; title=scene+' — '+A[0];
 const relic=h.relic||'성유물',art=(h.art&&h.art.n)||'보구',trait=(h.traits&&h.traits[0])||'';
 text=mode==='fulfilled'?A[1]+` ${h.name}의 소원 “${h.wish}”은(는) ${scene}에서 조용히 이루어졌다.`
-:mode==='twisted'?A[2]+` ${relic}은(는) 검게 물들었고, ${art}의 빛도 탁해졌다.`
-:mode==='remains'?`${h.name}은(는) 이 세계에 남았다. ${scene}은(는) 이제 먼 이야기가 아니라 아침 식탁의 화제였다.`
-:mode==='sacrifice'?`${h.name}은(는) ${art}을(를) 해방하고 빛이 됐다. ${trait?trait+'의 ':''}마지막 모습은 오래 남았다.`
-:mode==='fallen'?`${h.name}은(는) 쓰러졌다. ${scene}은(는) 이루어지지 못했지만, 그 이름은 기록에 남았다.`
-:`${h.name}은(는) 새벽빛 속으로 흩어졌다. ${scene}의 이야기는 당신만 아는 채로 남았다.`;}
+:mode==='twisted'?A[2]+` ${은(relic)} 검게 물들었고, ${art}의 빛도 탁해졌다.`
+:mode==='remains'?`${은(h.name)} 이 세계에 남았다. ${은(scene)} 이제 먼 이야기가 아니라 아침 식탁의 화제였다.`
+:mode==='sacrifice'?`${은(h.name)} ${을(art)} 해방하고 빛이 됐다. ${trait?trait+'의 ':''}마지막 모습은 오래 남았다.`
+:mode==='fallen'?`${은(h.name)} 쓰러졌다. ${은(scene)} 이루어지지 못했지만, 그 이름은 기록에 남았다.`
+:`${은(h.name)} 새벽빛 속으로 흩어졌다. ${scene}의 이야기는 당신만 아는 채로 남았다.`;}
 const fameDelta={fulfilled:12,remains:10,remainsDark:6,parting:8,sacrifice:16,fallen:10,twisted:8,refused:10,denied:6,survived:4,taboo:14}[kind]||6;
 P.endFame=(P.endFame||0)+fameDelta;
 if(kind==='twisted'){ B.grail.corruption=clamp(B.grail.corruption+18); B.grail.price=clamp(B.grail.price+20);
@@ -17137,7 +17138,7 @@ decide({title:'묘비명 고르기',body:e.name+'의 결말 「'+e.title+'」을
 {t:'아름답게 다듬는다',f:()=>{pwMem('endEpitaph','kind');pwLegacyRecord(true);add({bond:5,will:2});return '이야기는 조금 아름다워졌다. 거짓말은 아니었다.';}},
 {t:'아무것도 적지 않는다',f:()=>{pwMem('endEpitaph','silent');add({will:4});return '빈 묘비 앞에서 오래 서 있었다.';}}]});}},
 {id:'pw_end_echo',w:3,c:()=>!!pw4Ensure().mem.echoHero&&!pwMem('endEcho'),f:()=>{ const h=H_BY[pw4Ensure().mem.echoHero];
-decide({title:'기억하는 서번트',body:'꿈에서 '+(h?h.name:'서번트')+'가 말했다. 다음 전쟁에서도 당신을 기억하겠다고. 계약보다 오래가는 인연이었다.',choices:[
+decide({title:'기억하는 서번트',body:'꿈에서 '+이(h?h.name:'서번트')+' 말했다. 다음 전쟁에서도 당신을 기억하겠다고. 계약보다 오래가는 인연이었다.',choices:[
 {t:'다시 만나자고 약속한다',auto:true,f:()=>{pwMem('endEcho','promised');pwBoostNext(.05);add({bond:6,will:3});return '약속은 령주보다 가볍고, 그래서 더 무거웠다.';}},
 {t:'이제 쉬라고 한다',f:()=>{pwMem('endEcho','rest');delete pw4Ensure().mem.echoHero;add({will:5,bond:3});return '꿈은 조용해졌다. 고마움만 남았다.';}},
 {t:'자녀에게 그 이름을 전한다',off:!pwKid(),f:()=>{pwMem('endEcho','child');S.flags.student=1;pwLegacyRecord(true);add({bond:6});return '아이는 그 이름을 외웠다. 다음 겨울이 조금 덜 무서울 것이다.';}}]});}},
@@ -20254,6 +20255,8 @@ decide({title:'기억하는 서번트',body:'꿈에서 '+(h?h.name:'서번트')+
       mpBase(); return;
     }
     const by=id=>w.pairs.find(p=>p.i===id)||null;
+    if(at==='night') w.tod='밤';   /* MPFIX1209: golpes e baixas chegam na barreira da noite — não aparecem como "de dia" */
+    const finBy=new Set((world.hits||[]).filter(x=>x.fin&&x.to===MPX.seat).map(x=>x.by));
     for(const s of world.seats){
       if(s.id===MPX.seat) continue; const p=by(s.id); if(!p) continue;
       if(p.mpH&&s.hero&&s.hero!==p.hero&&H_BY[s.hero]){ p.hero=s.hero; p.cls=s.cls||H_BY[s.hero].cls; p.revealed=false; p.known=false; p.clsKnown=false; p.artKnown=false; if(s.alive) log(`감독관의 통지: ${p.mname} 마스터가 다른 서번트와 새로 계약했다.`,'notice'); }   // 재계약한 사람 플레이어
@@ -20261,19 +20264,22 @@ decide({title:'기억하는 서번트',body:'꿈에서 '+(h?h.name:'서번트')+
       if(s.master===false&&p.master!==false){ p.master=false; p.mDied=true; if(p.alive&&!p.stray) p.stray=3; }
       if(!s.alive&&p.alive){ p.alive=false; p.revealed=true; p.hp=0; const k=by(s.by);
         pairOut(p,s.why||'다른 조에게 쓰러졌다',k);
-        log(`감독관의 통지: ${cn(p)} 조 탈락.`,'notice'); }
+        if(p.mpH&&finBy.has(s.id)) log(`결전의 밤, ${mpLine(p)}를 쓰러뜨렸다.`,'war');   /* MPFIX1209 */
+        else log(p.mpH?`감독관의 통지: ${mpLine(p)} 탈락.`:`감독관의 통지: ${cn(p)} 조 탈락.`,'notice'); }
     }
     for(const n of world.notes||[]) if(n.k==='fin'&&n.a!==MPX.seat&&n.b!==MPX.seat){ const a=by(n.a), b=by(n.b); if(a&&b) log(`결전의 밤, ${mpLine(a)}가 ${mpLine(b)}를 쓰러뜨렸다.`,'war'); }
     // o que os outros humanos fizeram comigo
     const me=world.seats.find(s=>s.id===MPX.seat), hits=(world.hits||[]).filter(x=>x.to===MPX.seat);
     if(me&&w.heroAlive&&!S.dead){
       for(const x of hits){ const a=by(x.by); if(!a) continue;
-        if(x.fin) log(`결전의 밤, ${mpLine(a)}와 마주쳤다.`,'war');
+        if(x.fin){ if(a.alive||!me.alive||me.hp<=0) log(`결전의 밤, ${mpLine(a)}와 마주쳤다.`,'war'); }
         else log(x.dhp<0?`${mpLine(a)}가 우리를 노렸다. 서번트가 ${-x.dhp}만큼 다쳤다.`:`${mpLine(a)}와 마주쳤다.`,'war'); }
       w.hp=clamp(me.hp);
       const killer=(hits.length?by(hits[hits.length-1].by):null)||(me.by?by(me.by):null)||w.pairs.find(p=>p.alive)||w.pairs[0]||null;   /* issue #1: quem volta atrasado pode não ter o golpe desta noite */
       if(me.master===false){ S.flags.war='dead'; die(killer?`${cn(killer)} 조의 습격`:'습격'); return; }
-      if(!me.alive||w.hp<=0){ w.hp=0; myHeroDown(killer); }
+      if(!me.alive||w.hp<=0){ w.hp=0; const fx=hits.find(x=>x.fin), fa=fx&&by(fx.by);
+        if(fa){ w.final=true; myHeroDown(fa); if(!w.heroAlive&&!S.dead&&!w.ended){ mpBase(); npcWin(fa); return; } }   /* MPFIX1209 */
+        else myHeroDown(killer); }
     }
     mpBase();
   }
@@ -21922,10 +21928,12 @@ const I18N_PAT=[
 I18N_PAT.push(
   [/^다른 플레이어 마스터$/, {en:"Another player's Master",ru:'Мастер другого игрока',es:'Master de otro jugador',pt:'Mestre de outro jogador',ja:'他のプレイヤーのマスター',zhs:'其他玩家的御主',zht:'其他玩家的御主'}],
   [/^이번 전쟁에는 다른 플레이어 마스터 (\d+)명이 함께한다\.$/, {en:'$1 other player Masters take part in this war.',ru:'В этой войне участвуют ещё $1 Мастеров-игроков.',es:'En esta guerra participan $1 Masters de otros jugadores.',pt:'Nesta guerra, $1 Mestres de outros jogadores participam.',ja:'この戦争には、他のプレイヤーのマスターが$1人参加している。',zhs:'这场战争中还有$1名其他玩家的御主。',zht:'這場戰爭中還有$1名其他玩家的御主。'}],
-  [/^다른 플레이어 (.+)의 (\S+) 조가 우리를 노렸다\. 서번트가 (\d+)만큼 다쳤다\.$/, {en:'Player $1 sent the {2} team after us. Our Servant lost $3 HP.',ru:'Игрок $1 послал на нас команду {2}. Наш Слуга потерял $3 ОЗ.',es:'El jugador $1 mandó al equipo {2} contra nosotros. Nuestro Servant perdió $3 de vida.',pt:'O jogador $1 mandou a equipe {2} atrás de nós. Nosso Servo perdeu $3 de vida.',ja:'プレイヤー$1の{2}組に狙われた。サーヴァントは$3の傷を負った。',zhs:'玩家$1的{2}组盯上了我们。从者受到了$3点伤害。',zht:'玩家$1的{2}組盯上了我們。從者受到了$3點傷害。'}],
-  [/^다른 플레이어 (.+)의 (\S+) 조와 마주쳤다\.$/, {en:"We crossed paths with player $1's {2} team.",ru:'Мы столкнулись с командой {2} игрока $1.',es:'Nos cruzamos con el equipo {2} del jugador $1.',pt:'Cruzamos com a equipe {2} do jogador $1.',ja:'プレイヤー$1の{2}組と出くわした。',zhs:'与玩家$1的{2}组狭路相逢。',zht:'與玩家$1的{2}組狹路相逢。'}],
-  [/^결전의 밤, 다른 플레이어 (.+)의 (\S+) 조와 마주쳤다\.$/, {en:"On the decisive night, we faced player $1's {2} team.",ru:'В решающую ночь мы сошлись с командой {2} игрока $1.',es:'En la noche decisiva, nos enfrentamos al equipo {2} del jugador $1.',pt:'Na noite decisiva, enfrentamos a equipe {2} do jogador $1.',ja:'決戦の夜、プレイヤー$1の{2}組と相対した。',zhs:'决战之夜，我们与玩家$1的{2}组交锋。',zht:'決戰之夜，我們與玩家$1的{2}組交鋒。'}],
-  [/^결전의 밤, 다른 플레이어 (.+)의 (\S+) 조가 다른 플레이어 (.+)의 (\S+) 조를 쓰러뜨렸다\.$/, {en:"On the decisive night, player $1's {2} team brought down player $3's {4} team.",ru:'В решающую ночь команда {2} игрока $1 одолела команду {4} игрока $3.',es:'En la noche decisiva, el equipo {2} del jugador $1 derribó al equipo {4} del jugador $3.',pt:'Na noite decisiva, a equipe {2} do jogador $1 derrubou a equipe {4} do jogador $3.',ja:'決戦の夜、プレイヤー$1の{2}組がプレイヤー$3の{4}組を倒した。',zhs:'决战之夜，玩家$1的{2}组击倒了玩家$3的{4}组。',zht:'決戰之夜，玩家$1的{2}組擊倒了玩家$3的{4}組。'}],
+  [/^다른 플레이어 (.+)의 (\S+) 조가 우리를 노렸다\. 서번트가 (\d+)만큼 다쳤다\.$/, {en:'Player {1?} sent the {2} team after us. Our Servant lost $3 HP.',ru:'Игрок {1?} послал на нас команду {2}. Наш Слуга потерял $3 ОЗ.',es:'El jugador {1?} mandó al equipo {2} contra nosotros. Nuestro Servant perdió $3 de vida.',pt:'O jogador {1?} mandou a equipe {2} atrás de nós. Nosso Servo perdeu $3 de vida.',ja:'プレイヤー{1?}の{2}組に狙われた。サーヴァントは$3の傷を負った。',zhs:'玩家{1?}的{2}组盯上了我们。从者受到了$3点伤害。',zht:'玩家{1?}的{2}組盯上了我們。從者受到了$3點傷害。'}],
+  [/^다른 플레이어 (.+)의 (\S+) 조와 마주쳤다\.$/, {en:"We crossed paths with player {1?}'s {2} team.",ru:'Мы столкнулись с командой {2} игрока {1?}.',es:'Nos cruzamos con el equipo {2} del jugador {1?}.',pt:'Cruzamos com a equipe {2} do jogador {1?}.',ja:'プレイヤー{1?}の{2}組と出くわした。',zhs:'与玩家{1?}的{2}组狭路相逢。',zht:'與玩家{1?}的{2}組狹路相逢。'}],
+  [/^결전의 밤, 다른 플레이어 (.+)의 (\S+) 조와 마주쳤다\.$/, {en:"On the decisive night, we faced player {1?}'s {2} team.",ru:'В решающую ночь мы сошлись с командой {2} игрока {1?}.',es:'En la noche decisiva, nos enfrentamos al equipo {2} del jugador {1?}.',pt:'Na noite decisiva, enfrentamos a equipe {2} do jogador {1?}.',ja:'決戦の夜、プレイヤー{1?}の{2}組と相対した。',zhs:'决战之夜，我们与玩家{1?}的{2}组交锋。',zht:'決戰之夜，我們與玩家{1?}的{2}組交鋒。'}],
+  [/^결전의 밤, 다른 플레이어 (.+)의 (\S+) 조가 다른 플레이어 (.+)의 (\S+) 조를 쓰러뜨렸다\.$/, {en:"On the decisive night, player {1?}'s {2} team brought down player {3?}'s {4} team.",ru:'В решающую ночь команда {2} игрока {1?} одолела команду {4} игрока {3?}.',es:'En la noche decisiva, el equipo {2} del jugador {1?} derribó al equipo {4} del jugador {3?}.',pt:'Na noite decisiva, a equipe {2} do jogador {1?} derrubou a equipe {4} do jogador {3?}.',ja:'決戦の夜、プレイヤー{1?}の{2}組がプレイヤー{3?}の{4}組を倒した。',zhs:'决战之夜，玩家{1?}的{2}组击倒了玩家{3?}的{4}组。',zht:'決戰之夜，玩家{1?}的{2}組擊倒了玩家{3?}的{4}組。'}],
+  /* MPFIX1209 pat */[/^결전의 밤, 다른 플레이어 (.+)의 (\S+) 조를 쓰러뜨렸다\.$/, {en:"On the decisive night, we brought down player {1?}'s {2} team.",ru:'В решающую ночь мы одолели команду {2} игрока {1?}.',es:'En la noche decisiva, derrotamos al equipo {2} del jugador {1?}.',pt:'Na noite decisiva, derrubamos a equipe {2} do jogador {1?}.',ja:'決戦の夜、プレイヤー{1?}の{2}組を倒した。',zhs:'决战之夜，我们击倒了玩家{1?}的{2}组。',zht:'決戰之夜，我們擊倒了玩家{1?}的{2}組。'}],
+  [/^감독관의 통지: 다른 플레이어 (.+)의 (\S+) 조 탈락\.$/, {en:"Overseer's notice: player {1?}'s {2} team is out.",ru:'Уведомление надзирателя: команда {2} игрока {1?} выбыла.',es:'Aviso del supervisor: el equipo {2} del jugador {1?} quedó eliminado.',pt:'Aviso do supervisor: a equipe {2} do jogador {1?} foi eliminada.',ja:'監督役の通知：プレイヤー{1?}の{2}組が脱落。',zhs:'监督者通知：玩家{1?}的{2}组出局。',zht:'監督者通知：玩家{1?}的{2}組出局。'}],
   [/^자기 손으로 성배에 닿는 것$/, {en:'To reach the Grail with their own hands',ru:'Своими руками дотянуться до Грааля',es:'Alcanzar el Grial con sus propias manos',pt:'Alcançar o Graal com as próprias mãos',ja:'自分の手で聖杯に届くこと',zhs:'亲手触及圣杯',zht:'親手觸及聖杯'}],
   [/^그 마스터는 성배에 소원을 빌었다\. 그 소원이 무엇이었는지는 그 사람만 안다\.$/, {en:'That Master made a wish upon the Grail. Only they know what it was.',ru:'Тот Мастер загадал желание Граалю. Каким оно было, знает только он.',es:'Aquel Master pidió su deseo al Grial. Solo esa persona sabe cuál fue.',pt:'Aquele Mestre fez seu pedido ao Graal. Só essa pessoa sabe qual foi.',ja:'そのマスターは聖杯に願いをかけた。何を願ったのかは本人しか知らない。',zhs:'那位御主向圣杯许了愿。许了什么，只有本人知道。',zht:'那位御主向聖杯許了願。許了什麼，只有本人知道。'}],
   [/^그 마스터는 검게 물든 성배에 소원을 빌었다\. 무엇이 이루어졌는지는 아무도 모른다\.$/, {en:'That Master made a wish upon the blackened Grail. No one knows what came true.',ru:'Тот Мастер загадал желание почерневшему Граалю. Никто не знает, что сбылось.',es:'Aquel Master pidió su deseo al Grial ennegrecido. Nadie sabe qué se cumplió.',pt:'Aquele Mestre fez seu pedido ao Graal tingido de negro. Ninguém sabe o que se realizou.',ja:'そのマスターは黒く染まった聖杯に願いをかけた。何が叶ったのかは誰も知らない。',zhs:'那位御主向染黑的圣杯许了愿。没人知道实现了什么。',zht:'那位御主向染黑的聖杯許了願。沒人知道實現了什麼。'}]
@@ -22049,6 +22057,7 @@ function _tr1(s,nosplit){
   { const d4=I18N_D['“'+t+'”']; if(d4!=null) return lead+d4.replace(/^\s*[“「«"]|[”」»"]\s*$/g,'')+trail; }   /* TRFIX1202: 따옴표 꼴로만 있는 대사 */
   /* tr_fix1126 */{ const pm=t.match(/^\(([^()]+)\)$/); if(pm){ const q=tr(pm[1]); if(!HANGUL.test(q)) return lead+(CJK?'（'+q+'）':'('+q+')')+trail; } }
   if(t.startsWith('· ')){ const q=tr(t.slice(2)); if(!HANGUL.test(q)) return lead+'· '+q+trail; }
+  if(/^[✓✗◆=] /.test(t)){ const q=tr(t.slice(2)); if(!HANGUL.test(q)) return lead+t.slice(0,2)+q+trail; }   /* TRCHK1209: 판정 칩 한 개 */
   { const sp=_trSpeech(t); if(sp!=null) return lead+sp+trail; }
   const nm=_trName(t); if(nm) return lead+nm+trail;
   if(t.includes('「')){ const c=_trChip(t); if(c) return lead+c+trail; }
@@ -22060,7 +22069,7 @@ function _tr1(s,nosplit){
   for(const sep of [' · ',' — ']){ if(t.includes(sep)){ const ps=t.split(sep), qs=ps.map(p=>_tr1(p)); if(!qs.some(q=>HANGUL.test(q))) return lead+qs.join(sep)+trail; if(!part&&qs.some((q,i)=>q!==ps[i])) part=lead+qs.join(sep)+trail; } }
   { const am=t.match(/^(.+) ▲(\d+)$/); if(am){ const q=_tr1(am[1]); if(!HANGUL.test(q)) return lead+q+' ▲'+am[2]+trail; } }   // 령주로 끌어올린 능력치 「근력 A+ ▲3」 (11-20)
   for(const [re,m] of I18N_PAT){ const x=t.match(re); if(!x) continue; const tpl=m[LANG]; if(tpl==null) continue;
-    let ok=true; const v=tpl.replace(/\{(\d)\}/g,(_,i)=>{ const p=x[+i]||''; const q=_tr1(p); if(HANGUL.test(q)) ok=false; return q; }).replace(/\$(\d)/g,(_,i)=>x[+i]||'');
+    let ok=true; const v=tpl.replace(/\{(\d)(\?)?\}/g,(_,i,o)=>{ const p=x[+i]||''; const q=_tr1(p); if(HANGUL.test(q)){ if(o) return _trName(p)||p; ok=false; } return q; })   /* MPNAME1209: {n?} 이름은 옮기되 못 옮기면 그대로 */.replace(/\$(\d)/g,(_,i)=>x[+i]||'');
     if(ok) return lead+v+trail; }
   // 띄어쓰기로 붙은 두 조각(예: 별칭 + 이름)
   const sp=t.split(' '); if(sp.length>=2&&sp.length<=8){ for(let i=1;i<sp.length;i++){ const a=sp.slice(0,i).join(' '), b=sp.slice(i).join(' '); const qa=I18N_D[a]??_trName(a), qb=I18N_D[b]??_trName(b); if(qa!=null&&qb!=null) return lead+qa+' '+qb+trail; } }
